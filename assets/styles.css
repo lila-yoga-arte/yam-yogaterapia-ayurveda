@@ -7,6 +7,8 @@
   --earth: #987354;
   --cream: #F3EBDD;
   --ink: #294638;
+  --gold: #E4B121;
+  --gold-dark: #9A6A0B;
 }
 
 * {
@@ -60,13 +62,15 @@ nav {
 
 nav a {
   font-size: 13px;
-  font-weight: 600;
-  transition: opacity .2s;
+  font-weight: 700;
+  transition: color .2s, opacity .2s;
 }
 
 nav a:hover {
-  opacity: .6;
+  color: var(--earth);
 }
+
+/* PORTADA */
 
 .hero {
   min-height: 590px;
@@ -86,12 +90,12 @@ nav a:hover {
 
 .sage {
   background: var(--sage);
-  color: var(--sand);
+  color: #fff8e9;
 }
 
 .earth {
   background: var(--earth);
-  color: var(--sand);
+  color: #fff8e9;
 }
 
 .hero-copy {
@@ -102,10 +106,17 @@ nav a:hover {
 
 .eyebrow {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 3px;
   margin-bottom: 22px;
-  color: var(--sand);
+  color: var(--blue);
+  text-transform: uppercase;
+}
+
+.green .eyebrow,
+.sage .eyebrow,
+.earth .eyebrow {
+  color: #FFF1C9;
 }
 
 h1, h2, h3 {
@@ -130,20 +141,30 @@ h1 em {
   margin-bottom: 32px;
 }
 
+/* BOTONES PRINCIPALES */
+
 .button {
   display: inline-flex;
   gap: 25px;
   align-items: center;
-  padding: 14px 21px;
-  border: 1px solid var(--sand);
-  font-size: 13px;
-  font-weight: 700;
+  justify-content: center;
+  padding: 15px 25px;
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  background: var(--gold);
+  color: #293E31;
+  font-size: 14px;
+  font-weight: 800;
   transition: .2s;
+  box-shadow: 0 5px 14px rgba(0,0,0,.12);
 }
 
 .button:hover {
-  background: var(--sand);
-  color: var(--green);
+  background: #F4CB52;
+  border-color: #F4CB52;
+  color: #243B2D;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,.18);
 }
 
 .button span {
@@ -173,6 +194,8 @@ h1 em {
   letter-spacing: 3px;
   opacity: .8;
 }
+
+/* SECCIONES */
 
 .section {
   padding: 105px 10%;
@@ -228,7 +251,17 @@ h1 em {
   max-width: 300px;
   font-size: 15px;
   padding-bottom: 8px;
+  color: #294638;
+  font-weight: 500;
 }
+
+.green .section-heading > p,
+.sage .section-heading > p,
+.earth .section-heading > p {
+  color: #FFF8E9;
+}
+
+/* TARJETAS */
 
 .cards {
   display: grid;
@@ -283,9 +316,9 @@ h1 em {
 
 .feature-copy > span {
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 2px;
-  color: var(--blue);
+  color: #315F78;
   margin-bottom: 17px;
 }
 
@@ -301,14 +334,16 @@ h1 em {
 
 .feature-copy b {
   margin-top: auto;
-  font-size: 12px;
-  color: var(--blue);
+  font-size: 13px;
+  color: #315F78;
 }
 
 .feature-copy i {
   font-style: normal;
   margin-left: 7px;
 }
+
+/* CIERRE Y PIE */
 
 .closing {
   text-align: center;
@@ -332,36 +367,65 @@ footer {
   letter-spacing: .5px;
 }
 
+/* INSTAGRAM Y WHATSAPP FLOTANTES */
+
 .floating {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 20;
+  position: fixed !important;
+  right: 22px !important;
+  bottom: 22px !important;
+  z-index: 9999 !important;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
+/* También funciona si los enlaces están fuera del contenedor .floating */
+
+.float-btn.whatsapp {
+  position: fixed !important;
+  right: 22px !important;
+  bottom: 22px !important;
+  z-index: 9999 !important;
+}
+
+.float-btn.instagram {
+  position: fixed !important;
+  right: 22px !important;
+  bottom: 88px !important;
+  z-index: 9999 !important;
+}
+
 .float-btn {
-  width: 49px;
-  height: 49px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: white;
-  font-weight: 700;
-  font-size: 13px;
-  box-shadow: 0 4px 15px rgba(0,0,0,.2);
-  border: 1px solid rgba(255,255,255,.5);
+  color: #fff !important;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.28);
+  border: 2px solid #fff;
+  transition: transform .2s, box-shadow .2s;
+  text-decoration: none;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.float-btn:hover {
+  transform: scale(1.09);
+  box-shadow: 0 8px 22px rgba(0,0,0,.35);
 }
 
 .whatsapp {
-  background: #477D59;
+  background: #168B50 !important;
 }
 
 .instagram {
-  background: #315F78;
+  background: linear-gradient(135deg, #8134AF, #DD2A7B, #F58529) !important;
 }
+
+/* ADAPTACIÓN A CELULARES */
 
 @media (max-width: 850px) {
   .site-header {
@@ -426,7 +490,23 @@ footer {
   }
 
   .floating {
-    right: 14px;
-    bottom: 14px;
+    right: 14px !important;
+    bottom: 14px !important;
+  }
+
+  .float-btn.whatsapp {
+    right: 14px !important;
+    bottom: 14px !important;
+  }
+
+  .float-btn.instagram {
+    right: 14px !important;
+    bottom: 82px !important;
+  }
+
+  .float-btn {
+    width: 54px;
+    height: 54px;
+    font-size: 13px;
   }
 }

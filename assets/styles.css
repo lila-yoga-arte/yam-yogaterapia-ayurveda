@@ -8,7 +8,6 @@
   --cream: #F3EBDD;
   --ink: #294638;
   --gold: #E4B121;
-  --gold-dark: #9A6A0B;
 }
 
 * {
@@ -90,12 +89,12 @@ nav a:hover {
 
 .sage {
   background: var(--sage);
-  color: #fff8e9;
+  color: #FFF8E9;
 }
 
 .earth {
   background: var(--earth);
-  color: #fff8e9;
+  color: #FFF8E9;
 }
 
 .hero-copy {
@@ -141,30 +140,30 @@ h1 em {
   margin-bottom: 32px;
 }
 
-/* BOTONES PRINCIPALES */
+/* BOTONES GENERALES */
 
 .button {
   display: inline-flex;
-  gap: 25px;
+  gap: 18px;
   align-items: center;
   justify-content: center;
-  padding: 15px 25px;
-  border: 2px solid var(--gold);
+  padding: 14px 24px;
+  border: 2px solid var(--blue);
   border-radius: 4px;
-  background: var(--gold);
-  color: #293E31;
+  background: var(--blue);
+  color: #FFF8E9;
   font-size: 14px;
   font-weight: 800;
   transition: .2s;
-  box-shadow: 0 5px 14px rgba(0,0,0,.12);
+  box-shadow: 0 4px 12px rgba(41,70,56,.13);
 }
 
 .button:hover {
-  background: #F4CB52;
-  border-color: #F4CB52;
-  color: #243B2D;
+  background: var(--green);
+  border-color: var(--green);
+  color: #FFF8E9;
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(0,0,0,.18);
+  box-shadow: 0 7px 16px rgba(41,70,56,.2);
 }
 
 .button span {
@@ -367,49 +366,39 @@ footer {
   letter-spacing: .5px;
 }
 
-/* INSTAGRAM Y WHATSAPP FLOTANTES */
+/* BOTONES FLOTANTES */
 
 .floating {
   position: fixed !important;
   right: 22px !important;
   bottom: 22px !important;
-  z-index: 9999 !important;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* También funciona si los enlaces están fuera del contenedor .floating */
-
-.float-btn.whatsapp {
-  position: fixed !important;
-  right: 22px !important;
-  bottom: 22px !important;
-  z-index: 9999 !important;
-}
-
-.float-btn.instagram {
-  position: fixed !important;
-  right: 22px !important;
-  bottom: 88px !important;
-  z-index: 9999 !important;
+  z-index: 99999 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+  gap: 12px !important;
 }
 
 .float-btn {
+  position: relative;
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  display: grid;
+  display: grid !important;
   place-items: center;
-  color: #fff !important;
-  font-weight: 800;
-  font-size: 14px;
+  color: #FFFFFF !important;
   box-shadow: 0 5px 18px rgba(0,0,0,.28);
-  border: 2px solid #fff;
+  border: 2px solid #FFFFFF;
   transition: transform .2s, box-shadow .2s;
   text-decoration: none;
   opacity: 1 !important;
   visibility: visible !important;
+}
+
+.float-btn svg {
+  display: block;
+  width: 29px;
+  height: 29px;
 }
 
 .float-btn:hover {
@@ -417,11 +406,11 @@ footer {
   box-shadow: 0 8px 22px rgba(0,0,0,.35);
 }
 
-.whatsapp {
+.float-btn.whatsapp {
   background: #168B50 !important;
 }
 
-.instagram {
+.float-btn.instagram {
   background: linear-gradient(135deg, #8134AF, #DD2A7B, #F58529) !important;
 }
 
@@ -494,19 +483,13 @@ footer {
     bottom: 14px !important;
   }
 
-  .float-btn.whatsapp {
-    right: 14px !important;
-    bottom: 14px !important;
-  }
-
-  .float-btn.instagram {
-    right: 14px !important;
-    bottom: 82px !important;
-  }
-
   .float-btn {
     width: 54px;
     height: 54px;
-    font-size: 13px;
+  }
+
+  .float-btn svg {
+    width: 27px;
+    height: 27px;
   }
 }

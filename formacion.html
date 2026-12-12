@@ -4,25 +4,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Formación en Yogaterapia y Ayurveda | YAM</title>
-
   <meta name="description" content="Una formación integral para profundizar en Yogaterapia y Ayurveda. Aprender a observar, comprender y aplicar herramientas de las tradiciones ancestrales.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/styles.css">
 
   <style>
-    /* GUARDAS ORNAMENTALES YAM */
+    :root {
+      --formation-deep: #315F78;
+      --formation-dark: #244B61;
+      --formation-medium: #527F98;
+      --formation-light: #DCEAF0;
+      --formation-pale: #EDF4F7;
+      --formation-soft: #C5DCE6;
+      --formation-cream: #F3EBDD;
+      --formation-orange: #D97732;
+    }
 
+    body {
+      background: var(--formation-pale);
+    }
+
+    /* Guarda ornamental */
     .yam-ornament {
       width: 100%;
       height: 42px;
-      background-color: var(--cream);
       background-image: url("assets/yam-guarda-fina.png");
       background-repeat: repeat-x;
       background-position: center;
@@ -34,150 +44,202 @@
       background-size: auto 64px;
     }
 
-    /* IDENTIDAD AZUL: FORMACIÓN */
-
+    /* Hero */
     .formation-hero {
-      background: var(--blue);
-      color: var(--cream);
+      background: var(--formation-deep);
+      color: var(--formation-cream);
+      min-height: 590px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .formation-hero .hero-copy {
+      color: var(--formation-cream);
     }
 
     .formation-hero .eyebrow {
-      color: var(--sand);
+      color: var(--formation-soft);
+    }
+
+    .formation-hero h1 {
+      color: var(--formation-cream);
     }
 
     .formation-hero h1 em {
-      color: #E8D9B8;
+      color: #FFFFFF;
     }
 
-    .formation-hero .hero-image {
-      border-color: rgba(243,235,221,.55);
-      box-shadow: 20px 20px 0 rgba(243,235,221,.12);
+    .formation-hero .hero-copy > p:not(.eyebrow) {
+      color: #E4EEF2;
     }
 
-    /* PRESENTACIÓN */
+    .formation-hero .button {
+      background: var(--formation-cream);
+      color: var(--formation-deep);
+    }
 
+    .formation-hero .button:hover {
+      background: var(--formation-orange);
+      color: #FFFFFF;
+    }
+
+    .formation-hero .hero-mark {
+      color: var(--formation-soft);
+    }
+
+    /* Presentación */
     .formation-intro {
-      background: var(--cream);
-      color: var(--ink);
+      background: var(--formation-light);
+      color: var(--formation-dark);
       text-align: center;
-    }
-
-    .formation-intro .section-heading {
-      display: block;
-      max-width: 850px;
-      margin: 0 auto;
-    }
-
-    .formation-intro .section-heading h2 {
-      margin-bottom: 25px;
-    }
-
-    .formation-intro .section-heading > p:last-child {
-      max-width: 720px;
-      margin: 0 auto;
-      color: var(--ink);
-      font-size: 16px;
     }
 
     .formation-intro .eyebrow {
-      color: var(--blue);
+      color: var(--formation-medium);
     }
 
-    /* CONTENIDOS */
+    .formation-intro h2 {
+      color: var(--formation-dark);
+    }
 
+    .formation-intro > p:not(.eyebrow) {
+      color: #405F70;
+    }
+
+    .formation-intro .blue-rule {
+      color: var(--formation-deep);
+    }
+
+    /* Contenidos */
     .formation-topics {
-      background: var(--blue);
-      color: var(--cream);
+      background: var(--formation-medium);
+      color: #FFFFFF;
     }
 
     .formation-topics .eyebrow {
-      color: var(--sand);
+      color: var(--formation-soft);
+    }
+
+    .formation-topics h2 {
+      color: #FFFFFF;
     }
 
     .formation-topics .section-heading > p {
-      color: var(--cream);
+      color: #E8F1F5;
+    }
+
+    .formation-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 42px;
     }
 
     .formation-card {
-      background: var(--sand);
-      color: var(--ink);
-      padding: 35px 28px;
+      background: var(--formation-pale);
+      color: var(--formation-dark);
+      padding: 32px;
+      border-radius: 4px;
+      border-top: 4px solid var(--formation-soft);
       min-height: 250px;
-      display: flex;
-      flex-direction: column;
-      transition: transform .25s, box-shadow .25s;
-    }
-
-    .formation-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 15px 30px rgba(25,45,34,.2);
     }
 
     .formation-card .card-number {
-      color: var(--orange);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      margin-bottom: 28px;
+      color: var(--formation-medium);
+      font-size: 13px;
+      letter-spacing: 2px;
     }
 
     .formation-card h3 {
-      font-size: 30px;
-      margin-bottom: 17px;
+      color: var(--formation-deep);
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      margin: 22px 0 12px;
     }
 
     .formation-card p {
-      font-size: 14px;
+      color: #506A78;
+      line-height: 1.7;
+    }
+
+    /* Experiencia */
+    .formation-experience {
+      background: var(--formation-pale);
+      color: var(--formation-dark);
+    }
+
+    .formation-experience .eyebrow {
+      color: var(--formation-medium);
+    }
+
+    .formation-experience h2 {
+      color: var(--formation-deep);
+    }
+
+    .formation-experience .section-heading > p {
+      color: #506A78;
+    }
+
+    .experience-detail {
+      max-width: 850px;
+      margin: 38px auto 0;
+      padding: 32px;
+      background: var(--formation-light);
+      border-left: 4px solid var(--formation-medium);
+      color: var(--formation-dark);
       line-height: 1.8;
     }
 
-    /* EXPERIENCIA DE APRENDIZAJE */
-
-    .formation-practice {
-      background: var(--sage);
-      color: var(--cream);
+    /* Cierre */
+    .formation-closing {
+      background: var(--formation-dark);
+      color: var(--formation-cream);
       text-align: center;
     }
 
-    .formation-practice .section-heading {
-      display: block;
-      max-width: 750px;
-      margin: 0 auto;
-    }
-
-    .formation-practice .eyebrow {
-      color: #FFF1C9;
-    }
-
-    .formation-practice .section-heading > p:last-child {
-      max-width: 650px;
-      margin: 0 auto;
-      color: var(--cream);
-      font-size: 16px;
-    }
-
-    .formation-practice h2 {
-      margin-bottom: 25px;
-    }
-
-    /* CIERRE */
-
-    .formation-closing {
-      background: var(--cream);
-      color: var(--ink);
-    }
-
     .formation-closing .eyebrow {
-      color: var(--blue);
+      color: var(--formation-soft);
+    }
+
+    .formation-closing h2 {
+      color: #FFFFFF;
+    }
+
+    .formation-closing > p:not(.eyebrow) {
+      color: #E2EDF2;
     }
 
     .formation-closing .button {
-      color: var(--cream);
+      background: var(--formation-cream);
+      color: var(--formation-dark);
     }
 
-    @media (max-width: 850px) {
+    .formation-closing .button:hover {
+      background: var(--formation-orange);
+      color: #FFFFFF;
+    }
+
+    /* Guarda y detalles */
+    .formation-ornament {
+      background-color: var(--formation-pale);
+    }
+
+    /* Responsive */
+    @media (max-width: 800px) {
+      .formation-hero {
+        min-height: auto;
+      }
+
+      .formation-cards {
+        grid-template-columns: 1fr;
+      }
+
       .formation-card {
         min-height: auto;
+      }
+
+      .experience-detail {
+        padding: 24px;
       }
     }
 
@@ -193,7 +255,7 @@
       }
 
       .formation-card {
-        padding: 28px 24px;
+        padding: 26px;
       }
     }
   </style>
@@ -202,7 +264,6 @@
 <body>
 
 <header class="site-header">
-
   <a class="brand" href="index.html">YAM<span>·</span></a>
 
   <nav>
@@ -212,166 +273,117 @@
     <a href="masajes.html">Masajes</a>
     <a href="nosotras.html">Nosotras</a>
   </nav>
-
 </header>
 
 <main>
 
-  <!-- PORTADA AZUL -->
-
+  <!-- HERO AZUL PROFUNDO -->
   <section class="hero formation-hero">
-
     <div class="hero-copy">
-
       <p class="eyebrow">FORMACIÓN · YAM</p>
 
       <h1>
-        Yogaterapia
-        <br>
-        <em>y Ayurveda.</em>
+        Yogaterapia<br>
+        <em>y Ayurveda</em>
       </h1>
 
       <p>
-        Una invitación a profundizar en dos grandes tradiciones
-        de conocimiento y aprender a integrarlas en la vida cotidiana.
+        Una invitación a profundizar en dos grandes tradiciones de conocimiento
+        y aprender a integrarlas en la vida cotidiana.
       </p>
 
-      <a class="button light" href="#propuesta">
+      <a class="button" href="#propuesta">
         Conocé la formación <span>↘</span>
       </a>
-
     </div>
 
-    <div
-      class="hero-image"
-      role="img"
-      aria-label="Naturaleza y bienestar"
-    ></div>
+    <div class="hero-image" role="img" aria-label="Yogaterapia y Ayurveda"></div>
 
-    <span class="hero-mark">YAMI & YAMI · FORMACIÓN</span>
-
+    <span class="hero-mark">YAM · FORMACIÓN</span>
   </section>
 
+  <div class="yam-ornament formation-ornament"></div>
 
-  <!-- GUARDA ORNAMENTAL -->
+  <!-- PRESENTACIÓN AZUL CLARO -->
+  <section class="intro section formation-intro" id="propuesta">
+    <p class="eyebrow">LA PROPUESTA</p>
 
-  <div class="yam-ornament" aria-hidden="true"></div>
+    <h2>
+      Aprender a observar,<br>
+      comprender y acompañar.
+    </h2>
 
+    <p>
+      No hay recetas universales. Cada persona es única, y conocer las
+      herramientas del Yoga y del Ayurveda nos permite ampliar nuestra mirada
+      sobre el cuerpo, la energía, los hábitos y el bienestar.
+    </p>
 
-  <!-- LA PROPUESTA -->
-
-  <section class="section formation-intro" id="propuesta">
-
-    <div class="section-heading">
-
-      <p class="eyebrow">LA PROPUESTA</p>
-
-      <h2>
-        Aprender a observar,
-        <br>
-        comprender y acompañar.
-      </h2>
-
-      <p>
-        No hay recetas universales. Cada persona es única, y conocer
-        las herramientas del Yoga y del Ayurveda nos permite ampliar
-        nuestra mirada sobre el cuerpo, la energía, los hábitos
-        y el bienestar.
-      </p>
-
-    </div>
-
+    <div class="blue-rule"><span>✳</span></div>
   </section>
 
+  <div class="yam-ornament formation-ornament"></div>
 
-  <!-- GUARDA ORNAMENTAL -->
-
-  <div class="yam-ornament" aria-hidden="true"></div>
-
-
-  <!-- CONTENIDOS -->
-
+  <!-- CONTENIDOS AZUL MEDIO -->
   <section class="section formation-topics">
 
     <div class="section-heading">
-
       <div>
         <p class="eyebrow">¿QUÉ VAMOS A EXPLORAR?</p>
-
         <h2>
-          Dos tradiciones,
-          <br>
+          Dos tradiciones,<br>
           una mirada integral.
         </h2>
       </div>
 
       <p>
-        Un recorrido por distintos saberes y herramientas
-        para ampliar nuestra comprensión de cada persona.
+        Un recorrido para conocer, experimentar e integrar herramientas
+        que nos permitan comprender a cada persona en su totalidad.
       </p>
-
     </div>
 
-
-    <div class="cards">
+    <div class="formation-cards">
 
       <article class="formation-card">
-
-        <span class="card-number">01 / YOGA</span>
-
+        <span class="card-number">01</span>
         <h3>Yogaterapia</h3>
-
         <p>
-          El cuerpo, la respiración, las prácticas yóguicas
-          y sus posibilidades de aplicación terapéutica.
+          El cuerpo, la respiración, las prácticas yóguicas y sus posibilidades
+          de aplicación terapéutica.
         </p>
-
       </article>
 
-
       <article class="formation-card">
-
-        <span class="card-number">02 / AYURVEDA</span>
-
+        <span class="card-number">02</span>
         <h3>Ayurveda</h3>
-
         <p>
-          Doshas, prakṛti, vikṛti, alimentación, digestión
-          y hábitos cotidianos.
+          Doshas, prakṛti, vikṛti, alimentación, digestión y hábitos cotidianos.
         </p>
-
       </article>
 
-
       <article class="formation-card">
-
-        <span class="card-number">03 / INTEGRACIÓN</span>
-
+        <span class="card-number">03</span>
         <h3>Mirada integradora</h3>
-
         <p>
-          La observación de cada persona, sus necesidades
-          y sus particularidades.
+          La observación de cada persona, sus necesidades y sus particularidades.
         </p>
-
       </article>
 
     </div>
 
+    <div class="blue-rule"><span>✳</span></div>
   </section>
 
+  <div class="yam-ornament formation-ornament"></div>
 
-  <!-- EXPERIENCIA DE APRENDIZAJE -->
-
-  <section class="section formation-practice">
+  <!-- EXPERIENCIA AZUL MUY CLARO -->
+  <section class="section formation-experience">
 
     <div class="section-heading">
-
       <p class="eyebrow">UNA EXPERIENCIA DE APRENDIZAJE</p>
 
       <h2>
-        Conocimiento para
-        <br>
+        Conocimiento para<br>
         llevar a la práctica.
       </h2>
 
@@ -379,35 +391,31 @@
         Queremos que cada encuentro sea una oportunidad para estudiar,
         experimentar, compartir preguntas y construir una comprensión propia.
       </p>
+    </div>
 
+    <div class="experience-detail">
+      Aprender también implica poner en práctica, observar, hacer preguntas
+      y descubrir cómo los saberes pueden cobrar sentido en la experiencia
+      cotidiana.
     </div>
 
   </section>
 
+  <div class="yam-ornament formation-ornament featured"></div>
 
-  <!-- GUARDA ORNAMENTAL DESTACADA -->
-
-  <div class="yam-ornament featured" aria-hidden="true"></div>
-
-
-  <!-- CIERRE -->
-
+  <!-- CIERRE AZUL OSCURO -->
   <section class="closing section formation-closing">
 
     <p class="eyebrow">¿TE INTERESA?</p>
 
-    <h2>
-      Conocé todos
-      <br>
-      los detalles.
-    </h2>
+    <h2>Conocé todos los detalles.</h2>
 
     <p>
-      Escribinos para recibir información sobre contenidos,
-      fechas, modalidad e inscripción.
+      Escribinos para recibir información sobre contenidos, fechas,
+      modalidad e inscripción.
     </p>
 
-    <a class="button light" data-whatsapp href="#">
+    <a class="button" data-whatsapp href="#">
       Consultar por WhatsApp <span>↗</span>
     </a>
 
@@ -415,15 +423,10 @@
 
 </main>
 
-
 <footer>
-
   <span>YAM · Yogaterapia, Ayurveda y Masajes</span>
-
   <span>La sabiduría también se comparte.</span>
-
 </footer>
-
 
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>

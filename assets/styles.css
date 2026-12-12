@@ -33,6 +33,8 @@ a {
   text-decoration: none;
 }
 
+/* ENCABEZADO */
+
 .site-header {
   min-height: 82px;
   padding: 18px 7%;
@@ -85,17 +87,22 @@ nav a:hover {
 
 .green {
   background: var(--green);
-  color: var(--sand);
+  color: var(--cream);
 }
 
 .sage {
   background: var(--sage);
-  color: #FFF8E9;
+  color: var(--cream);
 }
 
 .earth {
   background: var(--earth);
-  color: #FFF8E9;
+  color: var(--cream);
+}
+
+.hero.green {
+  background: var(--green);
+  color: var(--cream);
 }
 
 .hero-copy {
@@ -152,7 +159,7 @@ h1 em {
   border: 2px solid var(--orange);
   border-radius: 4px;
   background: var(--orange);
-  color: #FFF8E9;
+  color: var(--cream);
   font-size: 14px;
   font-weight: 800;
   transition: .2s;
@@ -160,9 +167,9 @@ h1 em {
 }
 
 .button:hover {
-  background: var(--green);
-  border-color: var(--green);
-  color: #FFF8E9;
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--cream);
   transform: translateY(-2px);
   box-shadow: 0 7px 16px rgba(41,70,56,.2);
 }
@@ -174,6 +181,8 @@ h1 em {
 .light {
   color: var(--sand);
 }
+
+/* IMAGEN DE PORTADA */
 
 .hero-image {
   min-height: 390px;
@@ -205,6 +214,11 @@ h1 em {
   text-align: center;
 }
 
+.intro.sage {
+  background: var(--sage);
+  color: var(--cream);
+}
+
 .intro h2,
 .section-heading h2,
 .closing h2 {
@@ -224,14 +238,14 @@ h1 em {
   align-items: center;
   gap: 15px;
   margin-top: 70px;
-  color: var(--orange);
+  color: var(--blue);
 }
 
 .blue-rule::before,
 .blue-rule::after {
   content: "";
   height: 1px;
-  background: var(--orange);
+  background: var(--blue);
   flex: 1;
   opacity: .65;
 }
@@ -252,17 +266,22 @@ h1 em {
   max-width: 300px;
   font-size: 15px;
   padding-bottom: 8px;
-  color: #294638;
+  color: var(--ink);
   font-weight: 500;
 }
 
 .green .section-heading > p,
 .sage .section-heading > p,
 .earth .section-heading > p {
-  color: #FFF8E9;
+  color: var(--cream);
 }
 
-/* TARJETAS */
+/* PROPUESTAS */
+
+.offer-section.green {
+  background: var(--green);
+  color: var(--cream);
+}
 
 .cards {
   display: grid;
@@ -349,7 +368,7 @@ h1 em {
   margin-left: 7px;
 }
 
-/* CIERRE Y PIE */
+/* CIERRE */
 
 .closing {
   text-align: center;
@@ -357,14 +376,21 @@ h1 em {
   padding-bottom: 110px;
 }
 
+.closing.earth {
+  background: var(--sage);
+  color: var(--cream);
+}
+
 .closing > p:not(.eyebrow) {
   margin: 0 auto 30px;
   max-width: 500px;
 }
 
+/* PIE DE PÁGINA */
+
 footer {
-  background: #294638;
-  color: var(--sand);
+  background: var(--ink);
+  color: var(--cream);
   padding: 28px 7%;
   display: flex;
   justify-content: space-between;
@@ -421,7 +447,7 @@ footer {
   background: linear-gradient(135deg, #8134AF, #DD2A7B, #F58529) !important;
 }
 
-/* ADAPTACIÓN A CELULARES */
+/* ADAPTACIÓN A TABLETS Y CELULARES */
 
 @media (max-width: 850px) {
   .site-header {
@@ -500,69 +526,3 @@ footer {
     height: 27px;
   }
 }
-
-
-/* IDENTIDAD VISUAL YAM · AJUSTE DE COLORES */
-
-/* Portada: verde oscuro */
-.hero.green {
-  background: var(--green);
-  color: var(--cream);
-}
-
-/* Bienvenida: verde claro */
-.intro.sage {
-  background: var(--sage);
-  color: var(--cream);
-}
-
-/* Propuestas: verde oscuro */
-.offer-section.green {
-  background: var(--green);
-  color: var(--cream);
-}
-
-/* Cierre: reemplazamos el marrón por verde claro */
-.closing.earth {
-  background: var(--sage);
-  color: var(--cream);
-}
-
-/* Títulos y textos en crema */
-.hero.green,
-.intro.sage,
-.offer-section.green,
-.closing.earth {
-  color: var(--cream);
-}
-
-/* Destacados naranja Ayurveda */
-.brand span,
-.feature-copy > span,
-.feature-copy b {
-  color: var(--orange);
-}
-
-/* Detalles azules */
-.blue-rule {
-  color: var(--blue);
-}
-
-.blue-rule::before,
-.blue-rule::after {
-  background: var(--blue);
-}
-
-/* Botones con identidad Ayurveda */
-.button {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: var(--cream);
-}
-
-.button:hover {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: var(--cream);
-}
-

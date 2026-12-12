@@ -45,6 +45,21 @@ a {
   gap: 24px;
 }
 
+.site-header .logo,
+.site-footer .logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.site-header .logo span,
+.site-footer .logo span {
+  color: var(--orange);
+}
+
 .brand {
   font-family: 'Playfair Display', serif;
   font-size: 36px;
@@ -60,6 +75,7 @@ nav {
   display: flex;
   gap: 27px;
   flex-wrap: wrap;
+  align-items: center;
 }
 
 nav a {
@@ -72,7 +88,7 @@ nav a:hover {
   color: var(--orange);
 }
 
-/* PORTADA */
+/* PORTADAS */
 
 .hero {
   min-height: 590px;
@@ -105,10 +121,17 @@ nav a:hover {
   color: var(--cream);
 }
 
-.hero-copy {
+.hero-copy,
+.hero-content {
   max-width: 650px;
   position: relative;
   z-index: 1;
+}
+
+.hero-content > p:not(.eyebrow) {
+  max-width: 540px;
+  font-size: 16px;
+  margin-bottom: 28px;
 }
 
 .eyebrow {
@@ -193,6 +216,13 @@ h1 em {
     linear-gradient(135deg, #A8B69A, #536E59 55%, #304C3E);
   border: 1px solid rgba(232,217,184,.5);
   box-shadow: 20px 20px 0 rgba(232,217,184,.12);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Oculta los textos de muestra dentro de los espacios de fotografía */
+.hero-image .image-placeholder {
+  display: none !important;
 }
 
 .hero-mark {
@@ -254,20 +284,29 @@ h1 em {
   font-size: 20px;
 }
 
+/* TÍTULOS Y TEXTOS DE SECCIÓN */
+
 .section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 35px;
-  margin-bottom: 55px;
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  max-width: 850px;
+  margin: 0 auto 25px;
 }
 
 .section-heading > p {
-  max-width: 300px;
+  max-width: 720px;
+  margin: 0 auto;
   font-size: 15px;
-  padding-bottom: 8px;
+  padding: 0;
   color: var(--ink);
   font-weight: 500;
+  text-align: center;
 }
 
 .green .section-heading > p,
@@ -394,9 +433,14 @@ footer {
   padding: 28px 7%;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 20px;
   font-size: 11px;
   letter-spacing: .5px;
+}
+
+.site-footer p {
+  color: var(--cream);
 }
 
 /* BOTONES FLOTANTES */
@@ -447,7 +491,7 @@ footer {
   background: linear-gradient(135deg, #8134AF, #DD2A7B, #F58529) !important;
 }
 
-/* ADAPTACIÓN A TABLETS Y CELULARES */
+/* TABLETS Y CELULARES */
 
 @media (max-width: 850px) {
   .site-header {
@@ -475,11 +519,16 @@ footer {
   }
 
   .section-heading {
-    display: block;
+    max-width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .section-heading h2 {
+    max-width: 100%;
   }
 
   .section-heading > p {
-    margin-top: 20px;
+    max-width: 650px;
   }
 
   .cards {

@@ -4,24 +4,172 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Nosotras | YAM</title>
   <meta name="description" content="Somos YAM: dos Yamis unidas por el Yoga, el Ayurveda y las ganas de compartir saberes y experiencias.">
-  <link rel="stylesheet" href="assets/styles.css">
-</head>
-<body>
 
-<header class="site-header">
-  <a class="logo" href="index.html">YAM<span>.</span></a>
-  <nav>
-    <a href="index.html">Inicio</a>
-    <a href="formacion.html">Formación</a>
-    <a href="taller.html">Taller</a>
-    <a href="masajes.html">Masajes</a>
-    <a href="nosotras.html">Nosotras</a>
-  </nav>
-</header>
+  <!-- TIPOGRAFÍAS ORIGINALES DE YAM -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/styles.css">
+
+  <style>
+    body.nosotras-page {
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .nosotras-page h1,
+    .nosotras-page h2,
+    .nosotras-page h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      line-height: 1.16;
+    }
+
+    /* PORTADA */
+
+    .nosotras-page .hero {
+      background: var(--green);
+      color: var(--cream);
+    }
+
+    .nosotras-page .hero h1 {
+      color: var(--cream);
+    }
+
+    .nosotras-page .hero-content > p:not(.eyebrow) {
+      color: var(--cream);
+    }
+
+    .nosotras-page .hero .eyebrow {
+      color: var(--sand);
+    }
+
+    /* SECCIONES */
+
+    .nosotras-page .section-light {
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .nosotras-page .section-blue {
+      background: var(--blue);
+      color: var(--cream);
+    }
+
+    .nosotras-page .section-sand {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    /* ENCABEZADOS */
+
+    .nosotras-page .section-heading {
+      display: block;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto 55px;
+      text-align: center;
+    }
+
+    .nosotras-page .section-heading h2 {
+      max-width: 850px;
+      margin: 0 auto 25px;
+    }
+
+    .nosotras-page .section-heading > p:not(.eyebrow) {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .nosotras-page .section-light .eyebrow,
+    .nosotras-page .section-sand .eyebrow {
+      color: var(--green);
+    }
+
+    .nosotras-page .section-blue .eyebrow {
+      color: var(--sand);
+    }
+
+    /* TARJETAS */
+
+    .nosotras-page .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .nosotras-page .service-card {
+      background: var(--cream);
+      color: var(--ink);
+      padding: 38px 30px;
+      border: 1px solid rgba(243, 235, 221, .3);
+      text-align: center;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .nosotras-page .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, .12);
+    }
+
+    .nosotras-page .service-card h3 {
+      color: var(--green);
+      font-size: 30px;
+      margin: 12px 0;
+    }
+
+    .nosotras-page .service-card p {
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .nosotras-page .card-number {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    /* BOTONES */
+
+    .nosotras-page a.button,
+    .nosotras-page .button {
+      background: var(--orange);
+      color: var(--cream);
+      border: 1px solid var(--orange);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .nosotras-page a.button:hover,
+    .nosotras-page .button:hover {
+      background: var(--blue);
+      color: var(--cream);
+      border-color: var(--blue);
+    }
+
+    @media (max-width: 850px) {
+      .nosotras-page .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
+    }
+  </style>
+</head>
+
+<body class="nosotras-page">
 
 <main>
+
   <section class="hero section-green">
     <div class="hero-content">
       <p class="eyebrow">QUIÉNES SOMOS</p>
@@ -29,6 +177,7 @@
       <p>YAM nace de las ganas de compartir lo que nos apasiona: enseñar, aprender y explorar los saberes del Yoga, el Ayurveda y las terapias ancestrales.</p>
       <a class="button" href="#nuestra-mirada">Conocé nuestra mirada</a>
     </div>
+
     <div class="hero-image">
       <div class="image-placeholder">Yami & Yami</div>
     </div>
@@ -47,17 +196,20 @@
       <p class="eyebrow">LO QUE NOS UNE</p>
       <h2>Una forma de enseñar y aprender.</h2>
     </div>
+
     <div class="cards-grid">
       <article class="service-card">
         <span class="card-number">01</span>
         <h3>Experiencia</h3>
         <p>Valoramos el recorrido personal y la práctica como parte fundamental del aprendizaje.</p>
       </article>
+
       <article class="service-card">
         <span class="card-number">02</span>
         <h3>Respeto</h3>
         <p>Nos acercamos a cada tradición con respeto por sus conocimientos, contextos y raíces.</p>
       </article>
+
       <article class="service-card">
         <span class="card-number">03</span>
         <h3>Compartir</h3>
@@ -74,17 +226,12 @@
       <a class="button" href="index.html">Explorar YAM</a>
     </div>
   </section>
+
 </main>
 
-<footer class="site-footer">
-  <a class="logo" href="index.html">YAM<span>.</span></a>
-  <p>Yogaterapia · Ayurveda · Terapias ancestrales</p>
-</footer>
-
-<a class="float-btn whatsapp" data-whatsapp href="#" aria-label="WhatsApp">wa</a>
-<a class="float-btn instagram" data-instagram href="#" aria-label="Instagram">ig</a>
-
+<script src="assets/header-footer.js"></script>
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
+
 </body>
 </html>

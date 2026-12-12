@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Una escapada especial 🌿</title>
+<title>Escapada Yogui · Una sorpresa para vos</title>
+
 <style>
 :root {
   --green: #426B55;
@@ -13,7 +14,6 @@
   --blue: #315F78;
   --cream: #E8D9B8;
   --light: #F5EBD7;
-  --earth: #A87955;
 }
 
 * { box-sizing: border-box; }
@@ -241,37 +241,45 @@ button:hover {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.to-name {
-  font-size: 27px;
-  color: var(--light);
-  margin: 10px 0;
-}
-
 .invitation {
   margin: 24px auto;
-  padding: 25px 18px;
+  padding: 30px 20px;
   border-radius: 20px;
   background: var(--cream);
   color: var(--dark);
   max-width: 440px;
 }
 
-.invitation h2 {
-  font-size: 31px;
-  font-weight: normal;
-  margin: 0 0 12px;
+.invitation .eyebrow {
+  color: var(--green);
+  margin-bottom: 18px;
 }
 
-.invitation p {
+.invitation h2 {
+  font-size: clamp(27px, 6vw, 34px);
+  font-weight: normal;
+  line-height: 1.15;
+  margin: 12px 0;
+}
+
+.invitation .description {
   font-size: 16px;
   line-height: 1.6;
+  margin: 20px auto;
+  max-width: 340px;
 }
 
 .date {
-  font: bold 17px Arial, sans-serif;
+  font: bold 28px Arial, sans-serif;
   letter-spacing: 2px;
   color: var(--blue);
-  margin: 22px 0 8px;
+  margin: 25px 0 8px;
+}
+
+.month {
+  font-size: 21px;
+  color: var(--green);
+  margin-bottom: 10px;
 }
 
 .place {
@@ -279,19 +287,37 @@ button:hover {
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--green);
+  margin-bottom: 25px;
 }
 
-.signature {
+.names {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 20px 0;
+}
+
+.invitation .closing {
   font-size: 19px;
-  margin-top: 25px;
-  color: var(--light);
+  font-style: italic;
+  margin: 25px 0 12px;
 }
 
-.ornament {
-  color: var(--cream);
-  font-size: 23px;
-  letter-spacing: 12px;
-  margin: 25px 0 5px;
+.invitation .signature {
+  font-size: 19px;
+  margin: 0;
+  color: var(--green);
+}
+
+.invitation .final-line {
+  font-size: 14px;
+  font-style: italic;
+  margin: 25px 0 0;
+  color: var(--green);
+}
+
+#backButton {
+  margin: 8px auto 0;
+  background: var(--blue);
 }
 
 #shareArea {
@@ -302,19 +328,27 @@ button:hover {
 
 #shareArea button { margin: 6px; }
 
+#copyMessage {
+  font-size: 13px;
+}
+
 @media(max-width:480px) {
+  body { padding: 14px; }
   .page { padding: 38px 20px; }
   .subtitle { font-size: 15px; }
 }
 </style>
 </head>
+
 <body>
 
 <main class="page">
+
   <section id="senderView">
     <div class="eyebrow">Un regalo para disfrutar</div>
     <h1>Escapada<br>Yogui</h1>
     <div class="blue-line"></div>
+
     <p class="subtitle">
       Hay regalos que no vienen envueltos en papel.
       Vienen en forma de experiencias, encuentros y momentos para compartir.
@@ -329,7 +363,9 @@ button:hover {
 
       <button onclick="createGift()">CREAR MI REGALO ✳</button>
     </div>
+
     <p class="small-note">Una sorpresa para abrir y compartir.</p>
+
     <div id="shareArea">
       <p>¡Tu tarjeta está lista! Copiá el enlace y mandalo por WhatsApp.</p>
       <button onclick="copyLink()">COPIAR ENLACE</button>
@@ -338,8 +374,10 @@ button:hover {
   </section>
 
   <section id="recipientView">
+
     <div class="eyebrow">Una sorpresa especial</div>
     <h1>¡Hola, <span id="recipientName"></span>!</h1>
+
     <p class="gift-intro">
       Alguien pensó en vos y quiso regalarte algo distinto.
       ¿Te animás a descubrirlo?
@@ -350,27 +388,49 @@ button:hover {
       <div class="lid"></div>
       <div class="bow"></div>
     </div>
-    <div class="tap-text" id="tapText">Tocá la caja para abrir tu regalo</div>
+
+    <div class="tap-text" id="tapText">
+      Tocá la caja para abrir tu regalo
+    </div>
 
     <div id="reveal">
+
       <div class="invitation">
-        <div class="eyebrow" style="color:#426B55">¡Estás invitada/o!</div>
-        <h2>Escapada Yogui</h2>
-        <p>
-          ¡Te regalaron la experiencia completa!
-          Tres días para practicar yoga, compartir y cambiar un poquito de aire.
+
+        <div class="eyebrow">UNA SORPRESA PARA VOS</div>
+
+        <h2>¡Sorpresaaaa!</h2>
+        <h2>¡Te vas de Escapada Yogui!</h2>
+
+        <p class="description">
+          Una experiencia para disfrutar, practicar, compartir y salir un ratito de la rutina.
         </p>
-        <div class="date">19 · 20 · 21 FEBRERO</div>
+
+        <div class="date">19 · 20 · 21</div>
+        <div class="month">Febrero</div>
         <div class="place">Exaltación de la Cruz</div>
-        <p>¡Qué lindo que puedas venir!</p>
+
+        <div class="names">
+          <div>Para: <strong id="recipientNameCard"></strong></div>
+          <div>De: <strong id="senderNameCard"></strong></div>
+        </div>
+
+        <p class="closing">¡Qué lindo que puedas venir! ♡</p>
+
+        <p class="signature">Yami & Yami</p>
+
+        <p class="final-line">Una escapadita diferente 🌿</p>
+
       </div>
-      <p class="signature">
-        Con mucho cariño,<br>
-        <span id="senderName"></span> ♡
-      </p>
-      <div class="ornament">✳ ✧ ✳</div>
+
+      <button id="backButton" onclick="closeGift()">
+        VOLVER A LA CAJITA
+      </button>
+
     </div>
+
   </section>
+
 </main>
 
 <script>
@@ -388,6 +448,7 @@ function createGift() {
   const url = new URL(window.location.href);
   url.searchParams.set("para", recipient);
   url.searchParams.set("de", sender);
+
   giftLink = url.toString();
 
   document.getElementById("shareArea").style.display = "block";
@@ -397,7 +458,8 @@ function createGift() {
 async function copyLink() {
   try {
     await navigator.clipboard.writeText(giftLink);
-    document.getElementById("copyMessage").textContent = "¡Enlace copiado! Ya podés compartirlo 💚";
+    document.getElementById("copyMessage").textContent =
+      "¡Enlace copiado! Ya podés compartirlo 💚";
   } catch (e) {
     prompt("Copiá este enlace:", giftLink);
   }
@@ -405,6 +467,7 @@ async function copyLink() {
 
 function openGift() {
   const box = document.getElementById("giftBox");
+
   if (box.classList.contains("open")) return;
 
   box.classList.add("open");
@@ -415,6 +478,12 @@ function openGift() {
   }, 650);
 }
 
+function closeGift() {
+  document.getElementById("reveal").style.display = "none";
+  document.getElementById("giftBox").classList.remove("open");
+  document.getElementById("tapText").style.display = "block";
+}
+
 const params = new URLSearchParams(window.location.search);
 const para = params.get("para");
 const de = params.get("de");
@@ -422,9 +491,15 @@ const de = params.get("de");
 if (para || de) {
   document.getElementById("senderView").style.display = "none";
   document.getElementById("recipientView").style.display = "block";
-  document.getElementById("recipientName").textContent = para || "¡vos!";
-  document.getElementById("senderName").textContent = de || "Yami & Yami";
+
+  const recipient = para || "Vos";
+  const sender = de || "Alguien especial";
+
+  document.getElementById("recipientName").textContent = recipient;
+  document.getElementById("recipientNameCard").textContent = recipient;
+  document.getElementById("senderNameCard").textContent = sender;
 }
 </script>
+
 </body>
 </html>

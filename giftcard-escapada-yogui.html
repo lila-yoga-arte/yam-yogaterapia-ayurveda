@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una escapada especial 🌿</title>
+<style>
+:root {
+  --green: #426B55;
+  --dark: #294B3A;
+  --sage: #779477;
+  --blue: #315F78;
+  --cream: #E8D9B8;
+  --light: #F5EBD7;
+  --earth: #A87955;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 15% 15%, #779477 0, transparent 28%),
+    radial-gradient(circle at 90% 85%, #315F78 0, transparent 30%),
+    var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.page {
+  width: 100%;
+  max-width: 620px;
+  text-align: center;
+  position: relative;
+  padding: 42px 30px;
+  border: 1px solid rgba(232,217,184,.35);
+  border-radius: 28px;
+  background: linear-gradient(145deg, #426B55, #294B3A);
+  box-shadow: 0 22px 60px #172c21aa;
+  overflow: hidden;
+}
+
+.page:before, .page:after {
+  content: "✳";
+  position: absolute;
+  color: var(--cream);
+  opacity: .45;
+  font-size: 34px;
+}
+.page:before { top: 18px; left: 22px; }
+.page:after { bottom: 18px; right: 22px; }
+
+.eyebrow {
+  color: var(--cream);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: .9;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 58px);
+  line-height: 1;
+  font-weight: normal;
+  margin: 18px 0 12px;
+  color: var(--light);
+}
+
+.subtitle {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--cream);
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.blue-line {
+  width: 64px;
+  height: 4px;
+  background: var(--blue);
+  border-radius: 5px;
+  margin: 25px auto;
+}
+
+.form-area {
+  max-width: 390px;
+  margin: 30px auto 0;
+  text-align: left;
+  font-family: Arial, sans-serif;
+}
+
+label {
+  display: block;
+  margin: 18px 0 7px;
+  font-size: 13px;
+  color: var(--light);
+}
+
+input {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid rgba(232,217,184,.5);
+  border-radius: 12px;
+  background: var(--light);
+  color: var(--dark);
+  font-size: 16px;
+  outline: none;
+}
+
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 15px 25px;
+  background: var(--blue);
+  color: var(--light);
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: #24485D;
+}
+
+.form-area button {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.small-note {
+  font: 12px Arial, sans-serif;
+  opacity: .75;
+  margin-top: 22px;
+}
+
+#recipientView { display: none; }
+
+.gift-intro {
+  margin: 24px auto 12px;
+  line-height: 1.6;
+  font-size: 17px;
+  max-width: 420px;
+}
+
+.gift-box-wrap {
+  margin: 38px auto 25px;
+  cursor: pointer;
+  width: 180px;
+  height: 170px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+}
+
+.gift-box {
+  position: relative;
+  width: 145px;
+  height: 105px;
+  background: var(--blue);
+  border-radius: 5px 5px 12px 12px;
+  box-shadow: 0 12px 25px #172c2155;
+}
+
+.gift-box:before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 100%;
+  background: var(--cream);
+  left: 60px;
+}
+
+.gift-box:after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 15px;
+  background: #477D91;
+  top: 0;
+}
+
+.lid {
+  position: absolute;
+  width: 165px;
+  height: 28px;
+  bottom: 100px;
+  left: 7px;
+  border-radius: 7px;
+  background: var(--sage);
+  transform-origin: 15% 100%;
+  transition: transform .8s ease;
+  z-index: 2;
+}
+
+.bow {
+  position: absolute;
+  bottom: 123px;
+  left: 68px;
+  width: 44px;
+  height: 25px;
+  border: 7px solid var(--cream);
+  border-radius: 50% 50% 0 50%;
+  transform: rotate(15deg);
+  z-index: 3;
+  transition: .8s;
+}
+
+.gift-box-wrap.open .lid {
+  transform: translate(-22px,-42px) rotate(-28deg);
+}
+
+.gift-box-wrap.open .bow {
+  transform: translate(-20px,-45px) rotate(-28deg);
+}
+
+.tap-text {
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+  color: var(--cream);
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+#reveal {
+  display: none;
+  animation: appear .9s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.to-name {
+  font-size: 27px;
+  color: var(--light);
+  margin: 10px 0;
+}
+
+.invitation {
+  margin: 24px auto;
+  padding: 25px 18px;
+  border-radius: 20px;
+  background: var(--cream);
+  color: var(--dark);
+  max-width: 440px;
+}
+
+.invitation h2 {
+  font-size: 31px;
+  font-weight: normal;
+  margin: 0 0 12px;
+}
+
+.invitation p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.date {
+  font: bold 17px Arial, sans-serif;
+  letter-spacing: 2px;
+  color: var(--blue);
+  margin: 22px 0 8px;
+}
+
+.place {
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.signature {
+  font-size: 19px;
+  margin-top: 25px;
+  color: var(--light);
+}
+
+.ornament {
+  color: var(--cream);
+  font-size: 23px;
+  letter-spacing: 12px;
+  margin: 25px 0 5px;
+}
+
+#shareArea {
+  display: none;
+  margin-top: 25px;
+  font-family: Arial, sans-serif;
+}
+
+#shareArea button { margin: 6px; }
+
+@media(max-width:480px) {
+  .page { padding: 38px 20px; }
+  .subtitle { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<main class="page">
+  <section id="senderView">
+    <div class="eyebrow">Un regalo para disfrutar</div>
+    <h1>Escapada<br>Yogui</h1>
+    <div class="blue-line"></div>
+    <p class="subtitle">
+      Hay regalos que no vienen envueltos en papel.
+      Vienen en forma de experiencias, encuentros y momentos para compartir.
+    </p>
+
+    <div class="form-area">
+      <label for="recipient">¿Para quién es este regalo?</label>
+      <input id="recipient" type="text" placeholder="Nombre de quien lo recibe">
+
+      <label for="sender">¿De parte de quién?</label>
+      <input id="sender" type="text" placeholder="Tu nombre">
+
+      <button onclick="createGift()">CREAR MI REGALO ✳</button>
+    </div>
+    <p class="small-note">Una sorpresa para abrir y compartir.</p>
+    <div id="shareArea">
+      <p>¡Tu tarjeta está lista! Copiá el enlace y mandalo por WhatsApp.</p>
+      <button onclick="copyLink()">COPIAR ENLACE</button>
+      <p id="copyMessage"></p>
+    </div>
+  </section>
+
+  <section id="recipientView">
+    <div class="eyebrow">Una sorpresa especial</div>
+    <h1>¡Hola, <span id="recipientName"></span>!</h1>
+    <p class="gift-intro">
+      Alguien pensó en vos y quiso regalarte algo distinto.
+      ¿Te animás a descubrirlo?
+    </p>
+
+    <div class="gift-box-wrap" id="giftBox" onclick="openGift()">
+      <div class="gift-box"></div>
+      <div class="lid"></div>
+      <div class="bow"></div>
+    </div>
+    <div class="tap-text" id="tapText">Tocá la caja para abrir tu regalo</div>
+
+    <div id="reveal">
+      <div class="invitation">
+        <div class="eyebrow" style="color:#426B55">¡Estás invitada/o!</div>
+        <h2>Escapada Yogui</h2>
+        <p>
+          ¡Te regalaron la experiencia completa!
+          Tres días para practicar yoga, compartir y cambiar un poquito de aire.
+        </p>
+        <div class="date">19 · 20 · 21 FEBRERO</div>
+        <div class="place">Exaltación de la Cruz</div>
+        <p>¡Qué lindo que puedas venir!</p>
+      </div>
+      <p class="signature">
+        Con mucho cariño,<br>
+        <span id="senderName"></span> ♡
+      </p>
+      <div class="ornament">✳ ✧ ✳</div>
+    </div>
+  </section>
+</main>
+
+<script>
+let giftLink = "";
+
+function createGift() {
+  const recipient = document.getElementById("recipient").value.trim();
+  const sender = document.getElementById("sender").value.trim();
+
+  if (!recipient || !sender) {
+    alert("Completá los dos nombres para crear tu regalo 😊");
+    return;
+  }
+
+  const url = new URL(window.location.href);
+  url.searchParams.set("para", recipient);
+  url.searchParams.set("de", sender);
+  giftLink = url.toString();
+
+  document.getElementById("shareArea").style.display = "block";
+  document.getElementById("copyMessage").textContent = "";
+}
+
+async function copyLink() {
+  try {
+    await navigator.clipboard.writeText(giftLink);
+    document.getElementById("copyMessage").textContent = "¡Enlace copiado! Ya podés compartirlo 💚";
+  } catch (e) {
+    prompt("Copiá este enlace:", giftLink);
+  }
+}
+
+function openGift() {
+  const box = document.getElementById("giftBox");
+  if (box.classList.contains("open")) return;
+
+  box.classList.add("open");
+  document.getElementById("tapText").style.display = "none";
+
+  setTimeout(() => {
+    document.getElementById("reveal").style.display = "block";
+  }, 650);
+}
+
+const params = new URLSearchParams(window.location.search);
+const para = params.get("para");
+const de = params.get("de");
+
+if (para || de) {
+  document.getElementById("senderView").style.display = "none";
+  document.getElementById("recipientView").style.display = "block";
+  document.getElementById("recipientName").textContent = para || "¡vos!";
+  document.getElementById("senderName").textContent = de || "Yami & Yami";
+}
+</script>
+</body>
+</html>

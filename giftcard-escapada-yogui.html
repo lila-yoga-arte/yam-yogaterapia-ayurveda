@@ -250,11 +250,6 @@ button:hover {
   max-width: 440px;
 }
 
-.invitation .eyebrow {
-  color: var(--green);
-  margin-bottom: 18px;
-}
-
 .invitation h2 {
   font-size: clamp(27px, 6vw, 34px);
   font-weight: normal;
@@ -294,6 +289,12 @@ button:hover {
   font-size: 16px;
   line-height: 1.8;
   margin: 20px 0;
+}
+
+.invitation .love {
+  font-size: 17px;
+  margin: 20px 0;
+  color: var(--green);
 }
 
 .invitation .closing {
@@ -395,13 +396,11 @@ button:hover {
 
       <div class="invitation">
 
-        <div class="eyebrow">UNA SORPRESA PARA VOS</div>
-
-        <h2>¡Estás invitada!</h2>
-        <h2>¡Tenés una escapada esperándote!</h2>
+        <h2>¡Sorpresaaaa!</h2>
+        <h2>¡Te vas de Escapada Yogui!</h2>
 
         <p class="description">
-          Te regalaron un lugar para compartir un día diferente, con yoga, naturaleza y un poquito de tiempo para vos.
+          Una experiencia para disfrutar, practicar, compartir y salir un ratito de la rutina.
         </p>
 
         <div class="date">19 · 20 · 21</div>
@@ -409,21 +408,26 @@ button:hover {
         <div class="place">Exaltación de la Cruz</div>
 
         <div class="names">
-          <div>Para: <strong id="recipientNameCard"></strong></div>
-          <div>De: <strong id="senderNameCard"></strong></div>
+          <div><strong>Para:</strong> <span id="recipientNameCard"></span></div>
+        </div>
+
+        <p class="love">Con amor</p>
+
+        <div class="names">
+          <div><strong>De:</strong> <span id="senderNameCard"></span></div>
         </div>
 
         <p class="closing">¡Qué lindo que puedas venir! ♡</p>
 
-        <p class="signature">Yami & Yami ♡</p>
-
-        <p class="final-line">Una escapadita diferente 🌿</p>
+        <p class="signature">Yami & Yami</p>
 
       </div>
 
       <button id="backButton" onclick="closeGift()">
         VOLVER A LA CAJITA
       </button>
+
+      <p class="final-line">Una escapadita diferente 🌿</p>
 
     </div>
 

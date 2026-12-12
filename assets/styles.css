@@ -500,3 +500,69 @@ footer {
     height: 27px;
   }
 }
+
+
+/* IDENTIDAD VISUAL YAM · AJUSTE DE COLORES */
+
+/* Portada: verde oscuro */
+.hero.green {
+  background: var(--green);
+  color: var(--cream);
+}
+
+/* Bienvenida: verde claro */
+.intro.sage {
+  background: var(--sage);
+  color: var(--cream);
+}
+
+/* Propuestas: verde oscuro */
+.offer-section.green {
+  background: var(--green);
+  color: var(--cream);
+}
+
+/* Cierre: reemplazamos el marrón por verde claro */
+.closing.earth {
+  background: var(--sage);
+  color: var(--cream);
+}
+
+/* Títulos y textos en crema */
+.hero.green,
+.intro.sage,
+.offer-section.green,
+.closing.earth {
+  color: var(--cream);
+}
+
+/* Destacados naranja Ayurveda */
+.brand span,
+.feature-copy > span,
+.feature-copy b {
+  color: var(--orange);
+}
+
+/* Detalles azules */
+.blue-rule {
+  color: var(--blue);
+}
+
+.blue-rule::before,
+.blue-rule::after {
+  background: var(--blue);
+}
+
+/* Botones con identidad Ayurveda */
+.button {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--cream);
+}
+
+.button:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--cream);
+}
+

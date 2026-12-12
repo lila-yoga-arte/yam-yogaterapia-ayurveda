@@ -22,8 +22,27 @@
       --ancestral-orange: #D97732;
     }
 
+    /* TIPOGRAFÍAS */
+
     body.ancestral-page {
       background: var(--ancestral-pale);
+      color: var(--ancestral-deep);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
+    }
+
+    .ancestral-page h1,
+    .ancestral-page h2,
+    .ancestral-page h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      line-height: 1.16;
+    }
+
+    .ancestral-page p,
+    .ancestral-page a,
+    .ancestral-page span {
+      font-family: 'DM Sans', sans-serif;
     }
 
     /* HERO */
@@ -80,15 +99,10 @@
       text-align: center;
     }
 
-    .ancestral-page .section-heading h2,
-    .ancestral-page .section-heading p,
-    .ancestral-page .eyebrow {
-      color: var(--ancestral-cream);
-    }
-
     .ancestral-page .section-heading h2 {
       max-width: 850px;
       margin: 0 auto 25px;
+      color: var(--ancestral-cream);
     }
 
     .ancestral-page .section-heading > p:not(.eyebrow) {
@@ -98,10 +112,15 @@
       text-align: center;
       font-size: 15px;
       font-weight: 500;
+      color: var(--ancestral-cream);
     }
 
     .ancestral-page .eyebrow {
-      letter-spacing: 0.12em;
+      color: var(--ancestral-cream);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
     }
 
     /* TARJETAS */
@@ -130,10 +149,13 @@
 
     .ancestral-page .service-card h3 {
       color: var(--ancestral-deep);
+      font-size: 31px;
+      margin-bottom: 17px;
     }
 
     .ancestral-page .service-card p {
       color: var(--ancestral-green);
+      font-size: 14px;
     }
 
     .ancestral-page .card-number {
@@ -147,9 +169,15 @@
 
     .ancestral-page a.button,
     .ancestral-page .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: var(--ancestral-orange) !important;
       color: var(--ancestral-cream) !important;
-      border: 1px solid var(--ancestral-orange) !important;
+      border: 2px solid var(--ancestral-orange) !important;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
     }
 
     .ancestral-page a.button:hover,
@@ -173,6 +201,8 @@
     .ancestral-page .yam-ornament.featured {
       height: 64px;
     }
+
+    /* RESPONSIVE */
 
     @media (max-width: 850px) {
       .ancestral-page .cards-grid {

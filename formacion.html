@@ -24,8 +24,8 @@
     }
 
     body.formation-page {
-      background: var(--formation-cream);
-      color: var(--formation-deep);
+      background: var(--formation-deep);
+      color: var(--formation-cream);
     }
 
     /* ENCABEZADO COMPARTIDO */
@@ -46,7 +46,7 @@
       color: var(--formation-orange) !important;
     }
 
-    /* PORTADA */
+    /* PORTADA - AZUL DHANVANTARI */
 
     .formation-page .formation-hero {
       background: var(--formation-deep);
@@ -77,17 +77,21 @@
       box-shadow: 20px 20px 0 rgba(243,235,221,.12);
     }
 
-    /* PRESENTACIÓN */
+    /* PRESENTACIÓN - AZUL MEDIO */
 
     .formation-page .formation-intro {
-      background: var(--formation-cream);
-      color: var(--formation-deep);
+      background: var(--formation-medium);
+      color: var(--formation-cream);
       text-align: center;
     }
 
-    .formation-page .formation-intro .eyebrow,
-    .formation-page .formation-closing .eyebrow {
-      color: var(--formation-medium);
+    .formation-page .formation-intro .eyebrow {
+      color: var(--formation-cream);
+    }
+
+    .formation-page .formation-intro h2,
+    .formation-page .formation-intro .section-heading > p:not(.eyebrow) {
+      color: var(--formation-cream);
     }
 
     /* TÍTULOS Y TEXTOS */
@@ -114,15 +118,10 @@
       line-height: 1.8;
     }
 
-    .formation-page .formation-intro .section-heading h2,
-    .formation-page .formation-intro .section-heading > p:not(.eyebrow) {
-      color: var(--formation-deep);
-    }
-
-    /* CONTENIDOS */
+    /* CONTENIDOS - AZUL DHANVANTARI */
 
     .formation-page .formation-topics {
-      background: var(--formation-medium);
+      background: var(--formation-deep);
       color: var(--formation-cream);
     }
 
@@ -176,10 +175,10 @@
       line-height: 1.8;
     }
 
-    /* EXPERIENCIA DE APRENDIZAJE */
+    /* EXPERIENCIA DE APRENDIZAJE - AZUL MEDIO */
 
     .formation-page .formation-practice {
-      background: var(--formation-deep);
+      background: var(--formation-medium);
       color: var(--formation-cream);
       text-align: center;
     }
@@ -207,23 +206,27 @@
       background-size: auto 64px;
     }
 
-    /* CIERRE */
+    /* CIERRE - AZUL DHANVANTARI */
 
     .formation-page .formation-closing {
-      background: var(--formation-cream);
-      color: var(--formation-deep);
+      background: var(--formation-deep);
+      color: var(--formation-cream);
       text-align: center;
     }
 
+    .formation-page .formation-closing .eyebrow,
+    .formation-page .formation-closing h2,
+    .formation-page .formation-closing > p:not(.eyebrow) {
+      color: var(--formation-cream);
+    }
+
     .formation-page .formation-closing h2 {
-      color: var(--formation-deep);
       margin-bottom: 25px;
     }
 
     .formation-page .formation-closing > p:not(.eyebrow) {
       max-width: 550px;
       margin: 0 auto 30px;
-      color: var(--formation-deep);
     }
 
     /* BOTONES */
@@ -237,9 +240,9 @@
 
     .formation-page a.button:hover,
     .formation-page .button:hover {
-      background: var(--formation-deep) !important;
+      background: var(--formation-medium) !important;
       color: var(--formation-cream) !important;
-      border-color: var(--formation-deep) !important;
+      border-color: var(--formation-medium) !important;
     }
 
     /* FOOTER COMPARTIDO */

@@ -10,6 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/styles.css">
@@ -20,30 +21,11 @@
       --formation-medium: #527F98;
       --formation-cream: #F3EBDD;
       --formation-orange: #D97732;
-      --formation-green: #426B55;
     }
 
     body.formation-page {
       background: var(--formation-deep);
       color: var(--formation-cream);
-    }
-
-    /* ENCABEZADO COMPARTIDO */
-
-    .formation-page .site-header {
-      background: var(--formation-green) !important;
-      color: var(--formation-cream) !important;
-      font-family: inherit;
-    }
-
-    .formation-page .site-header .logo,
-    .formation-page .site-header nav a {
-      color: var(--formation-cream) !important;
-    }
-
-    .formation-page .site-header .logo span,
-    .formation-page .site-footer .logo span {
-      color: var(--formation-orange) !important;
     }
 
     /* PORTADA - AZUL DHANVANTARI */
@@ -85,10 +67,7 @@
       text-align: center;
     }
 
-    .formation-page .formation-intro .eyebrow {
-      color: var(--formation-cream);
-    }
-
+    .formation-page .formation-intro .eyebrow,
     .formation-page .formation-intro h2,
     .formation-page .formation-intro .section-heading > p:not(.eyebrow) {
       color: var(--formation-cream);
@@ -216,7 +195,8 @@
 
     .formation-page .formation-closing .eyebrow,
     .formation-page .formation-closing h2,
-    .formation-page .formation-closing > p:not(.eyebrow) {
+    .formation-page .formation-closing > p:not(.eyebrow),
+    .formation-page .formation-closing .section-heading > p:not(.eyebrow) {
       color: var(--formation-cream);
     }
 
@@ -224,7 +204,7 @@
       margin-bottom: 25px;
     }
 
-    .formation-page .formation-closing > p:not(.eyebrow) {
+    .formation-page .formation-closing .section-heading > p:not(.eyebrow) {
       max-width: 550px;
       margin: 0 auto 30px;
     }
@@ -243,19 +223,6 @@
       background: var(--formation-medium) !important;
       color: var(--formation-cream) !important;
       border-color: var(--formation-medium) !important;
-    }
-
-    /* FOOTER COMPARTIDO */
-
-    .formation-page .site-footer {
-      background: var(--formation-green) !important;
-      color: var(--formation-cream) !important;
-      font-family: inherit;
-    }
-
-    .formation-page .site-footer .logo,
-    .formation-page .site-footer p {
-      color: var(--formation-cream) !important;
     }
 
     @media (max-width: 850px) {
@@ -288,17 +255,6 @@
 </head>
 
 <body class="formation-page">
-
-<header class="site-header">
-  <a class="logo" href="index.html">YAM<span>.</span></a>
-  <nav>
-    <a href="index.html">Inicio</a>
-    <a href="formacion.html">Formación</a>
-    <a href="taller.html">Taller</a>
-    <a href="masajes.html">Masajes</a>
-    <a href="nosotras.html">Nosotras</a>
-  </nav>
-</header>
 
 <main>
 
@@ -452,14 +408,7 @@
 
 </main>
 
-<footer class="site-footer">
-  <a class="logo" href="index.html">YAM<span>.</span></a>
-  <p>Yogaterapia · Ayurveda · Terapias ancestrales</p>
-</footer>
-
-<a class="float-btn whatsapp" data-whatsapp href="#" aria-label="WhatsApp">wa</a>
-<a class="float-btn instagram" data-instagram href="#" aria-label="Instagram">ig</a>
-
+<script src="assets/header-footer.js"></script>
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
 

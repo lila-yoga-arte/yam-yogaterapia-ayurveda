@@ -24,7 +24,26 @@
       background: var(--ancestral-pale);
     }
 
+    /* ENCABEZADO COMPARTIDO */
+
+    .ancestral-page .site-header {
+      background: var(--ancestral-green) !important;
+      color: var(--ancestral-cream) !important;
+      font-family: inherit;
+    }
+
+    .ancestral-page .site-header .logo,
+    .ancestral-page .site-header nav a {
+      color: var(--ancestral-cream) !important;
+    }
+
+    .ancestral-page .site-header .logo span,
+    .ancestral-page .site-footer .logo span {
+      color: var(--ancestral-orange) !important;
+    }
+
     /* HERO */
+
     .ancestral-page .hero {
       background: var(--ancestral-deep);
       color: var(--ancestral-cream);
@@ -36,7 +55,7 @@
     }
 
     .ancestral-page .hero .eyebrow {
-      color: #D5E2D2;
+      color: var(--ancestral-light);
     }
 
     .ancestral-page .image-placeholder {
@@ -46,6 +65,7 @@
     }
 
     /* SECCIONES */
+
     .ancestral-page #propuesta {
       background: var(--ancestral-green);
       color: var(--ancestral-cream);
@@ -66,10 +86,34 @@
       color: var(--ancestral-cream);
     }
 
+    /* TÍTULOS Y TEXTOS */
+
+    .ancestral-page .section-heading {
+      display: block;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto 55px;
+      text-align: center;
+    }
+
     .ancestral-page .section-heading h2,
     .ancestral-page .section-heading p,
     .ancestral-page .eyebrow {
       color: var(--ancestral-cream);
+    }
+
+    .ancestral-page .section-heading h2 {
+      max-width: 850px;
+      margin: 0 auto 25px;
+    }
+
+    .ancestral-page .section-heading > p:not(.eyebrow) {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 500;
     }
 
     .ancestral-page .eyebrow {
@@ -77,23 +121,46 @@
     }
 
     /* TARJETAS */
+
+    .ancestral-page .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
     .ancestral-page .service-card {
       background: var(--ancestral-cream);
       color: var(--ancestral-deep);
       border: 1px solid rgba(49, 84, 65, 0.12);
+      padding: 38px 30px;
+      text-align: center;
+      transition: transform .25s, box-shadow .25s;
     }
 
-    .ancestral-page .service-card h3,
-    .ancestral-page .service-card p,
-    .ancestral-page .card-number {
+    .ancestral-page .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(49, 84, 65, .12);
+    }
+
+    .ancestral-page .service-card h3 {
       color: var(--ancestral-deep);
+    }
+
+    .ancestral-page .service-card p {
+      color: var(--ancestral-green);
     }
 
     .ancestral-page .card-number {
       color: var(--ancestral-orange);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
     }
 
     /* BOTONES */
+
     .ancestral-page a.button,
     .ancestral-page .button {
       background: var(--ancestral-orange) !important;
@@ -109,6 +176,7 @@
     }
 
     /* GUARDA ORNAMENTAL */
+
     .ancestral-page .yam-ornament {
       width: 100%;
       height: 42px;
@@ -122,14 +190,24 @@
       height: 64px;
     }
 
-    /* PIE */
+    /* FOOTER COMPARTIDO */
+
     .ancestral-page .site-footer {
-      background: var(--ancestral-deep);
-      color: var(--ancestral-cream);
+      background: var(--ancestral-green) !important;
+      color: var(--ancestral-cream) !important;
+      font-family: inherit;
     }
 
+    .ancestral-page .site-footer .logo,
     .ancestral-page .site-footer p {
-      color: var(--ancestral-cream);
+      color: var(--ancestral-cream) !important;
+    }
+
+    @media (max-width: 850px) {
+      .ancestral-page .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
     }
 
     @media (max-width: 600px) {

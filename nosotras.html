@@ -10,7 +10,6 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/styles.css">
@@ -19,12 +18,14 @@
     :root {
       --nosotras-orange: #D97732;
       --nosotras-soft: #EBA875;
+      --nosotras-blue: #527F98;
+      --nosotras-deep-blue: #315F78;
       --nosotras-cream: #F3EBDD;
     }
 
     body.nosotras-page {
       background: var(--nosotras-soft);
-      color: var(--nosotras-cream);
+      color: var(--nosotras-deep-blue);
       font-family: 'DM Sans', sans-serif;
     }
 
@@ -34,20 +35,23 @@
       font-family: 'Playfair Display', serif;
       font-weight: 500;
       line-height: 1.16;
-      color: var(--nosotras-cream);
+      color: var(--nosotras-blue);
     }
 
     /* PORTADA */
 
     .nosotras-page .hero {
       background: var(--nosotras-orange);
-      color: var(--nosotras-cream);
+      color: var(--nosotras-deep-blue);
     }
 
-    .nosotras-page .hero h1,
+    .nosotras-page .hero h1 {
+      color: var(--nosotras-blue);
+    }
+
     .nosotras-page .hero p,
     .nosotras-page .hero .eyebrow {
-      color: var(--nosotras-cream);
+      color: var(--nosotras-deep-blue);
     }
 
     /* SECCIONES */
@@ -55,41 +59,24 @@
     .nosotras-page .section-light,
     .nosotras-page .section-sand {
       background: var(--nosotras-soft);
-      color: var(--nosotras-cream);
+      color: var(--nosotras-deep-blue);
     }
 
     .nosotras-page .section-blue {
       background: var(--nosotras-orange);
-      color: var(--nosotras-cream);
-    }
-
-    /* ENCABEZADOS */
-
-    .nosotras-page .section-heading {
-      display: block;
-      width: 100%;
-      max-width: 900px;
-      margin: 0 auto 55px;
-      text-align: center;
+      color: var(--nosotras-deep-blue);
     }
 
     .nosotras-page .section-heading h2 {
-      max-width: 850px;
-      margin: 0 auto 25px;
-      color: var(--nosotras-cream);
+      color: var(--nosotras-blue);
     }
 
     .nosotras-page .section-heading > p:not(.eyebrow) {
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: center;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--nosotras-cream);
+      color: var(--nosotras-deep-blue);
     }
 
     .nosotras-page .eyebrow {
-      color: var(--nosotras-cream);
+      color: var(--nosotras-deep-blue);
     }
 
     /* TARJETAS */
@@ -104,31 +91,31 @@
 
     .nosotras-page .service-card {
       background: var(--nosotras-soft);
-      color: var(--nosotras-cream);
+      color: var(--nosotras-deep-blue);
       padding: 38px 30px;
-      border: 1px solid rgba(243, 235, 221, .4);
+      border: 1px solid rgba(49, 95, 120, .25);
       text-align: center;
       transition: transform .25s, box-shadow .25s;
     }
 
     .nosotras-page .service-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 12px 25px rgba(120, 55, 20, .15);
+      box-shadow: 0 12px 25px rgba(49, 95, 120, .12);
     }
 
     .nosotras-page .service-card h3 {
-      color: var(--nosotras-cream);
+      color: var(--nosotras-blue);
       font-size: 30px;
       margin: 12px 0;
     }
 
     .nosotras-page .service-card p {
-      color: var(--nosotras-cream);
+      color: var(--nosotras-deep-blue);
       font-size: 14px;
     }
 
     .nosotras-page .card-number {
-      color: var(--nosotras-orange);
+      color: var(--nosotras-deep-blue);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 2px;
@@ -139,7 +126,7 @@
     .nosotras-page a.button,
     .nosotras-page .button {
       background: var(--nosotras-cream);
-      color: var(--nosotras-orange);
+      color: var(--nosotras-deep-blue);
       border: 1px solid var(--nosotras-cream);
       font-family: 'DM Sans', sans-serif;
       font-weight: 700;
@@ -147,9 +134,16 @@
 
     .nosotras-page a.button:hover,
     .nosotras-page .button:hover {
-      background: var(--nosotras-orange);
+      background: var(--nosotras-blue);
       color: var(--nosotras-cream);
-      border-color: var(--nosotras-cream);
+      border-color: var(--nosotras-blue);
+    }
+
+    /* IMAGEN */
+
+    .nosotras-page .image-placeholder {
+      color: var(--nosotras-deep-blue);
+      border: 1px solid rgba(49, 95, 120, .35);
     }
 
     @media (max-width: 850px) {

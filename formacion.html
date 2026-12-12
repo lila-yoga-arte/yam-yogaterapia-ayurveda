@@ -18,15 +18,32 @@
     :root {
       --formation-deep: #315F78;
       --formation-medium: #527F98;
-      --formation-sky: #A8C5D2;
-      --formation-pale: #DCE9ED;
       --formation-cream: #F3EBDD;
       --formation-orange: #D97732;
+      --formation-green: #426B55;
     }
 
     body.formation-page {
       background: var(--formation-cream);
       color: var(--formation-deep);
+    }
+
+    /* ENCABEZADO COMPARTIDO */
+
+    .formation-page .site-header {
+      background: var(--formation-green) !important;
+      color: var(--formation-cream) !important;
+      font-family: inherit;
+    }
+
+    .formation-page .site-header .logo,
+    .formation-page .site-header nav a {
+      color: var(--formation-cream) !important;
+    }
+
+    .formation-page .site-header .logo span,
+    .formation-page .site-footer .logo span {
+      color: var(--formation-orange) !important;
     }
 
     /* PORTADA */
@@ -37,29 +54,45 @@
     }
 
     .formation-page .formation-hero .eyebrow {
-      color: var(--formation-sky);
+      color: var(--formation-cream);
+      opacity: .85;
+    }
+
+    .formation-page .formation-hero h1 {
+      color: var(--formation-cream);
     }
 
     .formation-page .formation-hero h1 em {
-      color: var(--formation-sky);
+      color: var(--formation-medium);
+      font-style: normal;
+    }
+
+    .formation-page .formation-hero .hero-copy > p:not(.eyebrow) {
+      color: var(--formation-cream);
+      max-width: 540px;
     }
 
     .formation-page .formation-hero .hero-image {
-      border-color: rgba(243,235,221,.55);
+      border: 1px solid rgba(243,235,221,.35);
       box-shadow: 20px 20px 0 rgba(243,235,221,.12);
     }
 
     /* PRESENTACIÓN */
 
     .formation-page .formation-intro {
-      background: var(--formation-pale);
+      background: var(--formation-cream);
       color: var(--formation-deep);
       text-align: center;
     }
 
-    .formation-page .formation-intro .section-heading,
-    .formation-page .formation-practice .section-heading,
-    .formation-page .formation-topics .section-heading {
+    .formation-page .formation-intro .eyebrow,
+    .formation-page .formation-closing .eyebrow {
+      color: var(--formation-medium);
+    }
+
+    /* TÍTULOS Y TEXTOS */
+
+    .formation-page .section-heading {
       display: block;
       width: 100%;
       max-width: 900px;
@@ -72,19 +105,17 @@
       margin: 0 auto 25px;
     }
 
-    .formation-page .section-heading > p {
+    .formation-page .section-heading > p:not(.eyebrow) {
       max-width: 720px;
       margin: 0 auto;
       padding: 0;
       font-size: 16px;
       text-align: center;
+      line-height: 1.8;
     }
 
-    .formation-page .formation-intro .eyebrow {
-      color: var(--formation-medium);
-    }
-
-    .formation-page .formation-intro .section-heading > p:last-child {
+    .formation-page .formation-intro .section-heading h2,
+    .formation-page .formation-intro .section-heading > p:not(.eyebrow) {
       color: var(--formation-deep);
     }
 
@@ -95,16 +126,22 @@
       color: var(--formation-cream);
     }
 
-    .formation-page .formation-topics .eyebrow {
-      color: var(--formation-pale);
-    }
-
-    .formation-page .formation-topics .section-heading > p {
+    .formation-page .formation-topics .eyebrow,
+    .formation-page .formation-topics h2,
+    .formation-page .formation-topics .section-heading > p:not(.eyebrow) {
       color: var(--formation-cream);
     }
 
+    .formation-page .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
     .formation-page .formation-card {
-      background: var(--formation-pale);
+      background: var(--formation-cream);
       color: var(--formation-deep);
       padding: 35px 28px;
       min-height: 250px;
@@ -120,10 +157,10 @@
     }
 
     .formation-page .formation-card .card-number {
-      color: var(--formation-medium);
+      color: var(--formation-orange);
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       margin-bottom: 28px;
     }
 
@@ -142,55 +179,15 @@
     /* EXPERIENCIA DE APRENDIZAJE */
 
     .formation-page .formation-practice {
-      background: var(--formation-sky);
-      color: var(--formation-deep);
+      background: var(--formation-deep);
+      color: var(--formation-cream);
       text-align: center;
     }
 
-    .formation-page .formation-practice .eyebrow {
-      color: var(--formation-deep);
-    }
-
-    .formation-page .formation-practice .section-heading > p:last-child {
-      color: var(--formation-deep);
-    }
-
-    .formation-page .formation-practice h2 {
-      margin-bottom: 25px;
-      color: var(--formation-deep);
-    }
-
-    /* CIERRE */
-
-    .formation-page .formation-closing {
-      background: var(--formation-pale);
-      color: var(--formation-deep);
-      text-align: center;
-    }
-
-    .formation-page .formation-closing .eyebrow {
-      color: var(--formation-medium);
-    }
-
-    .formation-page .formation-closing > p:not(.eyebrow) {
-      max-width: 550px;
-      margin: 0 auto 30px;
-    }
-
-    /* BOTONES */
-
-    .formation-page a.button,
-    .formation-page .button {
-      background: var(--formation-orange) !important;
-      color: var(--formation-cream) !important;
-      border: 2px solid var(--formation-orange) !important;
-    }
-
-    .formation-page a.button:hover,
-    .formation-page .button:hover {
-      background: var(--formation-deep) !important;
-      color: var(--formation-cream) !important;
-      border-color: var(--formation-deep) !important;
+    .formation-page .formation-practice .eyebrow,
+    .formation-page .formation-practice h2,
+    .formation-page .formation-practice .section-heading > p:not(.eyebrow) {
+      color: var(--formation-cream);
     }
 
     /* GUARDA ORNAMENTAL */
@@ -210,14 +207,60 @@
       background-size: auto 64px;
     }
 
-    /* FOOTER */
+    /* CIERRE */
 
-    .formation-page footer {
-      background: var(--ink);
-      color: var(--formation-cream);
+    .formation-page .formation-closing {
+      background: var(--formation-cream);
+      color: var(--formation-deep);
+      text-align: center;
+    }
+
+    .formation-page .formation-closing h2 {
+      color: var(--formation-deep);
+      margin-bottom: 25px;
+    }
+
+    .formation-page .formation-closing > p:not(.eyebrow) {
+      max-width: 550px;
+      margin: 0 auto 30px;
+      color: var(--formation-deep);
+    }
+
+    /* BOTONES */
+
+    .formation-page a.button,
+    .formation-page .button {
+      background: var(--formation-orange) !important;
+      color: var(--formation-cream) !important;
+      border: 1px solid var(--formation-orange) !important;
+    }
+
+    .formation-page a.button:hover,
+    .formation-page .button:hover {
+      background: var(--formation-deep) !important;
+      color: var(--formation-cream) !important;
+      border-color: var(--formation-deep) !important;
+    }
+
+    /* FOOTER COMPARTIDO */
+
+    .formation-page .site-footer {
+      background: var(--formation-green) !important;
+      color: var(--formation-cream) !important;
+      font-family: inherit;
+    }
+
+    .formation-page .site-footer .logo,
+    .formation-page .site-footer p {
+      color: var(--formation-cream) !important;
     }
 
     @media (max-width: 850px) {
+      .formation-page .cards {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
+
       .formation-page .formation-card {
         min-height: auto;
       }
@@ -244,11 +287,11 @@
 <body class="formation-page">
 
 <header class="site-header">
-  <a class="brand" href="index.html">YAM<span>·</span></a>
-
+  <a class="logo" href="index.html">YAM<span>.</span></a>
   <nav>
+    <a href="index.html">Inicio</a>
     <a href="formacion.html">Formación</a>
-    <a href="taller.html">Terapias ancestrales</a>
+    <a href="taller.html">Taller</a>
     <a href="masajes.html">Masajes</a>
     <a href="nosotras.html">Nosotras</a>
   </nav>
@@ -273,7 +316,7 @@
         de conocimiento y aprender a integrarlas en la vida cotidiana.
       </p>
 
-      <a class="button light" href="#propuesta">
+      <a class="button" href="#propuesta">
         Conocé la formación <span>↘</span>
       </a>
     </div>
@@ -286,8 +329,6 @@
 
     <span class="hero-mark">YAMI & YAMI · FORMACIÓN</span>
   </section>
-
-  <!-- GUARDA ORNAMENTAL -->
 
   <div class="yam-ornament" aria-hidden="true"></div>
 
@@ -311,8 +352,6 @@
       </p>
     </div>
   </section>
-
-  <!-- GUARDA ORNAMENTAL -->
 
   <div class="yam-ornament" aria-hidden="true"></div>
 
@@ -383,37 +422,40 @@
     </div>
   </section>
 
-  <!-- GUARDA ORNAMENTAL DESTACADA -->
-
   <div class="yam-ornament featured" aria-hidden="true"></div>
 
   <!-- CIERRE -->
 
   <section class="closing section formation-closing">
-    <p class="eyebrow">¿TE INTERESA?</p>
+    <div class="section-heading">
+      <p class="eyebrow">¿TE INTERESA?</p>
 
-    <h2>
-      Conocé todos
-      <br>
-      los detalles.
-    </h2>
+      <h2>
+        Conocé todos
+        <br>
+        los detalles.
+      </h2>
 
-    <p>
-      Escribinos para recibir información sobre contenidos,
-      fechas, modalidad e inscripción.
-    </p>
+      <p>
+        Escribinos para recibir información sobre contenidos,
+        fechas, modalidad e inscripción.
+      </p>
 
-    <a class="button light" data-whatsapp href="#">
-      Consultar por WhatsApp <span>↗</span>
-    </a>
+      <a class="button" data-whatsapp href="#">
+        Consultar por WhatsApp <span>↗</span>
+      </a>
+    </div>
   </section>
 
 </main>
 
-<footer>
-  <span>YAM · Yogaterapia, Ayurveda y Masajes</span>
-  <span>La sabiduría también se comparte.</span>
+<footer class="site-footer">
+  <a class="logo" href="index.html">YAM<span>.</span></a>
+  <p>Yogaterapia · Ayurveda · Terapias ancestrales</p>
 </footer>
+
+<a class="float-btn whatsapp" data-whatsapp href="#" aria-label="WhatsApp">wa</a>
+<a class="float-btn instagram" data-instagram href="#" aria-label="Instagram">ig</a>
 
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>

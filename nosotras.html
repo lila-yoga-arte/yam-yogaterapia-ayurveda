@@ -8,8 +8,6 @@
   <title>Nosotras | YAM</title>
   <meta name="description" content="Somos YAM: dos Yamis unidas por el Yoga, el Ayurveda y las ganas de compartir saberes y experiencias.">
 
-  <!-- TIPOGRAFÍAS ORIGINALES DE YAM -->
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -18,7 +16,15 @@
   <link rel="stylesheet" href="assets/styles.css">
 
   <style>
+    :root {
+      --nosotras-orange: #D97732;
+      --nosotras-soft: #EBA875;
+      --nosotras-cream: #F3EBDD;
+    }
+
     body.nosotras-page {
+      background: var(--nosotras-soft);
+      color: var(--nosotras-cream);
       font-family: 'DM Sans', sans-serif;
     }
 
@@ -28,42 +34,33 @@
       font-family: 'Playfair Display', serif;
       font-weight: 500;
       line-height: 1.16;
+      color: var(--nosotras-cream);
     }
 
     /* PORTADA */
 
     .nosotras-page .hero {
-      background: var(--green);
-      color: var(--cream);
+      background: var(--nosotras-orange);
+      color: var(--nosotras-cream);
     }
 
-    .nosotras-page .hero h1 {
-      color: var(--cream);
-    }
-
-    .nosotras-page .hero-content > p:not(.eyebrow) {
-      color: var(--cream);
-    }
-
+    .nosotras-page .hero h1,
+    .nosotras-page .hero p,
     .nosotras-page .hero .eyebrow {
-      color: var(--sand);
+      color: var(--nosotras-cream);
     }
 
     /* SECCIONES */
 
-    .nosotras-page .section-light {
-      background: var(--cream);
-      color: var(--ink);
+    .nosotras-page .section-light,
+    .nosotras-page .section-sand {
+      background: var(--nosotras-soft);
+      color: var(--nosotras-cream);
     }
 
     .nosotras-page .section-blue {
-      background: var(--blue);
-      color: var(--cream);
-    }
-
-    .nosotras-page .section-sand {
-      background: var(--sand);
-      color: var(--ink);
+      background: var(--nosotras-orange);
+      color: var(--nosotras-cream);
     }
 
     /* ENCABEZADOS */
@@ -79,6 +76,7 @@
     .nosotras-page .section-heading h2 {
       max-width: 850px;
       margin: 0 auto 25px;
+      color: var(--nosotras-cream);
     }
 
     .nosotras-page .section-heading > p:not(.eyebrow) {
@@ -87,15 +85,11 @@
       text-align: center;
       font-size: 15px;
       font-weight: 500;
+      color: var(--nosotras-cream);
     }
 
-    .nosotras-page .section-light .eyebrow,
-    .nosotras-page .section-sand .eyebrow {
-      color: var(--green);
-    }
-
-    .nosotras-page .section-blue .eyebrow {
-      color: var(--sand);
+    .nosotras-page .eyebrow {
+      color: var(--nosotras-cream);
     }
 
     /* TARJETAS */
@@ -109,32 +103,32 @@
     }
 
     .nosotras-page .service-card {
-      background: var(--cream);
-      color: var(--ink);
+      background: var(--nosotras-soft);
+      color: var(--nosotras-cream);
       padding: 38px 30px;
-      border: 1px solid rgba(243, 235, 221, .3);
+      border: 1px solid rgba(243, 235, 221, .4);
       text-align: center;
       transition: transform .25s, box-shadow .25s;
     }
 
     .nosotras-page .service-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 12px 25px rgba(0, 0, 0, .12);
+      box-shadow: 0 12px 25px rgba(120, 55, 20, .15);
     }
 
     .nosotras-page .service-card h3 {
-      color: var(--green);
+      color: var(--nosotras-cream);
       font-size: 30px;
       margin: 12px 0;
     }
 
     .nosotras-page .service-card p {
-      color: var(--ink);
+      color: var(--nosotras-cream);
       font-size: 14px;
     }
 
     .nosotras-page .card-number {
-      color: var(--orange);
+      color: var(--nosotras-orange);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 2px;
@@ -144,17 +138,18 @@
 
     .nosotras-page a.button,
     .nosotras-page .button {
-      background: var(--orange);
-      color: var(--cream);
-      border: 1px solid var(--orange);
+      background: var(--nosotras-cream);
+      color: var(--nosotras-orange);
+      border: 1px solid var(--nosotras-cream);
       font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
     }
 
     .nosotras-page a.button:hover,
     .nosotras-page .button:hover {
-      background: var(--blue);
-      color: var(--cream);
-      border-color: var(--blue);
+      background: var(--nosotras-orange);
+      color: var(--nosotras-cream);
+      border-color: var(--nosotras-cream);
     }
 
     @media (max-width: 850px) {

@@ -16,16 +16,16 @@
 
   <style>
     :root {
-      --nosotras-orange: #D97732;
-      --nosotras-soft: #EBA875;
-      --nosotras-blue: #527F98;
-      --nosotras-deep-blue: #315F78;
+      --nosotras-orange: #EBA875;
       --nosotras-cream: #F3EBDD;
+      --nosotras-deep: #315441;
+      --nosotras-green: #426B55;
+      --nosotras-accent: #D97732;
     }
 
     body.nosotras-page {
-      background: var(--nosotras-soft);
-      color: var(--nosotras-deep-blue);
+      background: var(--nosotras-cream);
+      color: var(--nosotras-green);
       font-family: 'DM Sans', sans-serif;
     }
 
@@ -35,48 +35,50 @@
       font-family: 'Playfair Display', serif;
       font-weight: 500;
       line-height: 1.16;
-      color: var(--nosotras-blue);
+      color: var(--nosotras-deep);
     }
 
     /* PORTADA */
 
     .nosotras-page .hero {
       background: var(--nosotras-orange);
-      color: var(--nosotras-deep-blue);
+      color: var(--nosotras-deep);
     }
 
     .nosotras-page .hero h1 {
-      color: var(--nosotras-blue);
+      color: var(--nosotras-deep);
     }
 
     .nosotras-page .hero p,
     .nosotras-page .hero .eyebrow {
-      color: var(--nosotras-deep-blue);
+      color: var(--nosotras-deep);
     }
 
     /* SECCIONES */
 
     .nosotras-page .section-light,
     .nosotras-page .section-sand {
-      background: var(--nosotras-soft);
-      color: var(--nosotras-deep-blue);
+      background: var(--nosotras-cream);
+      color: var(--nosotras-green);
     }
 
     .nosotras-page .section-blue {
       background: var(--nosotras-orange);
-      color: var(--nosotras-deep-blue);
+      color: var(--nosotras-deep);
     }
 
     .nosotras-page .section-heading h2 {
-      color: var(--nosotras-blue);
+      color: var(--nosotras-deep);
     }
 
     .nosotras-page .section-heading > p:not(.eyebrow) {
-      color: var(--nosotras-deep-blue);
+      color: var(--nosotras-green);
     }
 
     .nosotras-page .eyebrow {
-      color: var(--nosotras-deep-blue);
+      color: var(--nosotras-accent);
+      font-weight: 700;
+      letter-spacing: 2px;
     }
 
     /* TARJETAS */
@@ -90,32 +92,32 @@
     }
 
     .nosotras-page .service-card {
-      background: var(--nosotras-soft);
-      color: var(--nosotras-deep-blue);
+      background: var(--nosotras-cream);
+      color: var(--nosotras-green);
       padding: 38px 30px;
-      border: 1px solid rgba(49, 95, 120, .25);
+      border: 1px solid rgba(49, 84, 65, .15);
       text-align: center;
       transition: transform .25s, box-shadow .25s;
     }
 
     .nosotras-page .service-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 12px 25px rgba(49, 95, 120, .12);
+      box-shadow: 0 12px 25px rgba(49, 84, 65, .10);
     }
 
     .nosotras-page .service-card h3 {
-      color: var(--nosotras-blue);
+      color: var(--nosotras-deep);
       font-size: 30px;
       margin: 12px 0;
     }
 
     .nosotras-page .service-card p {
-      color: var(--nosotras-deep-blue);
+      color: var(--nosotras-green);
       font-size: 14px;
     }
 
     .nosotras-page .card-number {
-      color: var(--nosotras-deep-blue);
+      color: var(--nosotras-accent);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 2px;
@@ -125,25 +127,25 @@
 
     .nosotras-page a.button,
     .nosotras-page .button {
-      background: var(--nosotras-cream);
-      color: var(--nosotras-deep-blue);
-      border: 1px solid var(--nosotras-cream);
+      background: var(--nosotras-accent);
+      color: var(--nosotras-cream);
+      border: 1px solid var(--nosotras-accent);
       font-family: 'DM Sans', sans-serif;
       font-weight: 700;
     }
 
     .nosotras-page a.button:hover,
     .nosotras-page .button:hover {
-      background: var(--nosotras-blue);
+      background: var(--nosotras-deep);
       color: var(--nosotras-cream);
-      border-color: var(--nosotras-blue);
+      border-color: var(--nosotras-deep);
     }
 
     /* IMAGEN */
 
     .nosotras-page .image-placeholder {
-      color: var(--nosotras-deep-blue);
-      border: 1px solid rgba(49, 95, 120, .35);
+      color: var(--nosotras-deep);
+      border: 1px solid rgba(49, 84, 65, .3);
     }
 
     @media (max-width: 850px) {

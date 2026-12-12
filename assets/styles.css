@@ -8,6 +8,7 @@
   --cream: #F3EBDD;
   --ink: #294638;
   --gold: #E4B121;
+  --orange: #D97732;
 }
 
 * {
@@ -50,7 +51,7 @@ a {
 }
 
 .brand span {
-  color: var(--blue);
+  color: var(--orange);
 }
 
 nav {
@@ -66,7 +67,7 @@ nav a {
 }
 
 nav a:hover {
-  color: var(--earth);
+  color: var(--orange);
 }
 
 /* PORTADA */
@@ -148,14 +149,14 @@ h1 em {
   align-items: center;
   justify-content: center;
   padding: 14px 24px;
-  border: 2px solid var(--blue);
+  border: 2px solid var(--orange);
   border-radius: 4px;
-  background: var(--blue);
+  background: var(--orange);
   color: #FFF8E9;
   font-size: 14px;
   font-weight: 800;
   transition: .2s;
-  box-shadow: 0 4px 12px rgba(41,70,56,.13);
+  box-shadow: 0 4px 12px rgba(41,70,56,.18);
 }
 
 .button:hover {
@@ -223,15 +224,16 @@ h1 em {
   align-items: center;
   gap: 15px;
   margin-top: 70px;
-  color: #B8D0D9;
+  color: var(--orange);
 }
 
 .blue-rule::before,
 .blue-rule::after {
   content: "";
   height: 1px;
-  background: #B8D0D9;
+  background: var(--orange);
   flex: 1;
+  opacity: .65;
 }
 
 .blue-rule span {
@@ -296,8 +298,8 @@ h1 em {
 
 .photo-ancestral {
   background:
-    linear-gradient(135deg, rgba(49,95,120,.1), rgba(152,115,84,.2)),
-    linear-gradient(145deg, #D0BE98, #9B8965 55%, #536D56);
+    linear-gradient(135deg, rgba(217,119,50,.2), rgba(152,115,84,.2)),
+    linear-gradient(145deg, #E6B66D, #B77C45 55%, #536D56);
 }
 
 .photo-massage {
@@ -317,7 +319,7 @@ h1 em {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
-  color: #315F78;
+  color: var(--orange);
   margin-bottom: 17px;
 }
 
@@ -334,7 +336,12 @@ h1 em {
 .feature-copy b {
   margin-top: auto;
   font-size: 13px;
-  color: #315F78;
+  color: var(--orange);
+  transition: color .2s;
+}
+
+.feature:hover .feature-copy b {
+  color: var(--green);
 }
 
 .feature-copy i {

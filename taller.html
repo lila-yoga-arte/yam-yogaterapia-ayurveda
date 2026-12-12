@@ -7,8 +7,144 @@
   <title>Taller de Terapias Ancestrales | YAM</title>
   <meta name="description" content="Un espacio para conocer y experimentar saberes y prácticas de distintas tradiciones ancestrales.">
   <link rel="stylesheet" href="assets/styles.css">
+
+  <style>
+    :root {
+      --ancestral-green: #426B55;
+      --ancestral-deep: #315441;
+      --ancestral-medium: #527B61;
+      --ancestral-soft: #779477;
+      --ancestral-pale: #E5EDE2;
+      --ancestral-light: #D5E2D2;
+      --ancestral-cream: #F3EBDD;
+      --ancestral-orange: #D97732;
+    }
+
+    body.ancestral-page {
+      background: var(--ancestral-pale);
+    }
+
+    /* HERO */
+    .ancestral-page .hero {
+      background: var(--ancestral-deep);
+      color: var(--ancestral-cream);
+    }
+
+    .ancestral-page .hero h1,
+    .ancestral-page .hero p {
+      color: var(--ancestral-cream);
+    }
+
+    .ancestral-page .hero .eyebrow {
+      color: #D5E2D2;
+    }
+
+    .ancestral-page .image-placeholder {
+      background: var(--ancestral-medium);
+      color: var(--ancestral-cream);
+      border: 1px solid rgba(243, 235, 221, 0.25);
+    }
+
+    /* SECCIONES */
+    .ancestral-page #propuesta {
+      background: var(--ancestral-green);
+      color: var(--ancestral-cream);
+    }
+
+    .ancestral-page .ancestral-exploration {
+      background: var(--ancestral-medium);
+      color: var(--ancestral-cream);
+    }
+
+    .ancestral-page .ancestral-community {
+      background: var(--ancestral-soft);
+      color: var(--ancestral-cream);
+    }
+
+    .ancestral-page .ancestral-closing {
+      background: var(--ancestral-deep);
+      color: var(--ancestral-cream);
+    }
+
+    .ancestral-page .section-heading h2,
+    .ancestral-page .section-heading p,
+    .ancestral-page .eyebrow {
+      color: var(--ancestral-cream);
+    }
+
+    .ancestral-page .eyebrow {
+      letter-spacing: 0.12em;
+    }
+
+    /* TARJETAS */
+    .ancestral-page .service-card {
+      background: var(--ancestral-cream);
+      color: var(--ancestral-deep);
+      border: 1px solid rgba(49, 84, 65, 0.12);
+    }
+
+    .ancestral-page .service-card h3,
+    .ancestral-page .service-card p,
+    .ancestral-page .card-number {
+      color: var(--ancestral-deep);
+    }
+
+    .ancestral-page .card-number {
+      color: var(--ancestral-orange);
+    }
+
+    /* BOTONES */
+    .ancestral-page a.button,
+    .ancestral-page .button {
+      background: var(--ancestral-orange) !important;
+      color: var(--ancestral-cream) !important;
+      border: 1px solid var(--ancestral-orange) !important;
+    }
+
+    .ancestral-page a.button:hover,
+    .ancestral-page .button:hover {
+      background: var(--ancestral-deep) !important;
+      color: var(--ancestral-cream) !important;
+      border-color: var(--ancestral-deep) !important;
+    }
+
+    /* GUARDA ORNAMENTAL */
+    .ancestral-page .yam-ornament {
+      width: 100%;
+      height: 42px;
+      background-image: url("assets/yam-guarda-fina.png");
+      background-repeat: repeat-x;
+      background-position: center;
+      background-size: auto 100%;
+    }
+
+    .ancestral-page .yam-ornament.featured {
+      height: 64px;
+    }
+
+    /* PIE */
+    .ancestral-page .site-footer {
+      background: var(--ancestral-deep);
+      color: var(--ancestral-cream);
+    }
+
+    .ancestral-page .site-footer p {
+      color: var(--ancestral-cream);
+    }
+
+    @media (max-width: 600px) {
+      .ancestral-page .yam-ornament {
+        height: 30px;
+      }
+
+      .ancestral-page .yam-ornament.featured {
+        height: 46px;
+      }
+    }
+  </style>
 </head>
-<body>
+
+<body class="ancestral-page">
 
 <header class="site-header">
   <a class="logo" href="index.html">YAM<span>.</span></a>
@@ -22,19 +158,23 @@
 </header>
 
 <main>
-  <section class="hero section-earth">
+
+  <section class="hero">
     <div class="hero-content">
       <p class="eyebrow">EXPERIENCIAS · YAM</p>
       <h1>Terapias<br>Ancestrales</h1>
       <p>Un espacio para acercarnos a saberes tradicionales, explorar sus prácticas y descubrir otras formas de comprender el bienestar.</p>
       <a class="button" href="#propuesta">Conocé el taller</a>
     </div>
+
     <div class="hero-image">
       <div class="image-placeholder">Saberes ancestrales</div>
     </div>
   </section>
 
-  <section class="section section-light" id="propuesta">
+  <div class="yam-ornament" aria-hidden="true"></div>
+
+  <section class="section" id="propuesta">
     <div class="section-heading">
       <p class="eyebrow">EL ENCUENTRO</p>
       <h2>Volver a mirar los saberes que atraviesan generaciones.</h2>
@@ -42,22 +182,27 @@
     </div>
   </section>
 
-  <section class="section section-green">
+  <div class="yam-ornament" aria-hidden="true"></div>
+
+  <section class="section ancestral-exploration">
     <div class="section-heading">
       <p class="eyebrow">EXPLORAR Y EXPERIMENTAR</p>
       <h2>Un aprendizaje que involucra todos los sentidos.</h2>
     </div>
+
     <div class="cards-grid">
       <article class="service-card">
         <span class="card-number">01</span>
         <h3>Saberes tradicionales</h3>
         <p>Un acercamiento a distintas culturas y sus formas de comprender la salud y el bienestar.</p>
       </article>
+
       <article class="service-card">
         <span class="card-number">02</span>
         <h3>Prácticas vivenciales</h3>
         <p>Propuestas para conocer, experimentar y llevar nuevos aprendizajes a la vida cotidiana.</p>
       </article>
+
       <article class="service-card">
         <span class="card-number">03</span>
         <h3>Intercambio</h3>
@@ -66,7 +211,9 @@
     </div>
   </section>
 
-  <section class="section section-blue">
+  <div class="yam-ornament" aria-hidden="true"></div>
+
+  <section class="section ancestral-community">
     <div class="section-heading">
       <p class="eyebrow">APRENDER EN COMUNIDAD</p>
       <h2>Curiosidad, experiencia y conocimiento.</h2>
@@ -74,7 +221,9 @@
     </div>
   </section>
 
-  <section class="section section-sand">
+  <div class="yam-ornament featured" aria-hidden="true"></div>
+
+  <section class="section ancestral-closing">
     <div class="section-heading">
       <p class="eyebrow">SUMATE</p>
       <h2>¿Querés conocer más?</h2>
@@ -82,6 +231,7 @@
       <a class="button" data-whatsapp href="#">Consultar por WhatsApp</a>
     </div>
   </section>
+
 </main>
 
 <footer class="site-footer">
@@ -94,5 +244,6 @@
 
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
+
 </body>
 </html>

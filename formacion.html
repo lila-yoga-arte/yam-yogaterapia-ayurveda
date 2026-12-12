@@ -17,255 +17,231 @@
   <style>
     :root {
       --formation-deep: #315F78;
-      --formation-dark: #244B61;
       --formation-medium: #527F98;
-      --formation-medium-dark: #416E87;
-      --formation-light: #DCEAF0;
-      --formation-pale: #EDF4F7;
-      --formation-soft: #C5DCE6;
+      --formation-sky: #A8C5D2;
+      --formation-pale: #DCE9ED;
       --formation-cream: #F3EBDD;
       --formation-orange: #D97732;
     }
 
-    body {
+    body.formation-page {
+      background: var(--formation-cream);
+      color: var(--formation-deep);
+    }
+
+    /* PORTADA */
+
+    .formation-page .formation-hero {
+      background: var(--formation-deep);
+      color: var(--formation-cream);
+    }
+
+    .formation-page .formation-hero .eyebrow {
+      color: var(--formation-sky);
+    }
+
+    .formation-page .formation-hero h1 em {
+      color: var(--formation-sky);
+    }
+
+    .formation-page .formation-hero .hero-image {
+      border-color: rgba(243,235,221,.55);
+      box-shadow: 20px 20px 0 rgba(243,235,221,.12);
+    }
+
+    /* PRESENTACIÓN */
+
+    .formation-page .formation-intro {
       background: var(--formation-pale);
+      color: var(--formation-deep);
+      text-align: center;
+    }
+
+    .formation-page .formation-intro .section-heading,
+    .formation-page .formation-practice .section-heading,
+    .formation-page .formation-topics .section-heading {
+      display: block;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto 55px;
+      text-align: center;
+    }
+
+    .formation-page .section-heading h2 {
+      max-width: 850px;
+      margin: 0 auto 25px;
+    }
+
+    .formation-page .section-heading > p {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .formation-page .formation-intro .eyebrow {
+      color: var(--formation-medium);
+    }
+
+    .formation-page .formation-intro .section-heading > p:last-child {
+      color: var(--formation-deep);
+    }
+
+    /* CONTENIDOS */
+
+    .formation-page .formation-topics {
+      background: var(--formation-medium);
+      color: var(--formation-cream);
+    }
+
+    .formation-page .formation-topics .eyebrow {
+      color: var(--formation-pale);
+    }
+
+    .formation-page .formation-topics .section-heading > p {
+      color: var(--formation-cream);
+    }
+
+    .formation-page .formation-card {
+      background: var(--formation-pale);
+      color: var(--formation-deep);
+      padding: 35px 28px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(49,95,120,.12);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .formation-page .formation-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(25,45,60,.16);
+    }
+
+    .formation-page .formation-card .card-number {
+      color: var(--formation-medium);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 28px;
+    }
+
+    .formation-page .formation-card h3 {
+      color: var(--formation-deep);
+      font-size: 30px;
+      margin-bottom: 17px;
+    }
+
+    .formation-page .formation-card p {
+      color: var(--formation-deep);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* EXPERIENCIA DE APRENDIZAJE */
+
+    .formation-page .formation-practice {
+      background: var(--formation-sky);
+      color: var(--formation-deep);
+      text-align: center;
+    }
+
+    .formation-page .formation-practice .eyebrow {
+      color: var(--formation-deep);
+    }
+
+    .formation-page .formation-practice .section-heading > p:last-child {
+      color: var(--formation-deep);
+    }
+
+    .formation-page .formation-practice h2 {
+      margin-bottom: 25px;
+      color: var(--formation-deep);
+    }
+
+    /* CIERRE */
+
+    .formation-page .formation-closing {
+      background: var(--formation-pale);
+      color: var(--formation-deep);
+      text-align: center;
+    }
+
+    .formation-page .formation-closing .eyebrow {
+      color: var(--formation-medium);
+    }
+
+    .formation-page .formation-closing > p:not(.eyebrow) {
+      max-width: 550px;
+      margin: 0 auto 30px;
+    }
+
+    /* BOTONES */
+
+    .formation-page a.button,
+    .formation-page .button {
+      background: var(--formation-orange) !important;
+      color: var(--formation-cream) !important;
+      border: 2px solid var(--formation-orange) !important;
+    }
+
+    .formation-page a.button:hover,
+    .formation-page .button:hover {
+      background: var(--formation-deep) !important;
+      color: var(--formation-cream) !important;
+      border-color: var(--formation-deep) !important;
     }
 
     /* GUARDA ORNAMENTAL */
 
-    .yam-ornament {
+    .formation-page .yam-ornament {
       width: 100%;
       height: 42px;
+      background-color: var(--formation-cream);
       background-image: url("assets/yam-guarda-fina.png");
       background-repeat: repeat-x;
       background-position: center;
       background-size: auto 42px;
     }
 
-    .yam-ornament.featured {
+    .formation-page .yam-ornament.featured {
       height: 64px;
       background-size: auto 64px;
     }
 
-    /* BOTONES */
+    /* FOOTER */
 
-    .formation-hero .button,
-    .formation-closing .button {
-      background: var(--formation-orange) !important;
-      color: var(--formation-cream) !important;
-      border-color: var(--formation-orange) !important;
-    }
-
-    .formation-hero .button:hover,
-    .formation-closing .button:hover {
-      background: var(--formation-dark) !important;
-      color: var(--formation-cream) !important;
-      border-color: var(--formation-dark) !important;
-    }
-
-    /* PORTADA */
-
-    .formation-hero {
-      background: var(--formation-deep);
-      color: var(--formation-cream);
-      min-height: 590px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .formation-hero .hero-copy {
+    .formation-page footer {
+      background: var(--ink);
       color: var(--formation-cream);
     }
 
-    .formation-hero .eyebrow {
-      color: var(--formation-soft);
-    }
-
-    .formation-hero h1 {
-      color: var(--formation-cream);
-    }
-
-    .formation-hero h1 em {
-      color: #FFFFFF;
-    }
-
-    .formation-hero .hero-copy > p:not(.eyebrow) {
-      color: #E4EEF2;
-    }
-
-    .formation-hero .hero-mark {
-      color: var(--formation-soft);
-    }
-
-    /* PRESENTACIÓN */
-
-    .formation-intro {
-      background: var(--formation-medium);
-      color: #FFFFFF;
-      text-align: center;
-    }
-
-    .formation-intro .eyebrow {
-      color: var(--formation-light);
-    }
-
-    .formation-intro h2 {
-      color: #FFFFFF;
-    }
-
-    .formation-intro > p:not(.eyebrow) {
-      color: #F0F5F7;
-    }
-
-    .formation-intro .blue-rule {
-      color: var(--formation-cream);
-    }
-
-    /* CONTENIDOS */
-
-    .formation-topics {
-      background: var(--formation-deep);
-      color: #FFFFFF;
-    }
-
-    .formation-topics .eyebrow {
-      color: var(--formation-soft);
-    }
-
-    .formation-topics h2 {
-      color: #FFFFFF;
-    }
-
-    .formation-topics .section-heading > p {
-      color: #E8F1F5;
-    }
-
-    .formation-cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-      margin-top: 42px;
-    }
-
-    .formation-card {
-      background: var(--formation-pale);
-      color: var(--formation-dark);
-      padding: 32px;
-      border-radius: 4px;
-      border-top: 4px solid var(--formation-medium);
-      min-height: 250px;
-    }
-
-    .formation-card .card-number {
-      color: var(--formation-medium);
-      font-size: 13px;
-      letter-spacing: 2px;
-    }
-
-    .formation-card h3 {
-      color: var(--formation-deep);
-      font-family: 'Playfair Display', serif;
-      font-size: 25px;
-      margin: 22px 0 12px;
-    }
-
-    .formation-card p {
-      color: #506A78;
-      line-height: 1.7;
-    }
-
-    /* EXPERIENCIA */
-
-    .formation-experience {
-      background: var(--formation-medium-dark);
-      color: #FFFFFF;
-    }
-
-    .formation-experience .eyebrow {
-      color: var(--formation-light);
-    }
-
-    .formation-experience h2 {
-      color: #FFFFFF;
-    }
-
-    .formation-experience .section-heading > p {
-      color: #EDF4F7;
-    }
-
-    .experience-detail {
-      max-width: 850px;
-      margin: 38px auto 0;
-      padding: 32px;
-      background: var(--formation-pale);
-      border-left: 4px solid var(--formation-soft);
-      color: var(--formation-dark);
-      line-height: 1.8;
-    }
-
-    /* CIERRE */
-
-    .formation-closing {
-      background: var(--formation-dark);
-      color: var(--formation-cream);
-      text-align: center;
-    }
-
-    .formation-closing .eyebrow {
-      color: var(--formation-soft);
-    }
-
-    .formation-closing h2 {
-      color: #FFFFFF;
-    }
-
-    .formation-closing > p:not(.eyebrow) {
-      color: #E2EDF2;
-    }
-
-    .formation-ornament {
-      background-color: var(--formation-pale);
-    }
-
-    /* RESPONSIVE */
-
-    @media (max-width: 800px) {
-      .formation-hero {
+    @media (max-width: 850px) {
+      .formation-page .formation-card {
         min-height: auto;
-      }
-
-      .formation-cards {
-        grid-template-columns: 1fr;
-      }
-
-      .formation-card {
-        min-height: auto;
-      }
-
-      .experience-detail {
-        padding: 24px;
       }
     }
 
     @media (max-width: 600px) {
-      .yam-ornament {
+      .formation-page .yam-ornament {
         height: 30px;
         background-size: auto 30px;
       }
 
-      .yam-ornament.featured {
+      .formation-page .yam-ornament.featured {
         height: 46px;
         background-size: auto 46px;
       }
 
-      .formation-card {
-        padding: 26px;
+      .formation-page .formation-card {
+        padding: 28px 24px;
       }
     }
   </style>
 </head>
 
-<body>
+<body class="formation-page">
 
 <header class="site-header">
   <a class="brand" href="index.html">YAM<span>·</span></a>
@@ -280,109 +256,123 @@
 
 <main>
 
+  <!-- PORTADA -->
+
   <section class="hero formation-hero">
     <div class="hero-copy">
       <p class="eyebrow">FORMACIÓN · YAM</p>
 
       <h1>
-        Yogaterapia<br>
-        <em>y Ayurveda</em>
+        Yogaterapia
+        <br>
+        <em>y Ayurveda.</em>
       </h1>
 
       <p>
-        Una invitación a profundizar en dos grandes tradiciones de conocimiento
-        y aprender a integrarlas en la vida cotidiana.
+        Una invitación a profundizar en dos grandes tradiciones
+        de conocimiento y aprender a integrarlas en la vida cotidiana.
       </p>
 
-      <a class="button" href="#propuesta">
+      <a class="button light" href="#propuesta">
         Conocé la formación <span>↘</span>
       </a>
     </div>
 
-    <div class="hero-image" role="img" aria-label="Yogaterapia y Ayurveda"></div>
+    <div
+      class="hero-image"
+      role="img"
+      aria-label="Naturaleza y bienestar"
+    ></div>
 
-    <span class="hero-mark">YAM · FORMACIÓN</span>
+    <span class="hero-mark">YAMI & YAMI · FORMACIÓN</span>
   </section>
 
-  <div class="yam-ornament formation-ornament"></div>
+  <!-- GUARDA ORNAMENTAL -->
 
-  <section class="intro section formation-intro" id="propuesta">
-    <p class="eyebrow">LA PROPUESTA</p>
+  <div class="yam-ornament" aria-hidden="true"></div>
 
-    <h2>
-      Aprender a observar,<br>
-      comprender y acompañar.
-    </h2>
+  <!-- LA PROPUESTA -->
 
-    <p>
-      No hay recetas universales. Cada persona es única, y conocer las
-      herramientas del Yoga y del Ayurveda nos permite ampliar nuestra mirada
-      sobre el cuerpo, la energía, los hábitos y el bienestar.
-    </p>
-
-    <div class="blue-rule"><span>✳</span></div>
-  </section>
-
-  <div class="yam-ornament formation-ornament"></div>
-
-  <section class="section formation-topics">
-
+  <section class="section formation-intro" id="propuesta">
     <div class="section-heading">
-      <div>
-        <p class="eyebrow">¿QUÉ VAMOS A EXPLORAR?</p>
-        <h2>
-          Dos tradiciones,<br>
-          una mirada integral.
-        </h2>
-      </div>
+      <p class="eyebrow">LA PROPUESTA</p>
+
+      <h2>
+        Aprender a observar,
+        <br>
+        comprender y acompañar.
+      </h2>
 
       <p>
-        Un recorrido para conocer, experimentar e integrar herramientas
-        que nos permitan comprender a cada persona en su totalidad.
+        No hay recetas universales. Cada persona es única, y conocer
+        las herramientas del Yoga y del Ayurveda nos permite ampliar
+        nuestra mirada sobre el cuerpo, la energía, los hábitos
+        y el bienestar.
+      </p>
+    </div>
+  </section>
+
+  <!-- GUARDA ORNAMENTAL -->
+
+  <div class="yam-ornament" aria-hidden="true"></div>
+
+  <!-- CONTENIDOS -->
+
+  <section class="section formation-topics">
+    <div class="section-heading">
+      <p class="eyebrow">¿QUÉ VAMOS A EXPLORAR?</p>
+
+      <h2>
+        Dos tradiciones,
+        <br>
+        una mirada integral.
+      </h2>
+
+      <p>
+        Un recorrido por distintos saberes y herramientas
+        para ampliar nuestra comprensión de cada persona.
       </p>
     </div>
 
-    <div class="formation-cards">
-
+    <div class="cards">
       <article class="formation-card">
-        <span class="card-number">01</span>
+        <span class="card-number">01 / YOGA</span>
         <h3>Yogaterapia</h3>
         <p>
-          El cuerpo, la respiración, las prácticas yóguicas y sus posibilidades
-          de aplicación terapéutica.
+          El cuerpo, la respiración, las prácticas yóguicas
+          y sus posibilidades de aplicación terapéutica.
         </p>
       </article>
 
       <article class="formation-card">
-        <span class="card-number">02</span>
+        <span class="card-number">02 / AYURVEDA</span>
         <h3>Ayurveda</h3>
         <p>
-          Doshas, prakṛti, vikṛti, alimentación, digestión y hábitos cotidianos.
+          Doshas, prakṛti, vikṛti, alimentación, digestión
+          y hábitos cotidianos.
         </p>
       </article>
 
       <article class="formation-card">
-        <span class="card-number">03</span>
+        <span class="card-number">03 / INTEGRACIÓN</span>
         <h3>Mirada integradora</h3>
         <p>
-          La observación de cada persona, sus necesidades y sus particularidades.
+          La observación de cada persona, sus necesidades
+          y sus particularidades.
         </p>
       </article>
-
     </div>
-
-    <div class="blue-rule"><span>✳</span></div>
   </section>
 
-  <div class="yam-ornament formation-ornament"></div>
+  <!-- EXPERIENCIA DE APRENDIZAJE -->
 
-  <section class="section formation-experience">
-
+  <section class="section formation-practice">
     <div class="section-heading">
       <p class="eyebrow">UNA EXPERIENCIA DE APRENDIZAJE</p>
 
       <h2>
-        Conocimiento para<br>
+        Conocimiento para
+        <br>
         llevar a la práctica.
       </h2>
 
@@ -391,32 +381,31 @@
         experimentar, compartir preguntas y construir una comprensión propia.
       </p>
     </div>
-
-    <div class="experience-detail">
-      Aprender también implica poner en práctica, observar, hacer preguntas
-      y descubrir cómo los saberes pueden cobrar sentido en la experiencia
-      cotidiana.
-    </div>
-
   </section>
 
-  <div class="yam-ornament formation-ornament featured"></div>
+  <!-- GUARDA ORNAMENTAL DESTACADA -->
+
+  <div class="yam-ornament featured" aria-hidden="true"></div>
+
+  <!-- CIERRE -->
 
   <section class="closing section formation-closing">
-
     <p class="eyebrow">¿TE INTERESA?</p>
 
-    <h2>Conocé todos los detalles.</h2>
+    <h2>
+      Conocé todos
+      <br>
+      los detalles.
+    </h2>
 
     <p>
-      Escribinos para recibir información sobre contenidos, fechas,
-      modalidad e inscripción.
+      Escribinos para recibir información sobre contenidos,
+      fechas, modalidad e inscripción.
     </p>
 
-    <a class="button" data-whatsapp href="#">
+    <a class="button light" data-whatsapp href="#">
       Consultar por WhatsApp <span>↗</span>
     </a>
-
   </section>
 
 </main>

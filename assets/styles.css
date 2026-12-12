@@ -1,577 +1,325 @@
 
-:root {
-  --green: #426B55;
-  --sage: #779477;
-  --blue: #315F78;
-  --sand: #E8D9B8;
-  --earth: #987354;
-  --cream: #F3EBDD;
-  --ink: #294638;
-  --gold: #E4B121;
-  --orange: #D97732;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--cream);
-  color: var(--ink);
-  line-height: 1.7;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* ENCABEZADO */
-
-.site-header {
-  min-height: 82px;
-  padding: 18px 7%;
-  background: var(--cream);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-}
-
-.site-header .logo,
-.site-footer .logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 36px;
-  font-weight: 600;
-  letter-spacing: 5px;
-  color: var(--ink);
-  flex-shrink: 0;
-}
-
-.site-header .logo span,
-.site-footer .logo span {
-  color: var(--orange);
-}
-
-.brand {
-  font-family: 'Playfair Display', serif;
-  font-size: 36px;
-  font-weight: 600;
-  letter-spacing: 5px;
-}
-
-.brand span {
-  color: var(--orange);
-}
-
-nav {
-  display: flex;
-  gap: 27px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-nav a {
-  font-size: 13px;
-  font-weight: 700;
-  transition: color .2s, opacity .2s;
-}
-
-nav a:hover {
-  color: var(--orange);
-}
-
-/* PORTADAS */
-
-.hero {
-  min-height: 590px;
-  padding: 100px 10%;
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  align-items: center;
-  gap: 60px;
-  position: relative;
-  overflow: hidden;
-}
-
-.green {
-  background: var(--green);
-  color: var(--cream);
-}
-
-.sage {
-  background: var(--sage);
-  color: var(--cream);
-}
-
-.earth {
-  background: var(--earth);
-  color: var(--cream);
-}
-
-.hero.green {
-  background: var(--green);
-  color: var(--cream);
-}
-
-.hero-copy,
-.hero-content {
-  max-width: 650px;
-  position: relative;
-  z-index: 1;
-}
-
-.hero-content > p:not(.eyebrow) {
-  max-width: 540px;
-  font-size: 16px;
-  margin-bottom: 28px;
-}
-
-.eyebrow {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  margin-bottom: 22px;
-  color: var(--blue);
-  text-transform: uppercase;
-}
-
-.green .eyebrow,
-.sage .eyebrow,
-.earth .eyebrow {
-  color: #FFF1C9;
-}
-
-h1, h2, h3 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
-  line-height: 1.16;
-}
-
-h1 {
-  font-size: clamp(42px, 5.2vw, 68px);
-  margin-bottom: 25px;
-}
-
-h1 em {
-  font-weight: 500;
-  color: #F1E6CE;
-}
-
-.hero-copy > p:not(.eyebrow) {
-  max-width: 510px;
-  font-size: 16px;
-  margin-bottom: 32px;
-}
-
-/* BOTONES GENERALES */
-
-.button {
-  display: inline-flex;
-  gap: 18px;
-  align-items: center;
-  justify-content: center;
-  padding: 14px 24px;
-  border: 2px solid var(--orange);
-  border-radius: 4px;
-  background: var(--orange);
-  color: var(--cream);
-  font-size: 14px;
-  font-weight: 800;
-  transition: .2s;
-  box-shadow: 0 4px 12px rgba(41,70,56,.18);
-}
-
-.button:hover {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: var(--cream);
-  transform: translateY(-2px);
-  box-shadow: 0 7px 16px rgba(41,70,56,.2);
-}
-
-.button span {
-  font-size: 19px;
-}
-
-.light {
-  color: var(--sand);
-}
-
-/* IMAGEN DE PORTADA */
-
-.hero-image {
-  min-height: 390px;
-  border-radius: 48% 48% 8px 8px;
-  background:
-    linear-gradient(160deg, rgba(49,95,120,.15), rgba(41,70,56,.15)),
-    radial-gradient(ellipse at 50% 35%, #B5B99A 0 12%, transparent 13%),
-    linear-gradient(135deg, #A8B69A, #536E59 55%, #304C3E);
-  border: 1px solid rgba(232,217,184,.5);
-  box-shadow: 20px 20px 0 rgba(232,217,184,.12);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Oculta los textos de muestra dentro de los espacios de fotografía */
-.hero-image .image-placeholder {
-  display: none !important;
-}
-
-.hero-mark {
-  position: absolute;
-  bottom: 24px;
-  right: 7%;
-  font-size: 9px;
-  letter-spacing: 3px;
-  opacity: .8;
-}
-
-/* SECCIONES */
-
-.section {
-  padding: 105px 10%;
-}
-
-.intro {
-  text-align: center;
-}
-
-.intro.sage {
-  background: var(--sage);
-  color: var(--cream);
-}
-
-.intro h2,
-.section-heading h2,
-.closing h2 {
-  font-size: clamp(38px, 4.5vw, 58px);
-  margin-bottom: 25px;
-}
-
-.intro > p:not(.eyebrow) {
-  max-width: 690px;
-  margin: 0 auto;
-  font-size: 16px;
-}
-
-.blue-rule {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-top: 70px;
-  color: var(--blue);
-}
-
-.blue-rule::before,
-.blue-rule::after {
-  content: "";
-  height: 1px;
-  background: var(--blue);
-  flex: 1;
-  opacity: .65;
-}
-
-.blue-rule span {
-  font-size: 20px;
-}
-
-/* TÍTULOS Y TEXTOS DE SECCIÓN */
-
-.section-heading {
-  display: block;
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto 55px;
-  text-align: center;
-}
-
-.section-heading h2 {
-  max-width: 850px;
-  margin: 0 auto 25px;
-}
-
-.section-heading > p {
-  max-width: 720px;
-  margin: 0 auto;
-  font-size: 15px;
-  padding: 0;
-  color: var(--ink);
-  font-weight: 500;
-  text-align: center;
-}
-
-.green .section-heading > p,
-.sage .section-heading > p,
-.earth .section-heading > p {
-  color: var(--cream);
-}
-
-/* PROPUESTAS */
-
-.offer-section.green {
-  background: var(--green);
-  color: var(--cream);
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 23px;
-}
-
-.feature {
-  display: flex;
-  flex-direction: column;
-  background: var(--sand);
-  color: var(--ink);
-  min-width: 0;
-  transition: transform .25s, box-shadow .25s;
-}
-
-.feature:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 15px 30px rgba(25,45,34,.2);
-}
-
-.feature-photo {
-  height: 240px;
-  background-size: cover;
-  background-position: center;
-}
-
-.photo-yoga {
-  background:
-    linear-gradient(135deg, rgba(49,95,120,.1), rgba(66,107,85,.2)),
-    linear-gradient(145deg, #B9C2A6, #6F8A72 55%, #365D4A);
-}
-
-.photo-ancestral {
-  background:
-    linear-gradient(135deg, rgba(217,119,50,.2), rgba(152,115,84,.2)),
-    linear-gradient(145deg, #E6B66D, #B77C45 55%, #536D56);
-}
-
-.photo-massage {
-  background:
-    linear-gradient(135deg, rgba(49,95,120,.1), rgba(152,115,84,.2)),
-    linear-gradient(145deg, #C9B69A, #A48769 55%, #63765D);
-}
-
-.feature-copy {
-  padding: 29px 25px 32px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.feature-copy > span {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--orange);
-  margin-bottom: 17px;
-}
-
-.feature h3 {
-  font-size: 31px;
-  margin-bottom: 17px;
-}
-
-.feature-copy p {
-  font-size: 14px;
-  margin-bottom: 25px;
-}
-
-.feature-copy b {
-  margin-top: auto;
-  font-size: 13px;
-  color: var(--orange);
-  transition: color .2s;
-}
-
-.feature:hover .feature-copy b {
-  color: var(--green);
-}
-
-.feature-copy i {
-  font-style: normal;
-  margin-left: 7px;
-}
-
-/* CIERRE */
-
-.closing {
-  text-align: center;
-  padding-top: 110px;
-  padding-bottom: 110px;
-}
-
-.closing.earth {
-  background: var(--sage);
-  color: var(--cream);
-}
-
-.closing > p:not(.eyebrow) {
-  margin: 0 auto 30px;
-  max-width: 500px;
-}
-
-/* PIE DE PÁGINA */
-
-footer {
-  background: var(--ink);
-  color: var(--cream);
-  padding: 28px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  font-size: 11px;
-  letter-spacing: .5px;
-}
-
-.site-footer p {
-  color: var(--cream);
-}
-
-/* BOTONES FLOTANTES */
-
-.floating {
-  position: fixed !important;
-  right: 22px !important;
-  bottom: 22px !important;
-  z-index: 99999 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center;
-  gap: 12px !important;
-}
-
-.float-btn {
-  position: relative;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  display: grid !important;
-  place-items: center;
-  color: #FFFFFF !important;
-  box-shadow: 0 5px 18px rgba(0,0,0,.28);
-  border: 2px solid #FFFFFF;
-  transition: transform .2s, box-shadow .2s;
-  text-decoration: none;
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
-.float-btn svg {
-  display: block;
-  width: 29px;
-  height: 29px;
-}
-
-.float-btn:hover {
-  transform: scale(1.09);
-  box-shadow: 0 8px 22px rgba(0,0,0,.35);
-}
-
-.float-btn.whatsapp {
-  background: #168B50 !important;
-}
-
-.float-btn.instagram {
-  background: linear-gradient(135deg, #8134AF, #DD2A7B, #F58529) !important;
-}
-
-/* TABLETS Y CELULARES */
-
-@media (max-width: 850px) {
-  .site-header {
-    flex-direction: column;
-    padding: 20px 5%;
-  }
-
-  nav {
-    justify-content: center;
-    gap: 15px;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 75px 8%;
-    gap: 45px;
-  }
-
-  .hero-image {
-    min-height: 300px;
-  }
-
-  .section {
-    padding: 75px 7%;
-  }
-
-  .section-heading {
-    max-width: 100%;
-    margin-bottom: 40px;
-  }
-
-  .section-heading h2 {
-    max-width: 100%;
-  }
-
-  .section-heading > p {
-    max-width: 650px;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
-    max-width: 520px;
-    margin: 0 auto;
-  }
-
-  .feature-photo {
-    height: 280px;
-  }
-
-  footer {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-@media (max-width: 480px) {
-  nav a {
-    font-size: 11px;
-  }
-
-  .hero {
-    padding-top: 65px;
-  }
-
-  .feature-photo {
-    height: 230px;
-  }
-
-  .floating {
-    right: 14px !important;
-    bottom: 14px !important;
-  }
-
-  .float-btn {
-    width: 54px;
-    height: 54px;
-  }
-
-  .float-btn svg {
-    width: 27px;
-    height: 27px;
-  }
-}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Masajes | YAM</title>
+  <meta name="description" content="Masajes y prácticas corporales en Carapachay y Berazategui.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/styles.css">
+
+  <style>
+    :root {
+      --massage-cream: #F3EBDD;
+      --massage-butter: #F7F2E5;
+      --massage-ivory: #FAF7EF;
+      --massage-soft: #EEE8D9;
+      --massage-green: #426B55;
+      --massage-green-light: #779477;
+      --massage-blue: #315F78;
+      --massage-orange: #D97732;
+    }
+
+    body.massage-page {
+      background: var(--massage-cream);
+      color: var(--massage-green);
+    }
+
+    /* PORTADA */
+
+    .massage-page .hero {
+      background: var(--massage-butter);
+      color: var(--massage-green);
+    }
+
+    .massage-page .hero h1 {
+      color: var(--massage-blue);
+    }
+
+    .massage-page .hero-content > p:not(.eyebrow) {
+      color: var(--massage-green);
+      max-width: 540px;
+    }
+
+    .massage-page .hero .eyebrow,
+    .massage-page .eyebrow {
+      color: var(--massage-green-light);
+    }
+
+    .massage-page .hero-image {
+      background:
+        radial-gradient(ellipse at 50% 35%, #FAF7EF 0 12%, transparent 13%),
+        linear-gradient(135deg, #FAF7EF, #F3EBDD 55%, #E9E2D0);
+      border: 1px solid rgba(66, 107, 85, .15);
+      box-shadow: 20px 20px 0 rgba(66, 107, 85, .08);
+    }
+
+    .massage-page .hero-image .image-placeholder {
+      display: none !important;
+    }
+
+    /* FONDOS DE LAS SECCIONES */
+
+    .massage-page .massage-intro {
+      background: var(--massage-cream);
+    }
+
+    .massage-page .massage-spaces {
+      background: var(--massage-butter);
+    }
+
+    .massage-page .massage-care {
+      background: var(--massage-soft);
+    }
+
+    .massage-page .massage-closing {
+      background: var(--massage-ivory);
+    }
+
+    /* TÍTULOS Y TEXTOS */
+
+    .massage-page .section-heading {
+      display: block;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto 55px;
+      text-align: center;
+    }
+
+    .massage-page .section-heading h2 {
+      max-width: 850px;
+      margin: 0 auto 25px;
+      color: var(--massage-blue);
+    }
+
+    .massage-page .section-heading > p {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0;
+      color: var(--massage-green);
+      text-align: center;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .massage-page .section-heading > p.eyebrow {
+      color: var(--massage-green-light);
+    }
+
+    /* TARJETAS */
+
+    .massage-page .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .massage-page .service-card {
+      background: var(--massage-ivory);
+      color: var(--massage-green);
+      padding: 38px 32px;
+      border: 1px solid rgba(66, 107, 85, .14);
+      text-align: center;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .massage-page .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(66, 107, 85, .09);
+    }
+
+    .massage-page .service-card h3 {
+      color: var(--massage-green);
+      font-size: 30px;
+      margin: 12px 0;
+    }
+
+    .massage-page .service-card p {
+      color: var(--massage-blue);
+      font-size: 14px;
+    }
+
+    .massage-page .card-number {
+      color: var(--massage-orange);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    /* BOTONES */
+
+    .massage-page a.button,
+    .massage-page .button {
+      background: var(--massage-orange) !important;
+      color: var(--massage-cream) !important;
+      border: 2px solid var(--massage-orange) !important;
+    }
+
+    .massage-page a.button:hover,
+    .massage-page .button:hover {
+      background: var(--massage-green) !important;
+      color: var(--massage-cream) !important;
+      border-color: var(--massage-green) !important;
+    }
+
+    /* GUARDA ORNAMENTAL */
+
+    .massage-page .yam-ornament {
+      width: 100%;
+      height: 42px;
+      background-color: var(--massage-cream);
+      background-image: url("assets/yam-guarda-fina.png");
+      background-repeat: repeat-x;
+      background-position: center;
+      background-size: auto 100%;
+    }
+
+    .massage-page .yam-ornament.featured {
+      height: 64px;
+    }
+
+    /* FOOTER */
+
+    .massage-page footer {
+      background: var(--ink);
+      color: var(--massage-cream);
+      padding: 28px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-size: 11px;
+      letter-spacing: .5px;
+    }
+
+    @media (max-width: 850px) {
+      .massage-page .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .massage-page .yam-ornament {
+        height: 30px;
+      }
+
+      .massage-page .yam-ornament.featured {
+        height: 46px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .massage-page footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body class="massage-page">
+
+<header class="site-header">
+  <a class="brand" href="index.html">YAM<span>·</span></a>
+
+  <nav>
+    <a href="formacion.html">Formación</a>
+    <a href="taller.html">Terapias ancestrales</a>
+    <a href="masajes.html">Masajes</a>
+    <a href="nosotras.html">Nosotras</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">BIENESTAR CORPORAL · YAM</p>
+      <h1>El arte de<br>recibir un masaje.</h1>
+      <p>Un espacio para hacer una pausa, conectar con el cuerpo y regalarte un momento de cuidado.</p>
+      <a class="button" href="#turnos">Consultar por turnos</a>
+    </div>
+
+    <div class="hero-image">
+      <div class="image-placeholder">Masajes & bienestar</div>
+    </div>
+  </section>
+
+  <div class="yam-ornament" aria-hidden="true"></div>
+
+  <section class="section massage-intro">
+    <div class="section-heading">
+      <p class="eyebrow">EL ENCUENTRO</p>
+      <h2>Un momento para vos.</h2>
+      <p>El contacto, la presencia y el cuidado forman parte de una experiencia que invita a bajar el ritmo y prestar atención a las sensaciones del cuerpo.</p>
+    </div>
+  </section>
+
+  <div class="yam-ornament" aria-hidden="true"></div>
+
+  <section class="section massage-spaces">
+    <div class="section-heading">
+      <p class="eyebrow">NUESTROS ESPACIOS</p>
+      <h2>Encontranos cerca tuyo.</h2>
+    </div>
+
+    <div class="cards-grid">
+      <article class="service-card">
+        <span class="card-number">01</span>
+        <h3>Carapachay</h3>
+        <p>Atención con turno previo.</p>
+      </article>
+
+      <article class="service-card">
+        <span class="card-number">02</span>
+        <h3>Berazategui</h3>
+        <p>Atención con turno previo.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="yam-ornament" aria-hidden="true"></div>
+
+  <section class="section massage-care">
+    <div class="section-heading">
+      <p class="eyebrow">CUIDADO PERSONAL</p>
+      <h2>Cada encuentro es único.</h2>
+      <p>Podés consultarnos por las opciones de masajes, disponibilidad y detalles de cada propuesta.</p>
+    </div>
+  </section>
+
+  <div class="yam-ornament featured" aria-hidden="true"></div>
+
+  <section class="section massage-closing" id="turnos">
+    <div class="section-heading">
+      <p class="eyebrow">RESERVAS</p>
+      <h2>Regalate un momento de bienestar.</h2>
+      <p>Escribinos para consultar por turnos y disponibilidad en cada espacio.</p>
+      <a class="button" data-whatsapp href="#">Consultar por WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>YAM · Yogaterapia, Ayurveda y Masajes</span>
+  <span>La sabiduría también se comparte.</span>
+</footer>
+
+<a class="float-btn whatsapp" data-whatsapp href="#" aria-label="WhatsApp">wa</a>
+<a class="float-btn instagram" data-instagram href="#" aria-label="Instagram">ig</a>
+
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+
+</body>
+</html>

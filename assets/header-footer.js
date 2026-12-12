@@ -6,8 +6,8 @@
 
       <nav class="yam-shared-nav" aria-label="Navegación principal">
         <a href="index.html">Inicio</a>
-        <a href="formacion.html">Formación</a>
-        <a href="taller.html">Terapias ancestrales</a>
+        <a href="formacion.html">Formación en Yogaterapia y Ayurveda</a>
+        <a href="taller.html">Taller de Terapias Ancestrales</a>
         <a href="masajes.html">Masajes</a>
         <a href="nosotras.html">Nosotras</a>
       </nav>
@@ -24,7 +24,7 @@
   const styles = `
     .yam-shared-header {
       min-height: 82px;
-      padding: 18px 7%;
+      padding: 18px 5%;
       background: #F3EBDD;
       color: #294638;
       display: flex;
@@ -51,14 +51,15 @@
 
     .yam-shared-nav {
       display: flex;
-      gap: 27px;
+      gap: 20px;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: flex-end;
     }
 
     .yam-shared-nav a {
       color: #294638;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       text-decoration: none;
       transition: color .2s;
@@ -82,7 +83,7 @@
       box-sizing: border-box;
     }
 
-    @media (max-width: 850px) {
+    @media (max-width: 1050px) {
       .yam-shared-header {
         flex-direction: column;
         padding: 20px 5%;
@@ -90,18 +91,23 @@
 
       .yam-shared-nav {
         justify-content: center;
-        gap: 15px;
+        gap: 14px 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .yam-shared-nav {
+        gap: 12px 15px;
+      }
+
+      .yam-shared-nav a {
+        font-size: 11px;
+        text-align: center;
       }
 
       .yam-shared-footer {
         flex-direction: column;
         text-align: center;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .yam-shared-nav a {
-        font-size: 11px;
       }
     }
   `;

@@ -4,8 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Masajes | YAM</title>
   <meta name="description" content="Masajes y prácticas corporales en Carapachay y Berazategui.">
+
   <link rel="stylesheet" href="assets/styles.css">
 
   <style>
@@ -23,24 +25,6 @@
     body.massage-page {
       background: var(--massage-cream);
       color: var(--massage-green);
-    }
-
-    /* ENCABEZADO COMPARTIDO */
-
-    .massage-page .site-header {
-      background: var(--massage-green) !important;
-      color: var(--massage-cream) !important;
-      font-family: inherit;
-    }
-
-    .massage-page .site-header .logo,
-    .massage-page .site-header nav a {
-      color: var(--massage-cream) !important;
-    }
-
-    .massage-page .site-header .logo span,
-    .massage-page .site-footer .logo span {
-      color: var(--massage-orange) !important;
     }
 
     /* PORTADA */
@@ -197,19 +181,6 @@
       height: 64px;
     }
 
-    /* FOOTER */
-
-    .massage-page .site-footer {
-      background: var(--massage-green) !important;
-      color: var(--massage-cream) !important;
-      font-family: inherit;
-    }
-
-    .massage-page .site-footer .logo,
-    .massage-page .site-footer p {
-      color: var(--massage-cream) !important;
-    }
-
     @media (max-width: 850px) {
       .massage-page .cards-grid {
         grid-template-columns: 1fr;
@@ -230,17 +201,6 @@
 </head>
 
 <body class="massage-page">
-
-<header class="site-header">
-  <a class="logo" href="index.html">YAM<span>.</span></a>
-  <nav>
-    <a href="index.html">Inicio</a>
-    <a href="formacion.html">Formación</a>
-    <a href="taller.html">Taller</a>
-    <a href="masajes.html">Masajes</a>
-    <a href="nosotras.html">Nosotras</a>
-  </nav>
-</header>
 
 <main>
 
@@ -313,14 +273,7 @@
 
 </main>
 
-<footer class="site-footer">
-  <a class="logo" href="index.html">YAM<span>.</span></a>
-  <p>Yogaterapia · Ayurveda · Terapias ancestrales</p>
-</footer>
-
-<a class="float-btn whatsapp" data-whatsapp href="#" aria-label="WhatsApp">wa</a>
-<a class="float-btn instagram" data-instagram href="#" aria-label="Instagram">ig</a>
-
+<script src="assets/header-footer.js"></script>
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
 

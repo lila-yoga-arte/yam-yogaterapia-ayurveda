@@ -10,51 +10,47 @@
 
   <style>
     :root {
-      --massage-cream: #F3EBDD;
-      --massage-sand: #E8D9B8;
-      --massage-light: #EDE2CE;
-      --massage-medium: #D8C5A5;
-      --massage-deep: #BDA585;
-      --massage-earth: #987354;
-      --massage-ink: #514333;
+      --massage-cream: #F7F2E8;
+      --massage-ivory: #F3EBDD;
+      --massage-sand: #EDE5D6;
+      --massage-soft: #E5E8DA;
+      --massage-green: #849078;
+      --massage-green-dark: #68765F;
+      --massage-brown: #A69A83;
       --massage-orange: #D97732;
     }
 
     body.massage-page {
       background: var(--massage-cream);
-      color: var(--massage-ink);
+      color: var(--massage-green-dark);
     }
 
     /* PORTADA */
 
     .massage-page .hero {
-      background: var(--massage-sand);
-      color: var(--massage-ink);
+      background: var(--massage-ivory);
+      color: var(--massage-green-dark);
     }
 
-    .massage-page .hero h1,
-    .massage-page .hero p {
-      color: var(--massage-ink);
-    }
-
-    .massage-page .hero .eyebrow {
-      color: var(--massage-earth);
-    }
-
-    .massage-page .hero-content {
-      max-width: 650px;
+    .massage-page .hero h1 {
+      color: var(--massage-green-dark);
     }
 
     .massage-page .hero-content > p:not(.eyebrow) {
+      color: #817B6D;
       max-width: 540px;
+    }
+
+    .massage-page .hero .eyebrow {
+      color: var(--massage-green);
     }
 
     .massage-page .hero-image {
       background:
-        radial-gradient(ellipse at 50% 35%, #E9D9BB 0 12%, transparent 13%),
-        linear-gradient(135deg, #D8C5A5, #BDA585 55%, #987354);
-      border: 1px solid rgba(152, 115, 84, .3);
-      box-shadow: 20px 20px 0 rgba(152, 115, 84, .12);
+        radial-gradient(ellipse at 50% 35%, #F7F2E8 0 12%, transparent 13%),
+        linear-gradient(135deg, #E9E5D6, #D9DFCF 55%, #B8BFA8);
+      border: 1px solid rgba(132, 144, 120, .2);
+      box-shadow: 20px 20px 0 rgba(166, 154, 131, .12);
     }
 
     .massage-page .hero-image .image-placeholder {
@@ -65,25 +61,21 @@
 
     .massage-page .massage-intro {
       background: var(--massage-cream);
-      color: var(--massage-ink);
     }
 
     .massage-page .massage-spaces {
-      background: var(--massage-light);
-      color: var(--massage-ink);
+      background: var(--massage-sand);
     }
 
     .massage-page .massage-care {
-      background: var(--massage-medium);
-      color: var(--massage-ink);
+      background: var(--massage-soft);
     }
 
     .massage-page .massage-closing {
-      background: var(--massage-sand);
-      color: var(--massage-ink);
+      background: var(--massage-ivory);
     }
 
-    /* TEXTOS Y TÍTULOS */
+    /* TÍTULOS Y TEXTOS */
 
     .massage-page .section-heading {
       display: block;
@@ -96,24 +88,24 @@
     .massage-page .section-heading h2 {
       max-width: 850px;
       margin: 0 auto 25px;
-      color: var(--massage-ink);
+      color: var(--massage-green-dark);
     }
 
     .massage-page .section-heading > p {
       max-width: 720px;
       margin: 0 auto;
       padding: 0;
-      color: var(--massage-ink);
+      color: #817B6D;
       text-align: center;
       font-size: 15px;
       font-weight: 500;
     }
 
     .massage-page .eyebrow {
-      color: var(--massage-earth);
+      color: var(--massage-green);
     }
 
-    /* TARJETAS DE ESPACIOS */
+    /* TARJETAS */
 
     .massage-page .cards-grid {
       display: grid;
@@ -125,26 +117,26 @@
 
     .massage-page .service-card {
       background: var(--massage-cream);
-      color: var(--massage-ink);
+      color: var(--massage-green-dark);
       padding: 38px 32px;
-      border: 1px solid rgba(152, 115, 84, .2);
+      border: 1px solid rgba(132, 144, 120, .18);
       text-align: center;
       transition: transform .25s, box-shadow .25s;
     }
 
     .massage-page .service-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 12px 25px rgba(81, 67, 51, .12);
+      box-shadow: 0 12px 25px rgba(104, 118, 95, .10);
     }
 
     .massage-page .service-card h3 {
-      color: var(--massage-earth);
+      color: var(--massage-green);
       font-size: 30px;
       margin: 12px 0;
     }
 
     .massage-page .service-card p {
-      color: var(--massage-ink);
+      color: #817B6D;
       font-size: 14px;
     }
 
@@ -166,9 +158,9 @@
 
     .massage-page a.button:hover,
     .massage-page .button:hover {
-      background: var(--massage-earth) !important;
+      background: var(--massage-green-dark) !important;
       color: var(--massage-cream) !important;
-      border-color: var(--massage-earth) !important;
+      border-color: var(--massage-green-dark) !important;
     }
 
     /* GUARDA ORNAMENTAL */
@@ -186,10 +178,10 @@
       height: 64px;
     }
 
-    /* PIE DE PÁGINA */
+    /* PIE */
 
     .massage-page .site-footer {
-      background: var(--massage-earth);
+      background: var(--massage-green-dark);
       color: var(--massage-cream);
     }
 

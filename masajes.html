@@ -10,61 +10,79 @@
 
   <style>
     :root {
-      --massage-cream: #F7F2E8;
-      --massage-ivory: #F3EBDD;
-      --massage-sand: #EDE5D6;
-      --massage-soft: #E5E8DA;
-      --massage-green: #849078;
-      --massage-green-dark: #68765F;
-      --massage-brown: #A69A83;
+      --massage-cream: #F3EBDD;
+      --massage-butter: #F7F2E5;
+      --massage-ivory: #FAF7EF;
+      --massage-soft: #EEE8D9;
+      --massage-green: #426B55;
+      --massage-green-light: #779477;
+      --massage-blue: #315F78;
       --massage-orange: #D97732;
     }
 
     body.massage-page {
       background: var(--massage-cream);
-      color: var(--massage-green-dark);
+      color: var(--massage-green);
+    }
+
+    /* ENCABEZADO COMPARTIDO */
+
+    .massage-page .site-header {
+      background: var(--massage-green) !important;
+      color: var(--massage-cream) !important;
+      font-family: inherit;
+    }
+
+    .massage-page .site-header .logo,
+    .massage-page .site-header nav a {
+      color: var(--massage-cream) !important;
+    }
+
+    .massage-page .site-header .logo span {
+      color: #E4B121 !important;
     }
 
     /* PORTADA */
 
     .massage-page .hero {
-      background: var(--massage-ivory);
-      color: var(--massage-green-dark);
+      background: var(--massage-butter);
+      color: var(--massage-green);
     }
 
     .massage-page .hero h1 {
-      color: var(--massage-green-dark);
+      color: var(--massage-blue);
     }
 
     .massage-page .hero-content > p:not(.eyebrow) {
-      color: #817B6D;
+      color: var(--massage-green);
       max-width: 540px;
     }
 
-    .massage-page .hero .eyebrow {
-      color: var(--massage-green);
+    .massage-page .hero .eyebrow,
+    .massage-page .eyebrow {
+      color: var(--massage-green-light);
     }
 
     .massage-page .hero-image {
       background:
-        radial-gradient(ellipse at 50% 35%, #F7F2E8 0 12%, transparent 13%),
-        linear-gradient(135deg, #E9E5D6, #D9DFCF 55%, #B8BFA8);
-      border: 1px solid rgba(132, 144, 120, .2);
-      box-shadow: 20px 20px 0 rgba(166, 154, 131, .12);
+        radial-gradient(ellipse at 50% 35%, #FAF7EF 0 12%, transparent 13%),
+        linear-gradient(135deg, #FAF7EF, #F3EBDD 55%, #E9E2D0);
+      border: 1px solid rgba(66, 107, 85, .15);
+      box-shadow: 20px 20px 0 rgba(66, 107, 85, .08);
     }
 
     .massage-page .hero-image .image-placeholder {
       display: none !important;
     }
 
-    /* SECCIONES */
+    /* SECCIONES: SIEMPRE CREMITA Y MANTECA */
 
     .massage-page .massage-intro {
       background: var(--massage-cream);
     }
 
     .massage-page .massage-spaces {
-      background: var(--massage-sand);
+      background: var(--massage-butter);
     }
 
     .massage-page .massage-care {
@@ -88,21 +106,21 @@
     .massage-page .section-heading h2 {
       max-width: 850px;
       margin: 0 auto 25px;
-      color: var(--massage-green-dark);
+      color: var(--massage-blue);
     }
 
     .massage-page .section-heading > p {
       max-width: 720px;
       margin: 0 auto;
       padding: 0;
-      color: #817B6D;
+      color: var(--massage-green);
       text-align: center;
       font-size: 15px;
       font-weight: 500;
     }
 
-    .massage-page .eyebrow {
-      color: var(--massage-green);
+    .massage-page .section-heading > p.eyebrow {
+      color: var(--massage-green-light);
     }
 
     /* TARJETAS */
@@ -116,17 +134,17 @@
     }
 
     .massage-page .service-card {
-      background: var(--massage-cream);
-      color: var(--massage-green-dark);
+      background: var(--massage-ivory);
+      color: var(--massage-green);
       padding: 38px 32px;
-      border: 1px solid rgba(132, 144, 120, .18);
+      border: 1px solid rgba(66, 107, 85, .14);
       text-align: center;
       transition: transform .25s, box-shadow .25s;
     }
 
     .massage-page .service-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 12px 25px rgba(104, 118, 95, .10);
+      box-shadow: 0 12px 25px rgba(66, 107, 85, .09);
     }
 
     .massage-page .service-card h3 {
@@ -136,7 +154,7 @@
     }
 
     .massage-page .service-card p {
-      color: #817B6D;
+      color: var(--massage-blue);
       font-size: 14px;
     }
 
@@ -158,9 +176,9 @@
 
     .massage-page a.button:hover,
     .massage-page .button:hover {
-      background: var(--massage-green-dark) !important;
+      background: var(--massage-green) !important;
       color: var(--massage-cream) !important;
-      border-color: var(--massage-green-dark) !important;
+      border-color: var(--massage-green) !important;
     }
 
     /* GUARDA ORNAMENTAL */
@@ -178,15 +196,21 @@
       height: 64px;
     }
 
-    /* PIE */
+    /* FOOTER COMPARTIDO */
 
     .massage-page .site-footer {
-      background: var(--massage-green-dark);
-      color: var(--massage-cream);
+      background: var(--massage-green) !important;
+      color: var(--massage-cream) !important;
+      font-family: inherit;
     }
 
+    .massage-page .site-footer .logo,
     .massage-page .site-footer p {
-      color: var(--massage-cream);
+      color: var(--massage-cream) !important;
+    }
+
+    .massage-page .site-footer .logo span {
+      color: #E4B121 !important;
     }
 
     @media (max-width: 850px) {

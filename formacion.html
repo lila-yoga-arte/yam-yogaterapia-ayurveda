@@ -30,7 +30,7 @@
       background: var(--formation-pale);
     }
 
-    /* Guarda ornamental */
+    /* GUARDA ORNAMENTAL */
     .yam-ornament {
       width: 100%;
       height: 42px;
@@ -43,6 +43,21 @@
     .yam-ornament.featured {
       height: 64px;
       background-size: auto 64px;
+    }
+
+    /* BOTONES: NARANJA + CREMA */
+    .formation-hero .button,
+    .formation-closing .button {
+      background: var(--formation-orange) !important;
+      color: var(--formation-cream) !important;
+      border-color: var(--formation-orange) !important;
+    }
+
+    .formation-hero .button:hover,
+    .formation-closing .button:hover {
+      background: var(--formation-dark) !important;
+      color: var(--formation-cream) !important;
+      border-color: var(--formation-dark) !important;
     }
 
     /* HERO: AZUL PROFUNDO */
@@ -72,16 +87,6 @@
 
     .formation-hero .hero-copy > p:not(.eyebrow) {
       color: #E4EEF2;
-    }
-
-    .formation-hero .button {
-      background: var(--formation-cream);
-      color: var(--formation-deep);
-    }
-
-    .formation-hero .button:hover {
-      background: var(--formation-orange);
-      color: #FFFFFF;
     }
 
     .formation-hero .hero-mark {
@@ -163,7 +168,7 @@
       line-height: 1.7;
     }
 
-    /* EXPERIENCIA: OTRO TONO DE AZUL */
+    /* EXPERIENCIA: AZUL MEDIO OSCURO */
     .formation-experience {
       background: var(--formation-medium-dark);
       color: #FFFFFF;
@@ -208,16 +213,6 @@
 
     .formation-closing > p:not(.eyebrow) {
       color: #E2EDF2;
-    }
-
-    .formation-closing .button {
-      background: var(--formation-cream);
-      color: var(--formation-dark);
-    }
-
-    .formation-closing .button:hover {
-      background: var(--formation-orange);
-      color: #FFFFFF;
     }
 
     .formation-ornament {
@@ -277,7 +272,6 @@
 
 <main>
 
-  <!-- HERO AZUL PROFUNDO -->
   <section class="hero formation-hero">
     <div class="hero-copy">
       <p class="eyebrow">FORMACIÓN · YAM</p>
@@ -304,7 +298,6 @@
 
   <div class="yam-ornament formation-ornament"></div>
 
-  <!-- PRESENTACIÓN AZUL MEDIO -->
   <section class="intro section formation-intro" id="propuesta">
     <p class="eyebrow">LA PROPUESTA</p>
 
@@ -324,7 +317,6 @@
 
   <div class="yam-ornament formation-ornament"></div>
 
-  <!-- CONTENIDOS AZUL PROFUNDO -->
   <section class="section formation-topics">
 
     <div class="section-heading">
@@ -376,7 +368,6 @@
 
   <div class="yam-ornament formation-ornament"></div>
 
-  <!-- EXPERIENCIA AZUL MEDIO OSCURO -->
   <section class="section formation-experience">
 
     <div class="section-heading">
@@ -403,7 +394,6 @@
 
   <div class="yam-ornament formation-ornament featured"></div>
 
-  <!-- CIERRE AZUL OSCURO -->
   <section class="closing section formation-closing">
 
     <p class="eyebrow">¿TE INTERESA?</p>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -311,6 +310,39 @@
       color: var(--muted);
       margin: 5px 0 0;
       font-size: 13px;
+    }
+
+    /* PREGUNTAS FRECUENTES */
+
+    .faq-editor {
+      border: 1px solid #e2eae1;
+      border-radius: 13px;
+      padding: 20px;
+      margin-top: 20px;
+      background: #f7faf6;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 16px;
+      margin-top: 13px;
+      background: white;
+    }
+
+    .faq-item h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .faq-empty {
+      padding: 18px;
+      border: 1px dashed #cbd6cb;
+      border-radius: 10px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      margin-top: 14px;
     }
 
     @media (max-width: 650px) {
@@ -1317,6 +1349,227 @@ async function loadHomeEditor() {
   });
 }
 
+/* EDITOR DE PREGUNTAS FRECUENTES */
+
+function createFaqEditor(section, config, contents, editor) {
+  const card = document.createElement("article");
+  card.className = "faq-editor";
+
+  const number = document.createElement("div");
+  number.className = "section-number";
+  number.textContent = "PREGUNTAS FRECUENTES";
+
+  const title = document.createElement("h3");
+  title.textContent = "Preguntas frecuentes";
+
+  const subtitle = document.createElement("p");
+  subtitle.className = "hint";
+  subtitle.textContent = "Editá el título, la introducción y las preguntas de esta página. Cada propuesta tiene sus propias preguntas.";
+
+  const titleLabel = document.createElement("label");
+  titleLabel.textContent = "Título de la sección";
+
+  const titleInput = document.createElement("input");
+  titleInput.type = "text";
+  titleInput.value = contents.preguntas_titulo || "Preguntas frecuentes";
+
+  const introLabel = document.createElement("label");
+  introLabel.textContent = "Texto introductorio";
+
+  const introInput = document.createElement("textarea");
+  introInput.value = contents.preguntas_intro || "";
+  introInput.placeholder = "Una breve introducción para esta sección...";
+
+  const questionsContainer = document.createElement("div");
+
+  let questions = [];
+
+  try {
+    questions = JSON.parse(contents.preguntas_items || "[]");
+
+    if (!Array.isArray(questions)) {
+      questions = [];
+    }
+  } catch (error) {
+    questions = [];
+  }
+
+  function renderQuestions() {
+    questionsContainer.replaceChildren();
+
+    if (questions.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "faq-empty";
+      empty.textContent = "Todavía no agregaste preguntas. Podés comenzar con el botón de abajo.";
+      questionsContainer.appendChild(empty);
+    }
+
+    questions.forEach((item, index) => {
+      const questionCard = document.createElement("div");
+      questionCard.className = "faq-item";
+
+      const heading = document.createElement("h3");
+      heading.textContent = "Pregunta " + (index + 1);
+
+      const questionLabel = document.createElement("label");
+      questionLabel.textContent = "Pregunta";
+
+      const questionInput = document.createElement("input");
+      questionInput.type = "text";
+      questionInput.value = item.pregunta || "";
+      questionInput.placeholder = "Escribí la pregunta...";
+
+      questionInput.addEventListener("input", () => {
+        questions[index].pregunta = questionInput.value;
+      });
+
+      const answerLabel = document.createElement("label");
+      answerLabel.textContent = "Respuesta";
+
+      const answerInput = document.createElement("textarea");
+      answerInput.value = item.respuesta || "";
+      answerInput.placeholder = "Escribí la respuesta...";
+
+      answerInput.addEventListener("input", () => {
+        questions[index].respuesta = answerInput.value;
+      });
+
+      const removeRow = document.createElement("div");
+      removeRow.className = "save-row";
+
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "button light";
+      removeButton.textContent = "Eliminar pregunta";
+
+      removeButton.addEventListener("click", () => {
+        questions.splice(index, 1);
+        renderQuestions();
+      });
+
+      removeRow.appendChild(removeButton);
+
+      questionCard.append(
+        heading,
+        questionLabel,
+        questionInput,
+        answerLabel,
+        answerInput,
+        removeRow
+      );
+
+      questionsContainer.appendChild(questionCard);
+    });
+  }
+
+  const addButton = document.createElement("button");
+  addButton.type = "button";
+  addButton.className = "button light";
+  addButton.textContent = "+ Agregar pregunta";
+
+  addButton.addEventListener("click", () => {
+    questions.push({
+      pregunta: "",
+      respuesta: ""
+    });
+
+    renderQuestions();
+  });
+
+  const saveRow = document.createElement("div");
+  saveRow.className = "save-section";
+
+  const saveButton = document.createElement("button");
+  saveButton.type = "button";
+  saveButton.className = "button orange";
+  saveButton.textContent = "Guardar preguntas frecuentes";
+
+  saveButton.addEventListener("click", async () => {
+    clearStatus(config.status);
+
+    const validQuestions = questions.filter(item =>
+      String(item.pregunta || "").trim() ||
+      String(item.respuesta || "").trim()
+    );
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Guardando...";
+
+    try {
+      const rows = [
+        {
+          section,
+          content_key: "preguntas_titulo",
+          content_value: titleInput.value,
+          updated_at: new Date().toISOString()
+        },
+        {
+          section,
+          content_key: "preguntas_intro",
+          content_value: introInput.value,
+          updated_at: new Date().toISOString()
+        },
+        {
+          section,
+          content_key: "preguntas_items",
+          content_value: JSON.stringify(validQuestions),
+          updated_at: new Date().toISOString()
+        }
+      ];
+
+      const { error: saveError } = await db
+        .from("site_content")
+        .upsert(rows, { onConflict: "section,content_key" });
+
+      if (saveError) {
+        showStatus(
+          config.status,
+          "No se pudieron guardar las preguntas: " + saveError.message,
+          true
+        );
+        return;
+      }
+
+      questions = validQuestions;
+
+      showStatus(
+        config.status,
+        "¡Preguntas frecuentes guardadas correctamente!"
+      );
+
+      loadContent();
+
+    } catch (error) {
+      showStatus(
+        config.status,
+        "Ocurrió un problema: " + error.message,
+        true
+      );
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = "Guardar preguntas frecuentes";
+    }
+  });
+
+  saveRow.appendChild(saveButton);
+
+  card.append(
+    number,
+    title,
+    subtitle,
+    titleLabel,
+    titleInput,
+    introLabel,
+    introInput,
+    questionsContainer,
+    addButton,
+    saveRow
+  );
+
+  renderQuestions();
+  editor.appendChild(card);
+}
+
 /* EDITORES DE PÁGINAS INTERNAS */
 
 async function loadPageEditor(section) {
@@ -1388,6 +1641,12 @@ async function loadPageEditor(section) {
     card.append(number, title, subtitle, grid, saveRow);
     editor.appendChild(card);
   });
+
+  /* Las preguntas frecuentes se agregan solo a estas tres páginas. */
+
+  if (["formacion", "taller", "masajes"].includes(section)) {
+    createFaqEditor(section, config, contents, editor);
+  }
 }
 
 /* EDITOR GENERAL DE CONTENIDOS */

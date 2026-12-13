@@ -144,9 +144,7 @@
       align-items: center;
     }
 
-    .welcome {
-      margin-bottom: 28px;
-    }
+    .welcome { margin-bottom: 28px; }
 
     .welcome p {
       color: var(--muted);
@@ -183,17 +181,9 @@
       gap: 0 18px;
     }
 
-    .field.full-width {
-      grid-column: 1 / -1;
-    }
-
-    .field textarea {
-      min-height: 85px;
-    }
-
-    .field input[type="url"] {
-      font-size: 13px;
-    }
+    .field.full-width { grid-column: 1 / -1; }
+    .field textarea { min-height: 85px; }
+    .field input[type="url"] { font-size: 13px; }
 
     .field-hint {
       color: var(--muted);
@@ -291,9 +281,7 @@
       list-style-position: inside;
     }
 
-    details .details-content {
-      padding: 0 25px 25px;
-    }
+    details .details-content { padding: 0 25px 25px; }
 
     .preview-image {
       display: block;
@@ -325,6 +313,7 @@
     <a class="brand" href="index.html">YAM<span>·</span></a>
     <small>PANEL DE ADMINISTRACIÓN</small>
   </div>
+
   <div class="top-actions">
     <a href="index.html" style="color:var(--green);font-size:13px;text-decoration:none">Ver web</a>
     <button id="logoutBtn" class="button light hidden" type="button">Cerrar sesión</button>
@@ -346,6 +335,7 @@
 
       <button class="button full" id="loginBtn" type="submit">Ingresar al administrador</button>
     </form>
+
     <div id="loginStatus" class="status" role="status"></div>
   </section>
 
@@ -389,14 +379,10 @@
               <option value="nosotras">Nosotras</option>
             </select>
           </div>
+
           <div>
             <label for="imageKey">¿En qué lugar se usará?</label>
-            <select id="imageKey" required>
-              <option value="imagen_portada">Foto de portada</option>
-              <option value="formacion_imagen">Foto de Formación</option>
-              <option value="taller_imagen">Foto de Terapias ancestrales</option>
-              <option value="masajes_imagen">Foto de Masajes</option>
-            </select>
+            <select id="imageKey" required></select>
           </div>
         </div>
 
@@ -406,11 +392,13 @@
 
         <button class="button orange" type="submit" id="uploadBtn">Subir imagen</button>
       </form>
+
       <div id="uploadStatus" class="status" role="status"></div>
     </section>
 
     <details class="panel">
       <summary>Editor general de contenidos</summary>
+
       <div class="details-content">
         <p class="hint">Esta herramienta permite consultar y modificar otros contenidos guardados en la base de datos.</p>
 
@@ -421,11 +409,13 @@
         <div id="contentList">
           <div class="empty">Cargando contenidos...</div>
         </div>
+
         <div id="contentStatus" class="status" role="status"></div>
 
         <hr style="border:0;border-top:1px solid var(--border);margin:25px 0">
 
         <h3>Agregar un contenido</h3>
+
         <form id="newContentForm">
           <div class="upload-grid">
             <div>
@@ -438,6 +428,7 @@
                 <option value="nosotras">Nosotras</option>
               </select>
             </div>
+
             <div>
               <label for="newKey">Nombre interno del contenido</label>
               <input id="newKey" placeholder="Ej.: titulo_principal" required>
@@ -446,8 +437,10 @@
 
           <label for="newValue">Texto o enlace</label>
           <textarea id="newValue" placeholder="Escribí el contenido..." required></textarea>
+
           <button class="button orange" type="submit">Guardar contenido nuevo</button>
         </form>
+
         <div id="newStatus" class="status" role="status"></div>
       </div>
     </details>
@@ -469,11 +462,54 @@ const adminSection = document.getElementById("adminSection");
 const logoutBtn = document.getElementById("logoutBtn");
 
 /*
-  Cada campo tiene:
-  key: nombre que se guarda en Supabase.
-  label: nombre visible en el administrador.
-  type: text, textarea o url.
+  Estos son los textos originales de Inicio.
+  Si ya existe un contenido en Supabase, ese contenido tiene prioridad.
+  Los valores de esta lista NO se guardan automáticamente.
 */
+
+const homeDefaults = {
+  portada_antetitulo: "YOGATERAPIA · AYURVEDA · MASAJES",
+  titulo_principal: "Yogaterapia, Ayurveda y Masajes",
+  subtitulo_principal: "Formaciones, talleres y experiencias para compartir.",
+  boton_portada_texto: "Explorá nuestras propuestas",
+  boton_portada_enlace: "#propuestas",
+  imagen_portada: "",
+
+  introduccion_antetitulo: "BIENVENIDAS A YAM",
+  introduccion_titulo: "Aprender.\nPracticar.\nCompartir.",
+  introduccion_texto: "Nos une el entusiasmo por enseñar y compartir aquello que estudiamos, practicamos y seguimos descubriendo.\n\nNos interesan los saberes que nos invitan a observar, hacer preguntas y ampliar nuestra mirada. Creemos en el valor de la experiencia, el respeto y la escucha, porque cada persona es única.",
+
+  propuestas_antetitulo: "NUESTRO UNIVERSO",
+  propuestas_titulo: "Distintos caminos.\nUna misma curiosidad.",
+  propuestas_descripcion: "Formaciones, talleres y experiencias para explorar saberes que atraviesan el cuerpo, la naturaleza y la vida cotidiana.",
+
+  formacion_categoria: "01 / FORMACIÓN",
+  formacion_titulo: "Yogaterapia\ny Ayurveda",
+  formacion_descripcion: "Formación para profundizar en estos saberes, integrar herramientas y desarrollar una mirada propia.",
+  formacion_boton: "Conocer la formación ↗",
+  formacion_enlace: "formacion.html",
+  formacion_imagen: "",
+
+  taller_categoria: "02 / TALLER",
+  taller_titulo: "Terapias\nancestrales",
+  taller_descripcion: "Un espacio para acercarnos a prácticas tradicionales y explorar los conocimientos que nos dejaron.",
+  taller_boton: "Conocer el taller ↗",
+  taller_enlace: "taller.html",
+  taller_imagen: "",
+
+  masajes_categoria: "03 / BIENESTAR",
+  masajes_titulo: "Masajes",
+  masajes_descripcion: "Experiencias de masaje para dedicarte un momento de cuidado y descanso. Atención en Berazategui y Carapachay.",
+  masajes_boton: "Conocer los masajes ↗",
+  masajes_enlace: "masajes.html",
+  masajes_imagen: "",
+
+  cierre_antetitulo: "YAM · YAMI & YAMI",
+  cierre_titulo: "Lo que aprendemos\ntambién se transforma\ncuando lo compartimos.",
+  cierre_texto: "Nos encanta enseñar, aprender y seguir descubriendo juntas. ¡Qué lindo que estés acá!",
+  cierre_boton_texto: "Conocé nuestra historia",
+  cierre_boton_enlace: "nosotras.html"
+};
 
 const homeSections = [
   {
@@ -598,7 +634,7 @@ function createField(field, value = "") {
 
   input.id = "field-" + field.key;
   input.dataset.key = field.key;
-  input.value = value || "";
+  input.value = value ?? "";
   input.placeholder = "Escribí aquí...";
 
   wrapper.append(label, input);
@@ -621,8 +657,10 @@ function createField(field, value = "") {
     }
 
     input.addEventListener("input", () => {
-      if (/^https?:\/\//i.test(input.value.trim())) {
-        preview.src = input.value.trim();
+      const url = input.value.trim();
+
+      if (/^https?:\/\//i.test(url)) {
+        preview.src = url;
         preview.classList.remove("hidden");
       } else {
         preview.classList.add("hidden");
@@ -649,7 +687,8 @@ async function loadHomeEditor() {
     return;
   }
 
-  const contents = {};
+  const contents = { ...homeDefaults };
+
   (data || []).forEach(item => {
     contents[item.content_key] = item.content_value;
   });
@@ -675,7 +714,7 @@ async function loadHomeEditor() {
     grid.className = "field-grid";
 
     section.fields.forEach(field => {
-      grid.appendChild(createField(field, contents[field.key] || ""));
+      grid.appendChild(createField(field, contents[field.key] ?? ""));
     });
 
     const saveRow = document.createElement("div");
@@ -693,6 +732,7 @@ async function loadHomeEditor() {
     saveButton.addEventListener("click", async () => {
       saveButton.disabled = true;
       saveButton.textContent = "Guardando...";
+      clearStatus("homeStatus");
 
       const rows = section.fields.map(field => ({
         section: "inicio",
@@ -712,6 +752,7 @@ async function loadHomeEditor() {
         showStatus("homeStatus", "No se pudo guardar el bloque: " + saveError.message, true);
       } else {
         showStatus("homeStatus", "¡" + section.title + " guardado correctamente!");
+        loadContent();
       }
     });
 
@@ -851,13 +892,53 @@ document.getElementById("newContentForm").addEventListener("submit", async event
   }
 });
 
+/* Selector de imágenes según la sección elegida */
+
+const imageSection = document.getElementById("imageSection");
+const imageKey = document.getElementById("imageKey");
+
+const imageOptions = {
+  inicio: [
+    ["imagen_portada", "Foto de portada"],
+    ["formacion_imagen", "Foto de Formación"],
+    ["taller_imagen", "Foto de Terapias ancestrales"],
+    ["masajes_imagen", "Foto de Masajes"]
+  ],
+  formacion: [
+    ["imagen_principal", "Foto principal de Formación"]
+  ],
+  taller: [
+    ["imagen_principal", "Foto principal de Terapias ancestrales"]
+  ],
+  masajes: [
+    ["imagen_principal", "Foto principal de Masajes"]
+  ],
+  nosotras: [
+    ["imagen_principal", "Foto principal de Nosotras"]
+  ]
+};
+
+function updateImageOptions() {
+  imageKey.replaceChildren();
+
+  (imageOptions[imageSection.value] || []).forEach(([value, label]) => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    imageKey.appendChild(option);
+  });
+}
+
+imageSection.addEventListener("change", updateImageOptions);
+updateImageOptions();
+
 document.getElementById("uploadForm").addEventListener("submit", async event => {
   event.preventDefault();
   clearStatus("uploadStatus");
 
   const file = document.getElementById("imageFile").files[0];
-  const section = document.getElementById("imageSection").value;
-  const content_key = document.getElementById("imageKey").value;
+  const section = imageSection.value;
+  const content_key = imageKey.value;
 
   if (!file) return;
 
@@ -911,6 +992,7 @@ document.getElementById("uploadForm").addEventListener("submit", async event => 
     } else {
       showStatus("uploadStatus", "¡Imagen subida y vinculada correctamente!");
       document.getElementById("uploadForm").reset();
+      updateImageOptions();
       loadHomeEditor();
       loadContent();
     }
@@ -927,6 +1009,7 @@ db.auth.getSession().then(({ data, error }) => {
     showStatus("loginStatus", "No pudimos comprobar la sesión: " + error.message, true);
     return;
   }
+
   showAdmin(!!data.session);
 });
 </script>

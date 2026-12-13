@@ -8,8 +8,6 @@
   <title>Taller de Terapias Ancestrales | YAM</title>
   <meta name="description" content="Un espacio para conocer y experimentar saberes y prácticas de distintas tradiciones ancestrales.">
 
-  <!-- TIPOGRAFÍAS ORIGINALES DE YAM -->
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -28,8 +26,6 @@
       --ancestral-cream: #F3EBDD;
       --ancestral-orange: #D97732;
     }
-
-    /* TIPOGRAFÍAS */
 
     body.ancestral-page {
       background: var(--ancestral-pale);
@@ -203,6 +199,95 @@
       height: 64px;
     }
 
+    /* PREGUNTAS FRECUENTES */
+
+    .ancestral-page .yam-faq-section {
+      background: var(--ancestral-cream);
+      color: var(--ancestral-deep);
+      padding: 85px 7%;
+    }
+
+    .ancestral-page .yam-faq-inner {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .ancestral-page .yam-faq-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .ancestral-page .yam-faq-heading .eyebrow {
+      color: var(--ancestral-orange);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .ancestral-page .yam-faq-heading h2 {
+      color: var(--ancestral-deep);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0 0 18px;
+    }
+
+    .ancestral-page .yam-faq-heading > p:last-child {
+      color: var(--ancestral-deep);
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .ancestral-page .yam-faq-list {
+      border-top: 1px solid rgba(49, 84, 65, .25);
+    }
+
+    .ancestral-page .yam-faq-item {
+      border-bottom: 1px solid rgba(49, 84, 65, .25);
+    }
+
+    .ancestral-page .yam-faq-item summary {
+      position: relative;
+      cursor: pointer;
+      list-style: none;
+      padding: 23px 45px 23px 5px;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ancestral-deep);
+    }
+
+    .ancestral-page .yam-faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .ancestral-page .yam-faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ancestral-orange);
+      font-size: 26px;
+      font-weight: 400;
+    }
+
+    .ancestral-page .yam-faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .ancestral-page .yam-faq-answer {
+      padding: 0 35px 24px 5px;
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--ancestral-deep);
+      white-space: pre-line;
+    }
+
     /* RESPONSIVE */
 
     @media (max-width: 850px) {
@@ -219,6 +304,24 @@
 
       .ancestral-page .yam-ornament.featured {
         height: 46px;
+      }
+
+      .ancestral-page .yam-faq-section {
+        padding: 65px 7%;
+      }
+
+      .ancestral-page .yam-faq-heading {
+        margin-bottom: 30px;
+      }
+
+      .ancestral-page .yam-faq-item summary {
+        font-size: 16px;
+        padding: 20px 38px 20px 3px;
+      }
+
+      .ancestral-page .yam-faq-answer {
+        font-size: 14px;
+        padding-right: 10px;
       }
     }
   </style>
@@ -291,6 +394,14 @@
   </section>
 
   <div class="yam-ornament featured" aria-hidden="true"></div>
+
+  <!-- PREGUNTAS FRECUENTES -->
+
+  <section class="section yam-faq-section" id="preguntas-frecuentes">
+    <div class="yam-faq-inner" id="yam-faq-taller">
+      <!-- El contenido se carga desde el administrador de YAM -->
+    </div>
+  </section>
 
   <section class="section ancestral-closing">
     <div class="section-heading">

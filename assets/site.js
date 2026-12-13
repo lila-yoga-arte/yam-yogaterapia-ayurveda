@@ -82,21 +82,38 @@
   const supabaseUrl = "https://rbbesybloysiqggywsvf.supabase.co";
   const supabaseKey = "sb_publishable_hGd71ydh3OxFVFTct8eXQg_nHSTW2KU";
 
-  // Identificar el contenedor por su ID.
-  // Esto evita depender del nombre de la dirección web.
-  const faqInner = document.querySelector("#yam-faq-formacion");
+  // Relacionar cada página con su sección de Supabase.
+  const faqPages = {
+    "yam-faq-formacion": "formacion",
+    "yam-faq-taller": "taller",
+    "yam-faq-masajes": "masajes"
+  };
 
-  // Si esta página no tiene preguntas frecuentes, no hacer nada.
-  if (!faqInner) return;
+  // Encontrar el contenedor de preguntas de esta página.
+  let faqInner = null;
+  let faqSection = null;
+
+  for (const [containerId, sectionName] of Object.entries(faqPages)) {
+    const element = document.getElementById(containerId);
+
+    if (element) {
+      faqInner = element;
+      faqSection = sectionName;
+      break;
+    }
+  }
+
+  // Si la página no tiene preguntas frecuentes, continuar normalmente.
+  if (!faqInner || !faqSection) return;
 
   const faqContainer = faqInner.closest(".yam-faq-section");
 
   if (!faqContainer) return;
 
-  // Ocultar completamente la sección mientras carga.
+  // Ocultar mientras se cargan los datos.
   faqContainer.style.display = "none";
 
-  // Escapar texto para evitar insertar HTML desde la base de datos.
+  // Evitar insertar HTML desde la base de datos.
   const escapeHTML = value => {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
       "&": "&amp;",
@@ -112,7 +129,7 @@
       const url = new URL(`${supabaseUrl}/rest/v1/site_content`);
 
       url.searchParams.set("select", "content_key,content_value");
-      url.searchParams.set("section", "eq.formacion");
+      url.searchParams.set("section", `eq.${faqSection}`);
       url.searchParams.set(
         "content_key",
         "in.(preguntas_titulo,preguntas_intro,preguntas_items)"
@@ -134,7 +151,6 @@
       }
 
       const rows = await response.json();
-
       const content = {};
 
       rows.forEach(row => {
@@ -186,7 +202,6 @@
         </div>
       `;
 
-      // Mostrar la sección solamente cuando hay preguntas.
       faqContainer.style.display = "";
 
     } catch (error) {

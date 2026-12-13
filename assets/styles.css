@@ -214,13 +214,23 @@ h1 em {
     linear-gradient(160deg, rgba(49,95,120,.15), rgba(41,70,56,.15)),
     radial-gradient(ellipse at 50% 35%, #B5B99A 0 12%, transparent 13%),
     linear-gradient(135deg, #A8B69A, #536E59 55%, #304C3E);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   border: 1px solid rgba(232,217,184,.5);
   box-shadow: 20px 20px 0 rgba(232,217,184,.12);
   position: relative;
   overflow: hidden;
 }
 
-/* Oculta los textos de muestra dentro de los espacios de fotografía */
+/* Cuando hay una foto cargada, reemplaza el fondo decorativo */
+
+.hero-image[style*="background-image"] {
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
 .hero-image .image-placeholder {
   display: none !important;
 }
@@ -346,6 +356,7 @@ h1 em {
   height: 240px;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
 }
 
 .photo-yoga {
@@ -364,6 +375,12 @@ h1 em {
   background:
     linear-gradient(135deg, rgba(49,95,120,.1), rgba(152,115,84,.2)),
     linear-gradient(145deg, #C9B69A, #A48769 55%, #63765D);
+}
+
+.feature-photo[style*="background-image"] {
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
 }
 
 .feature-copy {

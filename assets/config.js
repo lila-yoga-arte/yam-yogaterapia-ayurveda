@@ -1,5 +1,5 @@
 
 window.YAM_CONFIG = {
   whatsapp: "",
-  instagram: ""
+  instagram: "https://www.instagram.com/yam.yogaterapiayayurveda/"
 };

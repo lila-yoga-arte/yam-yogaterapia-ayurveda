@@ -8,8 +8,6 @@
   <title>Masajes | YAM</title>
   <meta name="description" content="Masajes y prácticas corporales en Carapachay y Berazategui.">
 
-  <!-- TIPOGRAFÍAS ORIGINALES DE YAM -->
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -199,6 +197,97 @@
       height: 64px;
     }
 
+    /* PREGUNTAS FRECUENTES */
+
+    .massage-page .yam-faq-section {
+      background: var(--massage-ivory);
+      color: var(--massage-green);
+      padding: 85px 7%;
+    }
+
+    .massage-page .yam-faq-inner {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .massage-page .yam-faq-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .massage-page .yam-faq-heading .eyebrow {
+      color: var(--massage-orange);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .massage-page .yam-faq-heading h2 {
+      color: var(--massage-blue);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0 0 18px;
+    }
+
+    .massage-page .yam-faq-heading > p:last-child {
+      color: var(--massage-green);
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .massage-page .yam-faq-list {
+      border-top: 1px solid rgba(66, 107, 85, .22);
+    }
+
+    .massage-page .yam-faq-item {
+      border-bottom: 1px solid rgba(66, 107, 85, .22);
+    }
+
+    .massage-page .yam-faq-item summary {
+      position: relative;
+      cursor: pointer;
+      list-style: none;
+      padding: 23px 45px 23px 5px;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--massage-green);
+    }
+
+    .massage-page .yam-faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .massage-page .yam-faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--massage-orange);
+      font-size: 26px;
+      font-weight: 400;
+    }
+
+    .massage-page .yam-faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .massage-page .yam-faq-answer {
+      padding: 0 35px 24px 5px;
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--massage-blue);
+      white-space: pre-line;
+    }
+
+    /* RESPONSIVE */
+
     @media (max-width: 850px) {
       .massage-page .cards-grid {
         grid-template-columns: 1fr;
@@ -213,6 +302,24 @@
 
       .massage-page .yam-ornament.featured {
         height: 46px;
+      }
+
+      .massage-page .yam-faq-section {
+        padding: 65px 7%;
+      }
+
+      .massage-page .yam-faq-heading {
+        margin-bottom: 30px;
+      }
+
+      .massage-page .yam-faq-item summary {
+        font-size: 16px;
+        padding: 20px 38px 20px 3px;
+      }
+
+      .massage-page .yam-faq-answer {
+        font-size: 14px;
+        padding-right: 10px;
       }
     }
   </style>
@@ -279,6 +386,14 @@
   </section>
 
   <div class="yam-ornament featured" aria-hidden="true"></div>
+
+  <!-- PREGUNTAS FRECUENTES -->
+
+  <section class="section yam-faq-section" id="preguntas-frecuentes">
+    <div class="yam-faq-inner" id="yam-faq-masajes">
+      <!-- El contenido se carga desde el administrador de YAM -->
+    </div>
+  </section>
 
   <section class="section massage-closing" id="turnos">
     <div class="section-heading">

@@ -601,7 +601,9 @@ function showAdmin(isLoggedIn) {
   }
 }
 
-function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeStatus") {
+/* EDITOR DE FOTOGRAFÍAS */
+
+function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeStatus", hiddenInput = null) {
   const wrapper = document.createElement("div");
   wrapper.className = "photo-editor";
 
@@ -635,7 +637,9 @@ function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeS
 
   const note = document.createElement("span");
   note.className = "save-note";
-  note.textContent = currentUrl ? "Ya hay una fotografía cargada." : "Todavía no hay una fotografía cargada.";
+  note.textContent = currentUrl
+    ? "Ya hay una fotografía cargada."
+    : "Todavía no hay una fotografía cargada.";
 
   button.addEventListener("click", async () => {
     clearStatus(statusId);
@@ -663,7 +667,12 @@ function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeS
     button.textContent = "Subiendo...";
 
     try {
-      const extension = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "");
+      const extension = file.name
+        .split(".")
+        .pop()
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+
       const safeExtension = extension || "jpg";
       const filePath = section + "/" + key + "-" + Date.now() + "." + safeExtension;
 
@@ -672,7 +681,11 @@ function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeS
         .upload(filePath, file, { upsert: false });
 
       if (uploadError) {
-        showStatus(statusId, "No se pudo subir la fotografía: " + uploadError.message, true);
+        showStatus(
+          statusId,
+          "No se pudo subir la fotografía: " + uploadError.message,
+          true
+        );
         return;
       }
 
@@ -681,9 +694,15 @@ function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeS
         .getPublicUrl(filePath);
 
       if (!publicData || !publicData.publicUrl) {
-        showStatus(statusId, "La imagen se subió, pero no pudimos obtener su dirección pública.", true);
+        showStatus(
+          statusId,
+          "La imagen se subió, pero no pudimos obtener su dirección pública.",
+          true
+        );
         return;
       }
+
+      const imageUrl = publicData.publicUrl;
 
       const { error: saveError } = await db
         .from("site_content")
@@ -691,24 +710,47 @@ function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeS
           {
             section,
             content_key: key,
-            content_value: publicData.publicUrl,
+            content_value: imageUrl,
             updated_at: new Date().toISOString()
           },
           { onConflict: "section,content_key" }
         );
 
       if (saveError) {
-        showStatus(statusId, "La imagen se subió, pero no se pudo guardar su referencia: " + saveError.message, true);
+        showStatus(
+          statusId,
+          "La imagen se subió, pero no se pudo guardar su referencia: " + saveError.message,
+          true
+        );
         return;
       }
 
-      preview.src = publicData.publicUrl;
+      // Actualiza también el campo interno para mantenerlo sincronizado.
+      if (hiddenInput) {
+        hiddenInput.value = imageUrl;
+      }
+
+      // Actualiza la vista previa.
+      preview.src = imageUrl;
       preview.classList.remove("hidden");
+
       note.textContent = "¡Fotografía cargada correctamente!";
       input.value = "";
-      showStatus(statusId, "¡" + label + " subida y guardada correctamente!");
+
+      showStatus(
+        statusId,
+        "¡" + label + " subida y guardada correctamente!"
+      );
+
+      // Actualiza la lista general para mostrar la URL guardada.
+      loadContent();
+
     } catch (error) {
-      showStatus(statusId, "Ocurrió un problema: " + error.message, true);
+      showStatus(
+        statusId,
+        "Ocurrió un problema: " + error.message,
+        true
+      );
     } finally {
       button.disabled = false;
       button.textContent = "Subir fotografía";
@@ -720,6 +762,8 @@ function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeS
 
   return wrapper;
 }
+
+/* CAMPOS DEL EDITOR DE INICIO */
 
 function createField(field, value = "", sectionCard) {
   const wrapper = document.createElement("div");
@@ -734,7 +778,14 @@ function createField(field, value = "", sectionCard) {
     wrapper.appendChild(hiddenInput);
 
     wrapper.appendChild(
-      makePhotoEditor("inicio", field.key, field.label, value, "homeStatus")
+      makePhotoEditor(
+        "inicio",
+        field.key,
+        field.label,
+        value,
+        "homeStatus",
+        hiddenInput
+      )
     );
 
     return wrapper;
@@ -769,6 +820,8 @@ function createField(field, value = "", sectionCard) {
 
   return wrapper;
 }
+
+/* EDITOR DE INICIO */
 
 async function loadHomeEditor() {
   const editor = document.getElementById("homeEditor");
@@ -811,7 +864,9 @@ async function loadHomeEditor() {
     grid.className = "field-grid";
 
     section.fields.forEach(field => {
-      grid.appendChild(createField(field, contents[field.key] ?? "", card));
+      grid.appendChild(
+        createField(field, contents[field.key] ?? "", card)
+      );
     });
 
     const saveRow = document.createElement("div");
@@ -831,25 +886,53 @@ async function loadHomeEditor() {
       saveButton.textContent = "Guardando...";
       clearStatus("homeStatus");
 
-      const rows = section.fields.map(field => ({
-        section: "inicio",
-        content_key: field.key,
-        content_value: card.querySelector('[data-key="' + field.key + '"]').value,
-        updated_at: new Date().toISOString()
-      }));
+      try {
+        // IMPORTANTE:
+        // Los campos de imagen se guardan al subir cada fotografía.
+        // Por eso acá guardamos solamente los campos de texto.
+        const textFields = section.fields.filter(field => !field.image);
 
-      const { error: saveError } = await db
-        .from("site_content")
-        .upsert(rows, { onConflict: "section,content_key" });
+        const rows = textFields.map(field => {
+          const input = card.querySelector(
+            '[data-key="' + field.key + '"]'
+          );
 
-      saveButton.disabled = false;
-      saveButton.textContent = "Guardar este bloque";
+          return {
+            section: "inicio",
+            content_key: field.key,
+            content_value: input ? input.value : "",
+            updated_at: new Date().toISOString()
+          };
+        });
 
-      if (saveError) {
-        showStatus("homeStatus", "No se pudo guardar el bloque: " + saveError.message, true);
-      } else {
-        showStatus("homeStatus", "¡" + section.title + " guardado correctamente!");
-        loadContent();
+        const { error: saveError } = await db
+          .from("site_content")
+          .upsert(rows, { onConflict: "section,content_key" });
+
+        if (saveError) {
+          showStatus(
+            "homeStatus",
+            "No se pudo guardar el bloque: " + saveError.message,
+            true
+          );
+        } else {
+          showStatus(
+            "homeStatus",
+            "¡" + section.title + " guardado correctamente!"
+          );
+
+          loadContent();
+        }
+
+      } catch (error) {
+        showStatus(
+          "homeStatus",
+          "Ocurrió un problema al guardar: " + error.message,
+          true
+        );
+      } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Guardar este bloque";
       }
     });
 
@@ -858,6 +941,8 @@ async function loadHomeEditor() {
     editor.appendChild(card);
   });
 }
+
+/* FOTOGRAFÍAS DE LAS OTRAS PÁGINAS */
 
 async function loadOtherPagePhotos() {
   const container = document.getElementById("otherPagePhotos");
@@ -875,6 +960,7 @@ async function loadOtherPagePhotos() {
   }
 
   const contents = {};
+
   (data || []).forEach(item => {
     contents[item.section] = item.content_value;
   });
@@ -893,12 +979,20 @@ async function loadOtherPagePhotos() {
     card.append(
       title,
       description,
-      makePhotoEditor(page.section, "imagen_principal", "Fotografía principal de " + page.title, contents[page.section] || "", "otherPhotosStatus")
+      makePhotoEditor(
+        page.section,
+        "imagen_principal",
+        "Fotografía principal de " + page.title,
+        contents[page.section] || "",
+        "otherPhotosStatus"
+      )
     );
 
     container.appendChild(card);
   });
 }
+
+/* EDITOR GENERAL DE CONTENIDOS */
 
 async function loadContent() {
   const list = document.getElementById("contentList");
@@ -946,23 +1040,36 @@ async function loadContent() {
       saveBtn.disabled = true;
       saveBtn.textContent = "Guardando...";
 
-      const { error: updateError } = await db
-        .from("site_content")
-        .update({
-          content_value: textarea.value,
-          updated_at: new Date().toISOString()
-        })
-        .eq("id", item.id);
+      try {
+        const { error: updateError } = await db
+          .from("site_content")
+          .update({
+            content_value: textarea.value,
+            updated_at: new Date().toISOString()
+          })
+          .eq("id", item.id);
 
-      saveBtn.disabled = false;
-      saveBtn.textContent = "Guardar cambios";
+        if (updateError) {
+          showStatus(
+            "contentStatus",
+            "No se pudo guardar: " + updateError.message,
+            true
+          );
+        } else {
+          showStatus("contentStatus", "¡Contenido guardado!");
+          loadHomeEditor();
+          loadOtherPagePhotos();
+        }
 
-      if (updateError) {
-        showStatus("contentStatus", "No se pudo guardar: " + updateError.message, true);
-      } else {
-        showStatus("contentStatus", "¡Contenido guardado!");
-        loadHomeEditor();
-        loadOtherPagePhotos();
+      } catch (error) {
+        showStatus(
+          "contentStatus",
+          "Ocurrió un problema: " + error.message,
+          true
+        );
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Guardar cambios";
       }
     });
 
@@ -971,6 +1078,8 @@ async function loadContent() {
     list.appendChild(card);
   });
 }
+
+/* INICIO DE SESIÓN */
 
 document.getElementById("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
@@ -987,24 +1096,39 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
     });
 
     if (error) {
-      showStatus("loginStatus", "No pudimos iniciar sesión: " + error.message, true);
+      showStatus(
+        "loginStatus",
+        "No pudimos iniciar sesión: " + error.message,
+        true
+      );
     } else {
       showAdmin(true);
     }
+
   } catch (error) {
-    showStatus("loginStatus", "Ocurrió un problema al conectar: " + error.message, true);
+    showStatus(
+      "loginStatus",
+      "Ocurrió un problema al conectar: " + error.message,
+      true
+    );
   } finally {
     button.disabled = false;
     button.textContent = "Ingresar al administrador";
   }
 });
 
+/* CERRAR SESIÓN */
+
 logoutBtn.addEventListener("click", async () => {
   await db.auth.signOut();
   showAdmin(false);
 });
 
+/* ACTUALIZAR LISTA */
+
 document.getElementById("refreshBtn").addEventListener("click", loadContent);
+
+/* AGREGAR CONTENIDO NUEVO */
 
 document.getElementById("newContentForm").addEventListener("submit", async event => {
   event.preventDefault();
@@ -1032,9 +1156,15 @@ document.getElementById("newContentForm").addEventListener("submit", async event
   }
 });
 
+/* COMPROBAR SESIÓN EXISTENTE */
+
 db.auth.getSession().then(({ data, error }) => {
   if (error) {
-    showStatus("loginStatus", "No pudimos comprobar la sesión: " + error.message, true);
+    showStatus(
+      "loginStatus",
+      "No pudimos comprobar la sesión: " + error.message,
+      true
+    );
     return;
   }
 

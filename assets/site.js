@@ -15,7 +15,10 @@
         : `https://instagram.com/${instagramValue.replace(/^@/, "")}`)
     : "#";
 
-  // Configurar todos los enlaces de consulta por WhatsApp
+  // -----------------------------------------
+  // WHATSAPP E INSTAGRAM
+  // -----------------------------------------
+
   document.querySelectorAll("[data-whatsapp]").forEach(link => {
     if (!link.classList.contains("float-btn")) {
       link.href = whatsappUrl;
@@ -27,7 +30,6 @@
     }
   });
 
-  // Configurar enlaces de Instagram existentes
   document.querySelectorAll("[data-instagram]").forEach(link => {
     link.href = instagramUrl;
 
@@ -37,12 +39,10 @@
     }
   });
 
-  // Evitar botones flotantes duplicados
   document.querySelectorAll(".floating, a.float-btn").forEach(element => {
     element.remove();
   });
 
-  // Crear botones flotantes con sus logos
   const floating = document.createElement("div");
   floating.className = "floating";
 
@@ -82,151 +82,21 @@
   const supabaseUrl = "https://rbbesybloysiqggywsvf.supabase.co";
   const supabaseKey = "sb_publishable_hGd71ydh3OxFVFTct8eXQg_nHSTW2KU";
 
-  // Identificar la página para cargar sus propias preguntas
-  const pageName = window.location.pathname
-    .split("/")
-    .filter(Boolean)
-    .pop()
-    ?.toLowerCase() || "index.html";
+  // Identificar el contenedor por su ID.
+  // Esto evita depender del nombre de la dirección web.
+  const faqInner = document.querySelector("#yam-faq-formacion");
 
-  const faqPages = {
-    "formacion.html": "formacion",
-    "taller.html": "taller",
-    "masajes.html": "masajes"
-  };
+  // Si esta página no tiene preguntas frecuentes, no hacer nada.
+  if (!faqInner) return;
 
-  const faqSection = faqPages[pageName];
+  const faqContainer = faqInner.closest(".yam-faq-section");
 
-  if (!faqSection) return;
+  if (!faqContainer) return;
 
-  // Buscar el espacio preparado en el HTML.
-  // No crear otra sección: cada página tendrá su propio contenedor.
-  const faqContainer = document.querySelector(".yam-faq-section");
-  const faqInner = faqContainer?.querySelector(".yam-faq-inner");
+  // Ocultar completamente la sección mientras carga.
+  faqContainer.style.display = "none";
 
-  if (!faqContainer || !faqInner) return;
-
-  // Ocultar hasta comprobar que hay preguntas para mostrar
-  faqContainer.hidden = true;
-
-  // Estilos de preguntas frecuentes
-  if (!document.getElementById("yam-faq-styles")) {
-    const style = document.createElement("style");
-    style.id = "yam-faq-styles";
-
-    style.textContent = `
-      .yam-faq-section {
-        padding: 90px 7%;
-        background: #F3EBDD;
-        color: #315F78;
-      }
-
-      .yam-faq-inner {
-        max-width: 850px;
-        margin: 0 auto;
-      }
-
-      .yam-faq-heading {
-        text-align: center;
-        margin-bottom: 45px;
-      }
-
-      .yam-faq-heading .eyebrow {
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 2px;
-        margin-bottom: 18px;
-        color: #D97732;
-      }
-
-      .yam-faq-heading h2 {
-        font-family: "Playfair Display", serif;
-        font-size: clamp(32px, 5vw, 48px);
-        font-weight: 500;
-        line-height: 1.2;
-        margin: 0 0 18px;
-        color: #315F78;
-      }
-
-      .yam-faq-heading > p:last-child {
-        max-width: 650px;
-        margin: 0 auto;
-        font-size: 15px;
-        line-height: 1.8;
-        color: #315F78;
-      }
-
-      .yam-faq-list {
-        border-top: 1px solid rgba(49,95,120,.25);
-      }
-
-      .yam-faq-item {
-        border-bottom: 1px solid rgba(49,95,120,.25);
-      }
-
-      .yam-faq-item summary {
-        position: relative;
-        cursor: pointer;
-        list-style: none;
-        padding: 23px 45px 23px 5px;
-        font-size: 17px;
-        font-weight: 600;
-        line-height: 1.5;
-        color: #315F78;
-      }
-
-      .yam-faq-item summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .yam-faq-item summary::after {
-        content: "+";
-        position: absolute;
-        right: 8px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: #D97732;
-        font-size: 26px;
-        font-weight: 400;
-      }
-
-      .yam-faq-item[open] summary::after {
-        content: "−";
-      }
-
-      .yam-faq-answer {
-        padding: 0 35px 24px 5px;
-        font-size: 15px;
-        line-height: 1.85;
-        color: #315F78;
-        white-space: pre-line;
-      }
-
-      @media (max-width: 600px) {
-        .yam-faq-section {
-          padding: 65px 7%;
-        }
-
-        .yam-faq-heading {
-          margin-bottom: 30px;
-        }
-
-        .yam-faq-item summary {
-          font-size: 16px;
-          padding: 20px 38px 20px 3px;
-        }
-
-        .yam-faq-answer {
-          font-size: 14px;
-          padding-right: 10px;
-        }
-      }
-    `;
-
-    document.head.appendChild(style);
-  }
-
-  // Escapar texto para evitar insertar HTML desde la base de datos
+  // Escapar texto para evitar insertar HTML desde la base de datos.
   const escapeHTML = value => {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
       "&": "&amp;",
@@ -237,19 +107,19 @@
     })[character]);
   };
 
-  // Consultar las preguntas guardadas en Supabase
   async function loadFAQs() {
     try {
       const url = new URL(`${supabaseUrl}/rest/v1/site_content`);
 
       url.searchParams.set("select", "content_key,content_value");
-      url.searchParams.set("section", `eq.${faqSection}`);
+      url.searchParams.set("section", "eq.formacion");
       url.searchParams.set(
         "content_key",
         "in.(preguntas_titulo,preguntas_intro,preguntas_items)"
       );
 
       const response = await fetch(url, {
+        method: "GET",
         headers: {
           apikey: supabaseKey,
           Authorization: `Bearer ${supabaseKey}`
@@ -257,7 +127,10 @@
       });
 
       if (!response.ok) {
-        throw new Error("No se pudieron cargar las preguntas frecuentes.");
+        const errorText = await response.text();
+        throw new Error(
+          `Supabase respondió ${response.status}: ${errorText}`
+        );
       }
 
       const rows = await response.json();
@@ -273,17 +146,13 @@
       try {
         questions = JSON.parse(content.preguntas_items || "[]");
       } catch (error) {
-        console.error(
-          "Error al interpretar las preguntas frecuentes:",
-          error
-        );
+        console.error("YAM: No se pudo interpretar preguntas_items.", error);
       }
 
       if (!Array.isArray(questions)) {
         questions = [];
       }
 
-      // Conservar solamente preguntas con pregunta y respuesta
       questions = questions.filter(item =>
         item &&
         typeof item.pregunta === "string" &&
@@ -293,7 +162,7 @@
       );
 
       if (questions.length === 0) {
-        faqContainer.hidden = true;
+        faqContainer.style.display = "none";
         return;
       }
 
@@ -317,12 +186,12 @@
         </div>
       `;
 
-      // Mostrar la sección una vez cargadas las preguntas
-      faqContainer.hidden = false;
+      // Mostrar la sección solamente cuando hay preguntas.
+      faqContainer.style.display = "";
 
     } catch (error) {
-      console.error("YAM - Preguntas frecuentes:", error);
-      faqContainer.hidden = true;
+      console.error("YAM - Error al cargar preguntas frecuentes:", error);
+      faqContainer.style.display = "none";
     }
   }
 

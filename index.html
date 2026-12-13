@@ -231,14 +231,9 @@
     SUPABASE_PUBLISHABLE_KEY
   );
 
-  /*
-    Solo reemplazamos los contenidos cuando hay un valor guardado.
-    Si un campo está vacío o todavía no existe en Supabase,
-    se conserva el texto original de la página.
-  */
-
   function getValue(contents, key) {
     const value = contents[key];
+
     return typeof value === "string" && value.trim() !== ""
       ? value
       : null;
@@ -246,6 +241,7 @@
 
   function setText(id, value) {
     const element = document.getElementById(id);
+
     if (!element || value === null) return;
 
     element.textContent = value;
@@ -253,9 +249,11 @@
 
   function setTextWithBreaks(id, value, emphasizeLastLine = false) {
     const element = document.getElementById(id);
+
     if (!element || value === null) return;
 
     const lines = value.split("\n");
+
     element.replaceChildren();
 
     lines.forEach((line, index) => {
@@ -263,7 +261,11 @@
         element.appendChild(document.createElement("br"));
       }
 
-      if (emphasizeLastLine && index === lines.length - 1 && lines.length > 1) {
+      if (
+        emphasizeLastLine &&
+        index === lines.length - 1 &&
+        lines.length > 1
+      ) {
         const emphasis = document.createElement("em");
         emphasis.textContent = line;
         element.appendChild(emphasis);
@@ -275,23 +277,42 @@
 
   function setParagraph(id, value) {
     const element = document.getElementById(id);
+
     if (!element || value === null) return;
 
     element.textContent = value;
     element.style.whiteSpace = "pre-line";
   }
 
-  function setLink(id, text, href, contents, textKey, hrefKey) {
+  /*
+    CORRECCIÓN DEL BOTÓN:
+    Cambiamos solamente el texto del botón.
+    Conservamos la flecha y eliminamos el texto anterior
+    para evitar que aparezca duplicado.
+  */
+
+  function setLink(id, contents, textKey, hrefKey) {
     const element = document.getElementById(id);
+
     if (!element) return;
 
     const buttonText = getValue(contents, textKey);
     const buttonLink = getValue(contents, hrefKey);
 
     if (buttonText !== null) {
-      const span = element.querySelector("span");
-      if (span) {
-        span.textContent = buttonText;
+      const icon = element.querySelector("span");
+
+      if (icon) {
+        Array.from(element.childNodes).forEach(node => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            node.remove();
+          }
+        });
+
+        element.insertBefore(
+          document.createTextNode(buttonText + " "),
+          icon
+        );
       } else {
         element.textContent = buttonText;
       }
@@ -302,8 +323,15 @@
     }
   }
 
+  /*
+    IMÁGENES:
+    Aplicamos las direcciones públicas guardadas en Supabase
+    directamente como fondo de cada bloque.
+  */
+
   function setBackgroundImage(id, value) {
     const element = document.getElementById(id);
+
     if (!element || value === null) return;
 
     try {
@@ -313,7 +341,11 @@
         return;
       }
 
-      element.style.backgroundImage = 'url("' + url.href.replace(/["\\]/g, "") + '")';
+      element.style.backgroundImage = 'url("' + url.href + '")';
+      element.style.backgroundSize = "cover";
+      element.style.backgroundPosition = "center";
+      element.style.backgroundRepeat = "no-repeat";
+
     } catch (error) {
       console.warn("Dirección de imagen no válida:", value);
     }
@@ -338,7 +370,10 @@
 
     /* PORTADA */
 
-    setText("yam-portada-antetitulo", getValue(contents, "portada_antetitulo"));
+    setText(
+      "yam-portada-antetitulo",
+      getValue(contents, "portada_antetitulo")
+    );
 
     setTextWithBreaks(
       "yam-titulo-principal",
@@ -353,8 +388,6 @@
 
     setLink(
       "yam-boton-portada",
-      null,
-      null,
       contents,
       "boton_portada_texto",
       "boton_portada_enlace"
@@ -401,49 +434,115 @@
 
     /* TARJETA FORMACIÓN */
 
-    setText("yam-formacion-categoria", getValue(contents, "formacion_categoria"));
-    setTextWithBreaks("yam-formacion-titulo", getValue(contents, "formacion_titulo"));
-    setParagraph("yam-formacion-descripcion", getValue(contents, "formacion_descripcion"));
-    setText("yam-formacion-boton", getValue(contents, "formacion_boton"));
+    setText(
+      "yam-formacion-categoria",
+      getValue(contents, "formacion_categoria")
+    );
+
+    setTextWithBreaks(
+      "yam-formacion-titulo",
+      getValue(contents, "formacion_titulo")
+    );
+
+    setParagraph(
+      "yam-formacion-descripcion",
+      getValue(contents, "formacion_descripcion")
+    );
+
+    setText(
+      "yam-formacion-boton",
+      getValue(contents, "formacion_boton")
+    );
 
     const formacionLink = getValue(contents, "formacion_enlace");
+
     if (formacionLink !== null) {
-      document.getElementById("yam-tarjeta-formacion").setAttribute("href", formacionLink);
+      document
+        .getElementById("yam-tarjeta-formacion")
+        .setAttribute("href", formacionLink);
     }
 
-    setBackgroundImage("yam-imagen-formacion", getValue(contents, "formacion_imagen"));
+    setBackgroundImage(
+      "yam-imagen-formacion",
+      getValue(contents, "formacion_imagen")
+    );
 
     /* TARJETA TERAPIAS ANCESTRALES */
 
-    setText("yam-taller-categoria", getValue(contents, "taller_categoria"));
-    setTextWithBreaks("yam-taller-titulo", getValue(contents, "taller_titulo"));
-    setParagraph("yam-taller-descripcion", getValue(contents, "taller_descripcion"));
-    setText("yam-taller-boton", getValue(contents, "taller_boton"));
+    setText(
+      "yam-taller-categoria",
+      getValue(contents, "taller_categoria")
+    );
+
+    setTextWithBreaks(
+      "yam-taller-titulo",
+      getValue(contents, "taller_titulo")
+    );
+
+    setParagraph(
+      "yam-taller-descripcion",
+      getValue(contents, "taller_descripcion")
+    );
+
+    setText(
+      "yam-taller-boton",
+      getValue(contents, "taller_boton")
+    );
 
     const tallerLink = getValue(contents, "taller_enlace");
+
     if (tallerLink !== null) {
-      document.getElementById("yam-tarjeta-taller").setAttribute("href", tallerLink);
+      document
+        .getElementById("yam-tarjeta-taller")
+        .setAttribute("href", tallerLink);
     }
 
-    setBackgroundImage("yam-imagen-taller", getValue(contents, "taller_imagen"));
+    setBackgroundImage(
+      "yam-imagen-taller",
+      getValue(contents, "taller_imagen")
+    );
 
     /* TARJETA MASAJES */
 
-    setText("yam-masajes-categoria", getValue(contents, "masajes_categoria"));
-    setTextWithBreaks("yam-masajes-titulo", getValue(contents, "masajes_titulo"));
-    setParagraph("yam-masajes-descripcion", getValue(contents, "masajes_descripcion"));
-    setText("yam-masajes-boton", getValue(contents, "masajes_boton"));
+    setText(
+      "yam-masajes-categoria",
+      getValue(contents, "masajes_categoria")
+    );
+
+    setTextWithBreaks(
+      "yam-masajes-titulo",
+      getValue(contents, "masajes_titulo")
+    );
+
+    setParagraph(
+      "yam-masajes-descripcion",
+      getValue(contents, "masajes_descripcion")
+    );
+
+    setText(
+      "yam-masajes-boton",
+      getValue(contents, "masajes_boton")
+    );
 
     const masajesLink = getValue(contents, "masajes_enlace");
+
     if (masajesLink !== null) {
-      document.getElementById("yam-tarjeta-masajes").setAttribute("href", masajesLink);
+      document
+        .getElementById("yam-tarjeta-masajes")
+        .setAttribute("href", masajesLink);
     }
 
-    setBackgroundImage("yam-imagen-masajes", getValue(contents, "masajes_imagen"));
+    setBackgroundImage(
+      "yam-imagen-masajes",
+      getValue(contents, "masajes_imagen")
+    );
 
     /* CIERRE */
 
-    setText("yam-cierre-antetitulo", getValue(contents, "cierre_antetitulo"));
+    setText(
+      "yam-cierre-antetitulo",
+      getValue(contents, "cierre_antetitulo")
+    );
 
     setTextWithBreaks(
       "yam-cierre-titulo",
@@ -457,8 +556,6 @@
 
     setLink(
       "yam-cierre-boton",
-      null,
-      null,
       contents,
       "cierre_boton_texto",
       "cierre_boton_enlace"

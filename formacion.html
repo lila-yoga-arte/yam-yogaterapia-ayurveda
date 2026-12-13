@@ -28,8 +28,6 @@
       color: var(--formation-cream);
     }
 
-    /* PORTADA - AZUL DHANVANTARI */
-
     .formation-page .formation-hero {
       background: var(--formation-deep);
       color: var(--formation-cream);
@@ -59,8 +57,6 @@
       box-shadow: none;
     }
 
-    /* PRESENTACIÓN - AZUL MEDIO */
-
     .formation-page .formation-intro {
       background: var(--formation-medium);
       color: var(--formation-cream);
@@ -72,8 +68,6 @@
     .formation-page .formation-intro .section-heading > p:not(.eyebrow) {
       color: var(--formation-cream);
     }
-
-    /* TÍTULOS Y TEXTOS */
 
     .formation-page .section-heading {
       display: block;
@@ -96,8 +90,6 @@
       text-align: center;
       line-height: 1.8;
     }
-
-    /* CONTENIDOS - AZUL DHANVANTARI */
 
     .formation-page .formation-topics {
       background: var(--formation-deep);
@@ -154,8 +146,6 @@
       line-height: 1.8;
     }
 
-    /* EXPERIENCIA DE APRENDIZAJE - AZUL MEDIO */
-
     .formation-page .formation-practice {
       background: var(--formation-medium);
       color: var(--formation-cream);
@@ -167,8 +157,6 @@
     .formation-page .formation-practice .section-heading > p:not(.eyebrow) {
       color: var(--formation-cream);
     }
-
-    /* GUARDA ORNAMENTAL */
 
     .formation-page .yam-ornament {
       width: 100%;
@@ -185,7 +173,94 @@
       background-size: auto 64px;
     }
 
-    /* CIERRE - AZUL DHANVANTARI */
+    /* PREGUNTAS FRECUENTES */
+
+    .formation-page .yam-faq-section {
+      background: var(--formation-cream);
+      color: var(--formation-deep);
+      padding: 85px 7%;
+    }
+
+    .formation-page .yam-faq-inner {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .formation-page .yam-faq-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .formation-page .yam-faq-heading .eyebrow {
+      color: var(--formation-orange);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .formation-page .yam-faq-heading h2 {
+      color: var(--formation-deep);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0 0 18px;
+    }
+
+    .formation-page .yam-faq-heading > p:last-child {
+      color: var(--formation-deep);
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .formation-page .yam-faq-list {
+      border-top: 1px solid rgba(49,95,120,.25);
+    }
+
+    .formation-page .yam-faq-item {
+      border-bottom: 1px solid rgba(49,95,120,.25);
+    }
+
+    .formation-page .yam-faq-item summary {
+      position: relative;
+      cursor: pointer;
+      list-style: none;
+      padding: 23px 45px 23px 5px;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--formation-deep);
+    }
+
+    .formation-page .yam-faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .formation-page .yam-faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--formation-orange);
+      font-size: 26px;
+      font-weight: 400;
+    }
+
+    .formation-page .yam-faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .formation-page .yam-faq-answer {
+      padding: 0 35px 24px 5px;
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--formation-deep);
+      white-space: pre-line;
+    }
 
     .formation-page .formation-closing {
       background: var(--formation-deep);
@@ -208,8 +283,6 @@
       max-width: 550px;
       margin: 0 auto 30px;
     }
-
-    /* BOTONES */
 
     .formation-page a.button,
     .formation-page .button {
@@ -249,6 +322,24 @@
 
       .formation-page .formation-card {
         padding: 28px 24px;
+      }
+
+      .formation-page .yam-faq-section {
+        padding: 65px 7%;
+      }
+
+      .formation-page .yam-faq-heading {
+        margin-bottom: 30px;
+      }
+
+      .formation-page .yam-faq-item summary {
+        font-size: 16px;
+        padding: 20px 38px 20px 3px;
+      }
+
+      .formation-page .yam-faq-answer {
+        font-size: 14px;
+        padding-right: 10px;
       }
     }
   </style>
@@ -382,6 +473,14 @@
   </section>
 
   <div class="yam-ornament featured" aria-hidden="true"></div>
+
+  <!-- PREGUNTAS FRECUENTES -->
+
+  <section class="section yam-faq-section" id="preguntas-frecuentes">
+    <div class="yam-faq-inner" id="yam-faq-formacion">
+      <!-- El contenido se carga desde el administrador de YAM -->
+    </div>
+  </section>
 
   <!-- CIERRE -->
 

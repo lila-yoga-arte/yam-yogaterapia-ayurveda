@@ -218,7 +218,6 @@ h1 em {
   background-position: center;
   background-repeat: no-repeat;
   border: 1px solid rgba(232,217,184,.5);
-  box-shadow: 12px 12px 0 rgba(232,217,184,.12);
   position: relative;
   overflow: hidden;
 }
@@ -354,7 +353,6 @@ h1 em {
 
 .feature-photo {
   height: 240px;
-  border-radius: 8px;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

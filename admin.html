@@ -305,6 +305,14 @@
 
     details .details-content { padding: 0 25px 25px; }
 
+    .page-panel { margin-bottom: 22px; }
+
+    .page-intro {
+      color: var(--muted);
+      margin: 5px 0 0;
+      font-size: 13px;
+    }
+
     @media (max-width: 650px) {
       .field-grid { grid-template-columns: 1fr; }
       .panel { padding: 19px; }
@@ -373,13 +381,36 @@
       <div id="homeStatus" class="status" role="status"></div>
     </section>
 
-    <section class="panel">
-      <div class="section-number">02 / OTRAS PÁGINAS</div>
-      <h2>Fotografías de cada página</h2>
-      <p class="hint">Cada página tiene su propia fotografía principal. Elegí la imagen desde tu computadora.</p>
+    <section class="panel page-panel">
+      <div class="section-number">02 / FORMACIÓN</div>
+      <h2>Formación</h2>
+      <p class="page-intro">Administrá los textos, botones y fotografía de esta página.</p>
+      <div id="formacionEditor"></div>
+      <div id="formacionStatus" class="status" role="status"></div>
+    </section>
 
-      <div id="otherPagePhotos"></div>
-      <div id="otherPhotosStatus" class="status" role="status"></div>
+    <section class="panel page-panel">
+      <div class="section-number">03 / TERAPIAS ANCESTRALES</div>
+      <h2>Terapias ancestrales</h2>
+      <p class="page-intro">Administrá los textos, botones y fotografía de esta página.</p>
+      <div id="tallerEditor"></div>
+      <div id="tallerStatus" class="status" role="status"></div>
+    </section>
+
+    <section class="panel page-panel">
+      <div class="section-number">04 / MASAJES</div>
+      <h2>Masajes</h2>
+      <p class="page-intro">Administrá los textos, botones y fotografía de esta página.</p>
+      <div id="masajesEditor"></div>
+      <div id="masajesStatus" class="status" role="status"></div>
+    </section>
+
+    <section class="panel page-panel">
+      <div class="section-number">05 / NOSOTRAS</div>
+      <h2>Nosotras</h2>
+      <p class="page-intro">Administrá los textos, botones y fotografía de esta página.</p>
+      <div id="nosotrasEditor"></div>
+      <div id="nosotrasStatus" class="status" role="status"></div>
     </section>
 
     <details class="panel">
@@ -445,6 +476,8 @@ const loginSection = document.getElementById("loginSection");
 const adminSection = document.getElementById("adminSection");
 const logoutBtn = document.getElementById("logoutBtn");
 
+/* CONTENIDOS DE INICIO */
+
 const homeDefaults = {
   portada_antetitulo: "YOGATERAPIA · AYURVEDA · MASAJES",
   titulo_principal: "Yogaterapia, Ayurveda y Masajes",
@@ -498,7 +531,7 @@ const homeSections = [
       { key: "titulo_principal", label: "Título principal", type: "textarea" },
       { key: "subtitulo_principal", label: "Descripción de portada", type: "textarea" },
       { key: "boton_portada_texto", label: "Texto del botón", type: "text" },
-      { key: "boton_portada_enlace", label: "Enlace del botón", type: "text", hint: "Por ejemplo: #propuestas" },
+      { key: "boton_portada_enlace", label: "Enlace del botón", type: "text" },
       { key: "imagen_portada", label: "Fotografía de portada", image: true }
     ]
   },
@@ -569,15 +602,398 @@ const homeSections = [
   }
 ];
 
-const otherPages = [
-  { section: "formacion", title: "Formación", description: "Fotografía principal de la página de Formación." },
-  { section: "taller", title: "Terapias ancestrales", description: "Fotografía principal de la página de Terapias ancestrales." },
-  { section: "masajes", title: "Masajes", description: "Fotografía principal de la página de Masajes." },
-  { section: "nosotras", title: "Nosotras", description: "Fotografía principal de la página Nosotras." }
-];
+/* CONFIGURACIÓN DE LAS PÁGINAS INTERNAS */
+
+const pageEditors = {
+  formacion: {
+    container: "formacionEditor",
+    status: "formacionStatus",
+    title: "Formación",
+    defaults: {
+      portada_antetitulo: "FORMACIÓN · YAM",
+      titulo_principal: "Yogaterapia\ny Ayurveda.",
+      subtitulo_principal: "Una invitación a profundizar en dos grandes tradiciones de conocimiento y aprender a integrarlas en la vida cotidiana.",
+      boton_portada_texto: "Conocé la formación",
+      boton_portada_enlace: "#propuesta",
+      imagen_portada: "",
+
+      propuesta_antetitulo: "LA PROPUESTA",
+      propuesta_titulo: "Aprender a observar,\ncomprender y acompañar.",
+      propuesta_texto: "No hay recetas universales. Cada persona es única, y conocer las herramientas del Yoga y del Ayurveda nos permite ampliar nuestra mirada sobre el cuerpo, la energía, los hábitos y el bienestar.",
+
+      contenidos_antetitulo: "¿QUÉ VAMOS A EXPLORAR?",
+      contenidos_titulo: "Dos tradiciones,\nuna mirada integral.",
+      contenidos_descripcion: "Un recorrido por distintos saberes y herramientas para ampliar nuestra comprensión de cada persona.",
+      tarjeta1_numero: "01 / YOGA",
+      tarjeta1_titulo: "Yogaterapia",
+      tarjeta1_texto: "El cuerpo, la respiración, las prácticas yóguicas y sus posibilidades de aplicación terapéutica.",
+      tarjeta2_numero: "02 / AYURVEDA",
+      tarjeta2_titulo: "Ayurveda",
+      tarjeta2_texto: "Doshas, prakṛti, vikṛti, alimentación, digestión y hábitos cotidianos.",
+      tarjeta3_numero: "03 / INTEGRACIÓN",
+      tarjeta3_titulo: "Mirada integradora",
+      tarjeta3_texto: "La observación de cada persona, sus necesidades y sus particularidades.",
+
+      practica_antetitulo: "UNA EXPERIENCIA DE APRENDIZAJE",
+      practica_titulo: "Conocimiento para\nllevar a la práctica.",
+      practica_texto: "Queremos que cada encuentro sea una oportunidad para estudiar, experimentar, compartir preguntas y construir una comprensión propia.",
+
+      cierre_antetitulo: "¿TE INTERESA?",
+      cierre_titulo: "Conocé todos\nlos detalles.",
+      cierre_texto: "Escribinos para recibir información sobre contenidos, fechas, modalidad e inscripción.",
+      cierre_boton_texto: "Consultar por WhatsApp",
+      cierre_boton_enlace: ""
+    },
+    sections: [
+      {
+        title: "Portada",
+        subtitle: "Presentación principal y fotografía de Formación.",
+        fields: [
+          { key: "portada_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "titulo_principal", label: "Título principal", type: "textarea" },
+          { key: "subtitulo_principal", label: "Descripción", type: "textarea" },
+          { key: "boton_portada_texto", label: "Texto del botón", type: "text" },
+          { key: "boton_portada_enlace", label: "Destino del botón", type: "text" },
+          { key: "imagen_portada", label: "Fotografía de portada", image: true }
+        ]
+      },
+      {
+        title: "La propuesta",
+        subtitle: "Presentación de la formación.",
+        fields: [
+          { key: "propuesta_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "propuesta_titulo", label: "Título", type: "textarea" },
+          { key: "propuesta_texto", label: "Texto", type: "textarea" }
+        ]
+      },
+      {
+        title: "Contenidos",
+        subtitle: "Encabezado y las tres tarjetas de contenidos.",
+        fields: [
+          { key: "contenidos_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "contenidos_titulo", label: "Título", type: "textarea" },
+          { key: "contenidos_descripcion", label: "Descripción", type: "textarea" },
+          { key: "tarjeta1_numero", label: "Tarjeta 1 · Categoría", type: "text" },
+          { key: "tarjeta1_titulo", label: "Tarjeta 1 · Título", type: "text" },
+          { key: "tarjeta1_texto", label: "Tarjeta 1 · Descripción", type: "textarea" },
+          { key: "tarjeta2_numero", label: "Tarjeta 2 · Categoría", type: "text" },
+          { key: "tarjeta2_titulo", label: "Tarjeta 2 · Título", type: "text" },
+          { key: "tarjeta2_texto", label: "Tarjeta 2 · Descripción", type: "textarea" },
+          { key: "tarjeta3_numero", label: "Tarjeta 3 · Categoría", type: "text" },
+          { key: "tarjeta3_titulo", label: "Tarjeta 3 · Título", type: "text" },
+          { key: "tarjeta3_texto", label: "Tarjeta 3 · Descripción", type: "textarea" }
+        ]
+      },
+      {
+        title: "Experiencia de aprendizaje",
+        subtitle: "El bloque dedicado a la experiencia de cursada.",
+        fields: [
+          { key: "practica_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "practica_titulo", label: "Título", type: "textarea" },
+          { key: "practica_texto", label: "Texto", type: "textarea" }
+        ]
+      },
+      {
+        title: "Cierre y consultas",
+        subtitle: "Último mensaje y botón de contacto.",
+        fields: [
+          { key: "cierre_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "cierre_titulo", label: "Título", type: "textarea" },
+          { key: "cierre_texto", label: "Texto", type: "textarea" },
+          { key: "cierre_boton_texto", label: "Texto del botón", type: "text" },
+          { key: "cierre_boton_enlace", label: "Enlace del botón (opcional)", type: "text" }
+        ]
+      }
+    ]
+  },
+
+  taller: {
+    container: "tallerEditor",
+    status: "tallerStatus",
+    title: "Terapias ancestrales",
+    defaults: {
+      portada_antetitulo: "EXPERIENCIAS · YAM",
+      titulo_principal: "Terapias\nAncestrales",
+      subtitulo_principal: "Un espacio para acercarnos a saberes tradicionales, explorar sus prácticas y descubrir otras formas de comprender el bienestar.",
+      boton_portada_texto: "Conocé el taller",
+      boton_portada_enlace: "#propuesta",
+      imagen_portada: "",
+
+      encuentro_antetitulo: "EL ENCUENTRO",
+      encuentro_titulo: "Volver a mirar los saberes que atraviesan generaciones.",
+      encuentro_texto: "Las tradiciones ancestrales reúnen conocimientos sobre el cuerpo, la naturaleza, los ciclos y la vida cotidiana. En este taller proponemos acercarnos a ellos desde el estudio, la experiencia y el intercambio.",
+
+      exploracion_antetitulo: "EXPLORAR Y EXPERIMENTAR",
+      exploracion_titulo: "Un aprendizaje que involucra todos los sentidos.",
+      tarjeta1_numero: "01",
+      tarjeta1_titulo: "Saberes tradicionales",
+      tarjeta1_texto: "Un acercamiento a distintas culturas y sus formas de comprender la salud y el bienestar.",
+      tarjeta2_numero: "02",
+      tarjeta2_titulo: "Prácticas vivenciales",
+      tarjeta2_texto: "Propuestas para conocer, experimentar y llevar nuevos aprendizajes a la vida cotidiana.",
+      tarjeta3_numero: "03",
+      tarjeta3_titulo: "Intercambio",
+      tarjeta3_texto: "Un espacio para compartir preguntas, experiencias y distintas perspectivas.",
+
+      comunidad_antetitulo: "APRENDER EN COMUNIDAD",
+      comunidad_titulo: "Curiosidad, experiencia y conocimiento.",
+      comunidad_texto: "Nos interesa transmitir estos saberes con respeto por sus contextos y tradiciones, sin perder de vista la importancia de observar cada experiencia en su singularidad.",
+
+      cierre_antetitulo: "SUMATE",
+      cierre_titulo: "¿Querés conocer más?",
+      cierre_texto: "Escribinos y te compartimos la información sobre próximas fechas, contenidos y modalidad.",
+      cierre_boton_texto: "Consultar por WhatsApp",
+      cierre_boton_enlace: ""
+    },
+    sections: [
+      {
+        title: "Portada",
+        subtitle: "Presentación principal y fotografía.",
+        fields: [
+          { key: "portada_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "titulo_principal", label: "Título principal", type: "textarea" },
+          { key: "subtitulo_principal", label: "Descripción", type: "textarea" },
+          { key: "boton_portada_texto", label: "Texto del botón", type: "text" },
+          { key: "boton_portada_enlace", label: "Destino del botón", type: "text" },
+          { key: "imagen_portada", label: "Fotografía de portada", image: true }
+        ]
+      },
+      {
+        title: "El encuentro",
+        subtitle: "Presentación del taller.",
+        fields: [
+          { key: "encuentro_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "encuentro_titulo", label: "Título", type: "textarea" },
+          { key: "encuentro_texto", label: "Texto", type: "textarea" }
+        ]
+      },
+      {
+        title: "Explorar y experimentar",
+        subtitle: "Encabezado y las tres tarjetas.",
+        fields: [
+          { key: "exploracion_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "exploracion_titulo", label: "Título", type: "textarea" },
+          { key: "tarjeta1_numero", label: "Tarjeta 1 · Número", type: "text" },
+          { key: "tarjeta1_titulo", label: "Tarjeta 1 · Título", type: "text" },
+          { key: "tarjeta1_texto", label: "Tarjeta 1 · Descripción", type: "textarea" },
+          { key: "tarjeta2_numero", label: "Tarjeta 2 · Número", type: "text" },
+          { key: "tarjeta2_titulo", label: "Tarjeta 2 · Título", type: "text" },
+          { key: "tarjeta2_texto", label: "Tarjeta 2 · Descripción", type: "textarea" },
+          { key: "tarjeta3_numero", label: "Tarjeta 3 · Número", type: "text" },
+          { key: "tarjeta3_titulo", label: "Tarjeta 3 · Título", type: "text" },
+          { key: "tarjeta3_texto", label: "Tarjeta 3 · Descripción", type: "textarea" }
+        ]
+      },
+      {
+        title: "Aprender en comunidad",
+        subtitle: "Texto de cierre de la propuesta.",
+        fields: [
+          { key: "comunidad_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "comunidad_titulo", label: "Título", type: "textarea" },
+          { key: "comunidad_texto", label: "Texto", type: "textarea" }
+        ]
+      },
+      {
+        title: "Cierre y consultas",
+        subtitle: "Último mensaje y botón de contacto.",
+        fields: [
+          { key: "cierre_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "cierre_titulo", label: "Título", type: "textarea" },
+          { key: "cierre_texto", label: "Texto", type: "textarea" },
+          { key: "cierre_boton_texto", label: "Texto del botón", type: "text" },
+          { key: "cierre_boton_enlace", label: "Enlace del botón (opcional)", type: "text" }
+        ]
+      }
+    ]
+  },
+
+  masajes: {
+    container: "masajesEditor",
+    status: "masajesStatus",
+    title: "Masajes",
+    defaults: {
+      portada_antetitulo: "BIENESTAR CORPORAL · YAM",
+      titulo_principal: "El arte de\nrecibir un masaje.",
+      subtitulo_principal: "Un espacio para hacer una pausa, conectar con el cuerpo y regalarte un momento de cuidado.",
+      boton_portada_texto: "Consultar por turnos",
+      boton_portada_enlace: "#turnos",
+      imagen_portada: "",
+
+      encuentro_antetitulo: "EL ENCUENTRO",
+      encuentro_titulo: "Un momento para vos.",
+      encuentro_texto: "El contacto, la presencia y el cuidado forman parte de una experiencia que invita a bajar el ritmo y prestar atención a las sensaciones del cuerpo.",
+
+      espacios_antetitulo: "NUESTROS ESPACIOS",
+      espacios_titulo: "Encontranos cerca tuyo.",
+      tarjeta1_numero: "01",
+      tarjeta1_titulo: "Carapachay",
+      tarjeta1_texto: "Atención con turno previo.",
+      tarjeta2_numero: "02",
+      tarjeta2_titulo: "Berazategui",
+      tarjeta2_texto: "Atención con turno previo.",
+
+      cuidado_antetitulo: "CUIDADO PERSONAL",
+      cuidado_titulo: "Cada encuentro es único.",
+      cuidado_texto: "Podés consultarnos por las opciones de masajes, disponibilidad y detalles de cada propuesta.",
+
+      cierre_antetitulo: "RESERVAS",
+      cierre_titulo: "Regalate un momento de bienestar.",
+      cierre_texto: "Escribinos para consultar por turnos y disponibilidad en cada espacio.",
+      cierre_boton_texto: "Consultar por WhatsApp",
+      cierre_boton_enlace: ""
+    },
+    sections: [
+      {
+        title: "Portada",
+        subtitle: "Presentación principal y fotografía.",
+        fields: [
+          { key: "portada_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "titulo_principal", label: "Título principal", type: "textarea" },
+          { key: "subtitulo_principal", label: "Descripción", type: "textarea" },
+          { key: "boton_portada_texto", label: "Texto del botón", type: "text" },
+          { key: "boton_portada_enlace", label: "Destino del botón", type: "text" },
+          { key: "imagen_portada", label: "Fotografía de portada", image: true }
+        ]
+      },
+      {
+        title: "El encuentro",
+        subtitle: "Presentación de la experiencia de masaje.",
+        fields: [
+          { key: "encuentro_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "encuentro_titulo", label: "Título", type: "textarea" },
+          { key: "encuentro_texto", label: "Texto", type: "textarea" }
+        ]
+      },
+      {
+        title: "Nuestros espacios",
+        subtitle: "Información de los dos lugares de atención.",
+        fields: [
+          { key: "espacios_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "espacios_titulo", label: "Título", type: "textarea" },
+          { key: "tarjeta1_numero", label: "Espacio 1 · Número", type: "text" },
+          { key: "tarjeta1_titulo", label: "Espacio 1 · Nombre", type: "text" },
+          { key: "tarjeta1_texto", label: "Espacio 1 · Descripción", type: "textarea" },
+          { key: "tarjeta2_numero", label: "Espacio 2 · Número", type: "text" },
+          { key: "tarjeta2_titulo", label: "Espacio 2 · Nombre", type: "text" },
+          { key: "tarjeta2_texto", label: "Espacio 2 · Descripción", type: "textarea" }
+        ]
+      },
+      {
+        title: "Cuidado personal",
+        subtitle: "Información sobre las propuestas de masaje.",
+        fields: [
+          { key: "cuidado_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "cuidado_titulo", label: "Título", type: "textarea" },
+          { key: "cuidado_texto", label: "Texto", type: "textarea" }
+        ]
+      },
+      {
+        title: "Reservas",
+        subtitle: "Último mensaje y botón de contacto.",
+        fields: [
+          { key: "cierre_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "cierre_titulo", label: "Título", type: "textarea" },
+          { key: "cierre_texto", label: "Texto", type: "textarea" },
+          { key: "cierre_boton_texto", label: "Texto del botón", type: "text" },
+          { key: "cierre_boton_enlace", label: "Enlace del botón (opcional)", type: "text" }
+        ]
+      }
+    ]
+  },
+
+  nosotras: {
+    container: "nosotrasEditor",
+    status: "nosotrasStatus",
+    title: "Nosotras",
+    defaults: {
+      portada_antetitulo: "QUIÉNES SOMOS",
+      titulo_principal: "Dos Yamis.\nUn encuentro.",
+      subtitulo_principal: "YAM nace de las ganas de compartir lo que nos apasiona: enseñar, aprender y explorar los saberes del Yoga, el Ayurveda y las terapias ancestrales.",
+      boton_portada_texto: "Conocé nuestra mirada",
+      boton_portada_enlace: "#nuestra-mirada",
+      imagen_portada: "",
+
+      mirada_antetitulo: "NUESTRA MIRADA",
+      mirada_titulo: "Compartir también es una forma de aprender.",
+      mirada_texto: "Creemos en el valor de la experiencia, la curiosidad y el intercambio. Nos gusta estudiar, investigar, practicar y llevar esos conocimientos a espacios donde puedan circular y enriquecerse con otras miradas.",
+
+      valores_antetitulo: "LO QUE NOS UNE",
+      valores_titulo: "Una forma de enseñar y aprender.",
+      tarjeta1_numero: "01",
+      tarjeta1_titulo: "Experiencia",
+      tarjeta1_texto: "Valoramos el recorrido personal y la práctica como parte fundamental del aprendizaje.",
+      tarjeta2_numero: "02",
+      tarjeta2_titulo: "Respeto",
+      tarjeta2_texto: "Nos acercamos a cada tradición con respeto por sus conocimientos, contextos y raíces.",
+      tarjeta3_numero: "03",
+      tarjeta3_titulo: "Compartir",
+      tarjeta3_texto: "Disfrutamos enseñar, hacer preguntas y construir conocimiento en comunidad.",
+
+      cierre_antetitulo: "BIENVENIDAS A YAM",
+      cierre_titulo: "Hay mucho por descubrir.",
+      cierre_texto: "Te invitamos a conocer nuestras formaciones, talleres y propuestas de cuidado corporal.",
+      cierre_boton_texto: "Explorar YAM",
+      cierre_boton_enlace: "index.html"
+    },
+    sections: [
+      {
+        title: "Portada",
+        subtitle: "Presentación principal y fotografía de Yami & Yami.",
+        fields: [
+          { key: "portada_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "titulo_principal", label: "Título principal", type: "textarea" },
+          { key: "subtitulo_principal", label: "Descripción", type: "textarea" },
+          { key: "boton_portada_texto", label: "Texto del botón", type: "text" },
+          { key: "boton_portada_enlace", label: "Destino del botón", type: "text" },
+          { key: "imagen_portada", label: "Fotografía de portada", image: true }
+        ]
+      },
+      {
+        title: "Nuestra mirada",
+        subtitle: "Presentación de la forma de enseñar y aprender.",
+        fields: [
+          { key: "mirada_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "mirada_titulo", label: "Título", type: "textarea" },
+          { key: "mirada_texto", label: "Texto", type: "textarea" }
+        ]
+      },
+      {
+        title: "Lo que nos une",
+        subtitle: "Encabezado y las tres tarjetas.",
+        fields: [
+          { key: "valores_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "valores_titulo", label: "Título", type: "textarea" },
+          { key: "tarjeta1_numero", label: "Tarjeta 1 · Número", type: "text" },
+          { key: "tarjeta1_titulo", label: "Tarjeta 1 · Título", type: "text" },
+          { key: "tarjeta1_texto", label: "Tarjeta 1 · Descripción", type: "textarea" },
+          { key: "tarjeta2_numero", label: "Tarjeta 2 · Número", type: "text" },
+          { key: "tarjeta2_titulo", label: "Tarjeta 2 · Título", type: "text" },
+          { key: "tarjeta2_texto", label: "Tarjeta 2 · Descripción", type: "textarea" },
+          { key: "tarjeta3_numero", label: "Tarjeta 3 · Número", type: "text" },
+          { key: "tarjeta3_titulo", label: "Tarjeta 3 · Título", type: "text" },
+          { key: "tarjeta3_texto", label: "Tarjeta 3 · Descripción", type: "textarea" }
+        ]
+      },
+      {
+        title: "Bienvenidas a YAM",
+        subtitle: "Cierre de la página y enlace para explorar el sitio.",
+        fields: [
+          { key: "cierre_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "cierre_titulo", label: "Título", type: "textarea" },
+          { key: "cierre_texto", label: "Texto", type: "textarea" },
+          { key: "cierre_boton_texto", label: "Texto del botón", type: "text" },
+          { key: "cierre_boton_enlace", label: "Destino del botón", type: "text" }
+        ]
+      }
+    ]
+  }
+};
+
+/* MENSAJES */
 
 function showStatus(id, message, isError = false) {
   const box = document.getElementById(id);
+  if (!box) return;
   box.textContent = message;
   box.classList.add("show");
   box.classList.toggle("error", isError);
@@ -585,9 +1001,12 @@ function showStatus(id, message, isError = false) {
 
 function clearStatus(id) {
   const box = document.getElementById(id);
+  if (!box) return;
   box.textContent = "";
   box.classList.remove("show", "error");
 }
+
+/* SESIÓN */
 
 function showAdmin(isLoggedIn) {
   loginSection.classList.toggle("hidden", isLoggedIn);
@@ -596,12 +1015,12 @@ function showAdmin(isLoggedIn) {
 
   if (isLoggedIn) {
     loadHomeEditor();
-    loadOtherPagePhotos();
+    Object.keys(pageEditors).forEach(loadPageEditor);
     loadContent();
   }
 }
 
-/* EDITOR DE FOTOGRAFÍAS */
+/* CARGA DE FOTOGRAFÍAS */
 
 function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeStatus", hiddenInput = null) {
   const wrapper = document.createElement("div");
@@ -681,11 +1100,7 @@ function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeS
         .upload(filePath, file, { upsert: false });
 
       if (uploadError) {
-        showStatus(
-          statusId,
-          "No se pudo subir la fotografía: " + uploadError.message,
-          true
-        );
+        showStatus(statusId, "No se pudo subir la fotografía: " + uploadError.message, true);
         return;
       }
 
@@ -694,11 +1109,7 @@ function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeS
         .getPublicUrl(filePath);
 
       if (!publicData || !publicData.publicUrl) {
-        showStatus(
-          statusId,
-          "La imagen se subió, pero no pudimos obtener su dirección pública.",
-          true
-        );
+        showStatus(statusId, "La imagen se subió, pero no pudimos obtener su dirección pública.", true);
         return;
       }
 
@@ -717,40 +1128,22 @@ function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeS
         );
 
       if (saveError) {
-        showStatus(
-          statusId,
-          "La imagen se subió, pero no se pudo guardar su referencia: " + saveError.message,
-          true
-        );
+        showStatus(statusId, "La imagen se subió, pero no se pudo guardar su referencia: " + saveError.message, true);
         return;
       }
 
-      // Actualiza también el campo interno para mantenerlo sincronizado.
-      if (hiddenInput) {
-        hiddenInput.value = imageUrl;
-      }
+      if (hiddenInput) hiddenInput.value = imageUrl;
 
-      // Actualiza la vista previa.
       preview.src = imageUrl;
       preview.classList.remove("hidden");
-
       note.textContent = "¡Fotografía cargada correctamente!";
       input.value = "";
 
-      showStatus(
-        statusId,
-        "¡" + label + " subida y guardada correctamente!"
-      );
-
-      // Actualiza la lista general para mostrar la URL guardada.
+      showStatus(statusId, "¡" + label + " subida y guardada correctamente!");
       loadContent();
 
     } catch (error) {
-      showStatus(
-        statusId,
-        "Ocurrió un problema: " + error.message,
-        true
-      );
+      showStatus(statusId, "Ocurrió un problema: " + error.message, true);
     } finally {
       button.disabled = false;
       button.textContent = "Subir fotografía";
@@ -763,9 +1156,9 @@ function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeS
   return wrapper;
 }
 
-/* CAMPOS DEL EDITOR DE INICIO */
+/* CREAR CAMPOS */
 
-function createField(field, value = "", sectionCard) {
+function createField(field, value, section, statusId) {
   const wrapper = document.createElement("div");
   wrapper.className = "field" + (field.type === "textarea" ? " full-width" : "");
 
@@ -776,16 +1169,8 @@ function createField(field, value = "", sectionCard) {
     hiddenInput.value = value ?? "";
 
     wrapper.appendChild(hiddenInput);
-
     wrapper.appendChild(
-      makePhotoEditor(
-        "inicio",
-        field.key,
-        field.label,
-        value,
-        "homeStatus",
-        hiddenInput
-      )
+      makePhotoEditor(section, field.key, field.label, value || "", statusId, hiddenInput)
     );
 
     return wrapper;
@@ -793,7 +1178,7 @@ function createField(field, value = "", sectionCard) {
 
   const label = document.createElement("label");
   label.textContent = field.label;
-  label.htmlFor = "field-" + field.key;
+  label.htmlFor = "field-" + section + "-" + field.key;
 
   let input;
 
@@ -804,7 +1189,7 @@ function createField(field, value = "", sectionCard) {
     input.type = field.type;
   }
 
-  input.id = "field-" + field.key;
+  input.id = "field-" + section + "-" + field.key;
   input.dataset.key = field.key;
   input.value = value ?? "";
   input.placeholder = "Escribí aquí...";
@@ -819,6 +1204,49 @@ function createField(field, value = "", sectionCard) {
   }
 
   return wrapper;
+}
+
+/* GUARDAR BLOQUE */
+
+async function saveEditorBlock(section, block, card, statusId, button) {
+  button.disabled = true;
+  button.textContent = "Guardando...";
+  clearStatus(statusId);
+
+  try {
+    const textFields = block.fields.filter(field => !field.image);
+
+    const rows = textFields.map(field => {
+      const input = card.querySelector('[data-key="' + field.key + '"]');
+
+      return {
+        section,
+        content_key: field.key,
+        content_value: input ? input.value : "",
+        updated_at: new Date().toISOString()
+      };
+    });
+
+    if (rows.length) {
+      const { error } = await db
+        .from("site_content")
+        .upsert(rows, { onConflict: "section,content_key" });
+
+      if (error) {
+        showStatus(statusId, "No se pudo guardar el bloque: " + error.message, true);
+        return;
+      }
+    }
+
+    showStatus(statusId, "¡" + block.title + " guardado correctamente!");
+    loadContent();
+
+  } catch (error) {
+    showStatus(statusId, "Ocurrió un problema al guardar: " + error.message, true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Guardar este bloque";
+  }
 }
 
 /* EDITOR DE INICIO */
@@ -864,9 +1292,7 @@ async function loadHomeEditor() {
     grid.className = "field-grid";
 
     section.fields.forEach(field => {
-      grid.appendChild(
-        createField(field, contents[field.key] ?? "", card)
-      );
+      grid.appendChild(createField(field, contents[field.key] ?? "", "inicio", "homeStatus"));
     });
 
     const saveRow = document.createElement("div");
@@ -874,66 +1300,15 @@ async function loadHomeEditor() {
 
     const saveNote = document.createElement("span");
     saveNote.className = "save-note";
-    saveNote.textContent = "Guardá los textos de este bloque cuando termines.";
+    saveNote.textContent = "Las fotografías se guardan al subirlas.";
 
     const saveButton = document.createElement("button");
     saveButton.type = "button";
     saveButton.className = "button";
     saveButton.textContent = "Guardar este bloque";
 
-    saveButton.addEventListener("click", async () => {
-      saveButton.disabled = true;
-      saveButton.textContent = "Guardando...";
-      clearStatus("homeStatus");
-
-      try {
-        // IMPORTANTE:
-        // Los campos de imagen se guardan al subir cada fotografía.
-        // Por eso acá guardamos solamente los campos de texto.
-        const textFields = section.fields.filter(field => !field.image);
-
-        const rows = textFields.map(field => {
-          const input = card.querySelector(
-            '[data-key="' + field.key + '"]'
-          );
-
-          return {
-            section: "inicio",
-            content_key: field.key,
-            content_value: input ? input.value : "",
-            updated_at: new Date().toISOString()
-          };
-        });
-
-        const { error: saveError } = await db
-          .from("site_content")
-          .upsert(rows, { onConflict: "section,content_key" });
-
-        if (saveError) {
-          showStatus(
-            "homeStatus",
-            "No se pudo guardar el bloque: " + saveError.message,
-            true
-          );
-        } else {
-          showStatus(
-            "homeStatus",
-            "¡" + section.title + " guardado correctamente!"
-          );
-
-          loadContent();
-        }
-
-      } catch (error) {
-        showStatus(
-          "homeStatus",
-          "Ocurrió un problema al guardar: " + error.message,
-          true
-        );
-      } finally {
-        saveButton.disabled = false;
-        saveButton.textContent = "Guardar este bloque";
-      }
+    saveButton.addEventListener("click", () => {
+      saveEditorBlock("inicio", section, card, "homeStatus", saveButton);
     });
 
     saveRow.append(saveNote, saveButton);
@@ -942,53 +1317,76 @@ async function loadHomeEditor() {
   });
 }
 
-/* FOTOGRAFÍAS DE LAS OTRAS PÁGINAS */
+/* EDITORES DE PÁGINAS INTERNAS */
 
-async function loadOtherPagePhotos() {
-  const container = document.getElementById("otherPagePhotos");
-  container.replaceChildren();
+async function loadPageEditor(section) {
+  const config = pageEditors[section];
+  if (!config) return;
+
+  const editor = document.getElementById(config.container);
+  editor.innerHTML = '<div class="empty">Cargando contenidos...</div>';
 
   const { data, error } = await db
     .from("site_content")
-    .select("content_key, content_value, section")
-    .in("section", ["formacion", "taller", "masajes", "nosotras"])
-    .eq("content_key", "imagen_principal");
+    .select("content_key, content_value")
+    .eq("section", section);
 
   if (error) {
-    container.textContent = "No se pudieron cargar las fotografías: " + error.message;
+    editor.textContent = "No se pudo cargar el editor: " + error.message;
     return;
   }
 
-  const contents = {};
+  const contents = { ...config.defaults };
 
   (data || []).forEach(item => {
-    contents[item.section] = item.content_value;
+    contents[item.content_key] = item.content_value;
   });
 
-  otherPages.forEach(page => {
+  editor.replaceChildren();
+
+  config.sections.forEach((block, index) => {
     const card = document.createElement("article");
     card.className = "editor-card";
 
+    const number = document.createElement("div");
+    number.className = "section-number";
+    number.textContent = "BLOQUE " + String(index + 1).padStart(2, "0");
+
     const title = document.createElement("h3");
-    title.textContent = page.title;
+    title.textContent = block.title;
 
-    const description = document.createElement("p");
-    description.className = "hint";
-    description.textContent = page.description;
+    const subtitle = document.createElement("p");
+    subtitle.className = "hint";
+    subtitle.textContent = block.subtitle;
 
-    card.append(
-      title,
-      description,
-      makePhotoEditor(
-        page.section,
-        "imagen_principal",
-        "Fotografía principal de " + page.title,
-        contents[page.section] || "",
-        "otherPhotosStatus"
-      )
-    );
+    const grid = document.createElement("div");
+    grid.className = "field-grid";
 
-    container.appendChild(card);
+    block.fields.forEach(field => {
+      grid.appendChild(
+        createField(field, contents[field.key] ?? "", section, config.status)
+      );
+    });
+
+    const saveRow = document.createElement("div");
+    saveRow.className = "save-section";
+
+    const saveNote = document.createElement("span");
+    saveNote.className = "save-note";
+    saveNote.textContent = "Las fotografías se guardan al subirlas.";
+
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.className = "button";
+    saveButton.textContent = "Guardar este bloque";
+
+    saveButton.addEventListener("click", () => {
+      saveEditorBlock(section, block, card, config.status, saveButton);
+    });
+
+    saveRow.append(saveNote, saveButton);
+    card.append(number, title, subtitle, grid, saveRow);
+    editor.appendChild(card);
   });
 }
 
@@ -1050,23 +1448,15 @@ async function loadContent() {
           .eq("id", item.id);
 
         if (updateError) {
-          showStatus(
-            "contentStatus",
-            "No se pudo guardar: " + updateError.message,
-            true
-          );
+          showStatus("contentStatus", "No se pudo guardar: " + updateError.message, true);
         } else {
           showStatus("contentStatus", "¡Contenido guardado!");
           loadHomeEditor();
-          loadOtherPagePhotos();
+          Object.keys(pageEditors).forEach(loadPageEditor);
         }
 
       } catch (error) {
-        showStatus(
-          "contentStatus",
-          "Ocurrió un problema: " + error.message,
-          true
-        );
+        showStatus("contentStatus", "Ocurrió un problema: " + error.message, true);
       } finally {
         saveBtn.disabled = false;
         saveBtn.textContent = "Guardar cambios";
@@ -1096,21 +1486,13 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
     });
 
     if (error) {
-      showStatus(
-        "loginStatus",
-        "No pudimos iniciar sesión: " + error.message,
-        true
-      );
+      showStatus("loginStatus", "No pudimos iniciar sesión: " + error.message, true);
     } else {
       showAdmin(true);
     }
 
   } catch (error) {
-    showStatus(
-      "loginStatus",
-      "Ocurrió un problema al conectar: " + error.message,
-      true
-    );
+    showStatus("loginStatus", "Ocurrió un problema al conectar: " + error.message, true);
   } finally {
     button.disabled = false;
     button.textContent = "Ingresar al administrador";
@@ -1152,7 +1534,7 @@ document.getElementById("newContentForm").addEventListener("submit", async event
     document.getElementById("newContentForm").reset();
     loadContent();
     loadHomeEditor();
-    loadOtherPagePhotos();
+    Object.keys(pageEditors).forEach(loadPageEditor);
   }
 });
 
@@ -1160,11 +1542,7 @@ document.getElementById("newContentForm").addEventListener("submit", async event
 
 db.auth.getSession().then(({ data, error }) => {
   if (error) {
-    showStatus(
-      "loginStatus",
-      "No pudimos comprobar la sesión: " + error.message,
-      true
-    );
+    showStatus("loginStatus", "No pudimos comprobar la sesión: " + error.message, true);
     return;
   }
 

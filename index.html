@@ -56,13 +56,13 @@
     <div class="hero-copy">
       <p class="eyebrow">YOGATERAPIA · AYURVEDA · MASAJES</p>
 
-      <h1>
+      <h1 id="yam-titulo-principal">
         No hay recetas universales.
         <br>
         <em>Hay saberes para descubrir.</em>
       </h1>
 
-      <p>
+      <p id="yam-subtitulo-principal">
         Somos Yami & Yami. Compartimos experiencias, conocimientos y herramientas
         para aprender a observar y comprender más allá de lo evidente.
       </p>
@@ -216,6 +216,54 @@
 <script src="assets/header-footer.js"></script>
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
+
+<!-- CONEXIÓN CON SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+(async function () {
+  const SUPABASE_URL = "https://rbbesybloysiqggywsvf.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hGd71ydh3OxFVFTct8eXQg_nHSTW2KU";
+
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  try {
+    const { data, error } = await db
+      .from("site_content")
+      .select("content_key, content_value")
+      .eq("section", "inicio");
+
+    if (error) {
+      console.error("Error al cargar contenidos de YAM:", error.message);
+      return;
+    }
+
+    const contents = {};
+
+    data.forEach(item => {
+      contents[item.content_key] = item.content_value;
+    });
+
+    const title = document.getElementById("yam-titulo-principal");
+    const subtitle = document.getElementById("yam-subtitulo-principal");
+
+    if (title && contents.titulo_principal) {
+      title.textContent = contents.titulo_principal;
+    }
+
+    if (subtitle && contents.subtitulo_principal) {
+      subtitle.textContent = contents.subtitulo_principal;
+    }
+
+  } catch (error) {
+    console.error("No se pudo conectar con Supabase:", error);
+  }
+})();
+</script>
 
 </body>
 </html>

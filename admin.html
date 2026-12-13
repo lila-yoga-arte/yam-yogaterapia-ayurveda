@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YAM | Administración</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
@@ -14,11 +15,9 @@
     :root {
       --green: #426B55;
       --deep: #294638;
-      --blue: #315F78;
       --orange: #D97732;
       --cream: #F3EBDD;
       --pale: #E8EFE6;
-      --white: #fff;
       --text: #34483c;
       --muted: #718075;
       --border: #e4e8e1;
@@ -67,7 +66,7 @@
       margin: 38px auto 70px;
     }
 
-    h1, h2, h3 {
+    h1, h2 {
       font-family: 'Playfair Display', serif;
       font-weight: 500;
       color: var(--deep);
@@ -80,7 +79,7 @@
     .intro { color: var(--muted); margin: 0 0 28px; }
 
     .panel {
-      background: var(--white);
+      background: white;
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 25px;
@@ -104,7 +103,7 @@
     input, textarea, select {
       width: 100%;
       border: 1px solid #dce3dc;
-      background: #fff;
+      background: white;
       border-radius: 9px;
       padding: 12px 13px;
       color: var(--text);
@@ -150,10 +149,10 @@
       border-radius: 13px;
       padding: 17px;
       margin-top: 13px;
-      background: #fff;
+      background: white;
     }
 
-    .content-card .meta {
+    .meta {
       color: var(--muted);
       font-size: 11px;
       letter-spacing: .6px;
@@ -163,7 +162,7 @@
 
     .content-card textarea { min-height: 80px; }
 
-    .content-card .save-row {
+    .save-row {
       display: flex;
       justify-content: flex-end;
       margin-top: 10px;
@@ -181,7 +180,6 @@
 
     .status.error { background: #f9e5e1; color: #8b3328; }
     .status.show { display: block; }
-
     .hidden { display: none !important; }
 
     .upload-grid {
@@ -257,7 +255,6 @@
           </div>
           <button id="refreshBtn" class="button light" type="button">Actualizar lista</button>
         </div>
-
         <div id="contentList">
           <div class="empty">Cargando contenidos...</div>
         </div>
@@ -285,6 +282,7 @@
               <input id="newKey" placeholder="Ej.: titulo_principal" required>
             </div>
           </div>
+
           <label for="newValue">Texto</label>
           <textarea id="newValue" placeholder="Escribí el contenido..." required></textarea>
           <button class="button orange" type="submit">Guardar contenido nuevo</button>
@@ -325,10 +323,8 @@
   </main>
 
   <script>
-    // CONFIGURACIÓN DEL PROYECTO YAM
     const SUPABASE_URL = "https://rbbesybloysiqggywsvf.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hGd71ydh3OxFVFTct8eXQg_nHSTW2KU
-";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hGd71ydh3OxFVFTct8eXQg_nHSTW2KU";
 
     const db = window.supabase.createClient(
       SUPABASE_URL,
@@ -438,18 +434,22 @@
       button.disabled = true;
       button.textContent = "Ingresando...";
 
-      const { error } = await db.auth.signInWithPassword({
-        email: document.getElementById("email").value.trim(),
-        password: document.getElementById("password").value
-      });
+      try {
+        const { error } = await db.auth.signInWithPassword({
+          email: document.getElementById("email").value.trim(),
+          password: document.getElementById("password").value
+        });
 
-      button.disabled = false;
-      button.textContent = "Ingresar al administrador";
-
-      if (error) {
-        showStatus("loginStatus", "No pudimos iniciar sesión. Revisá el correo y la contraseña.", true);
-      } else {
-        showAdmin(true);
+        if (error) {
+          showStatus("loginStatus", "No pudimos iniciar sesión: " + error.message, true);
+        } else {
+          showAdmin(true);
+        }
+      } catch (error) {
+        showStatus("loginStatus", "Ocurrió un problema al conectar: " + error.message, true);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Ingresar al administrador";
       }
     });
 
@@ -495,6 +495,7 @@
       if (!file) return;
 
       const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
       if (!allowedTypes.includes(file.type)) {
         showStatus("uploadStatus", "Elegí una imagen JPG, PNG o WebP.", true);
         return;
@@ -544,18 +545,18 @@
       if (saveError) {
         showStatus("uploadStatus", "La imagen se subió, pero no se pudo guardar su referencia: " + saveError.message, true);
       } else {
-        showStatus("uploadStatus", "¡Imagen subida y guardada! Ya quedó asociada a ese contenido.");
+        showStatus("uploadStatus", "¡Imagen subida y guardada!");
         document.getElementById("uploadForm").reset();
         loadContent();
       }
     });
 
-    db.auth.getSession().then(({ data }) => {
+    db.auth.getSession().then(({ data, error }) => {
+      if (error) {
+        showStatus("loginStatus", "No pudimos comprobar la sesión: " + error.message, true);
+        return;
+      }
       showAdmin(!!data.session);
-    });
-
-    db.auth.onAuthStateChange((_event, session) => {
-      showAdmin(!!session);
     });
   </script>
 </body>

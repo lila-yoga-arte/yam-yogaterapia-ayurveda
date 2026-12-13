@@ -66,7 +66,7 @@
       margin: 38px auto 70px;
     }
 
-    h1, h2 {
+    h1, h2, h3 {
       font-family: 'Playfair Display', serif;
       font-weight: 500;
       color: var(--deep);
@@ -74,6 +74,7 @@
 
     h1 { font-size: clamp(30px, 5vw, 43px); margin: 0 0 8px; }
     h2 { font-size: 25px; margin: 0 0 8px; }
+    h3 { font-size: 20px; margin: 0 0 5px; }
     p { line-height: 1.6; }
 
     .intro { color: var(--muted); margin: 0 0 28px; }
@@ -126,6 +127,8 @@
       font-weight: 700;
       cursor: pointer;
       transition: .2s;
+      text-decoration: none;
+      display: inline-block;
     }
 
     .button:hover { background: var(--deep); }
@@ -135,13 +138,120 @@
 
     .full { width: 100%; margin-top: 18px; }
 
-    .toolbar {
+    .top-actions {
       display: flex;
+      gap: 10px;
       align-items: center;
+    }
+
+    .welcome {
+      margin-bottom: 28px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .section-heading {
+      display: flex;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 15px;
       margin-bottom: 18px;
+    }
+
+    .section-number {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 7px;
+    }
+
+    .editor-card {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 20px;
+      margin-top: 15px;
+      background: #fff;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 18px;
+    }
+
+    .field.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .field textarea {
+      min-height: 85px;
+    }
+
+    .field input[type="url"] {
+      font-size: 13px;
+    }
+
+    .field-hint {
+      color: var(--muted);
+      font-size: 11px;
+      margin: 5px 0 0;
+    }
+
+    .save-section {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .save-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status {
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--pale);
+      color: var(--deep);
+      font-size: 13px;
+      margin-top: 15px;
+      display: none;
+    }
+
+    .status.error {
+      background: #f9e5e1;
+      color: #8b3328;
+    }
+
+    .status.show { display: block; }
+    .hidden { display: none !important; }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+
+    .empty {
+      padding: 24px;
+      border: 1px dashed #cbd6cb;
+      border-radius: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 15px;
     }
 
     .content-card {
@@ -168,103 +278,154 @@
       margin-top: 10px;
     }
 
-    .status {
-      padding: 12px 14px;
-      border-radius: 9px;
-      background: var(--pale);
+    details.panel {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    details summary {
+      cursor: pointer;
+      padding: 23px 25px;
       color: var(--deep);
-      font-size: 13px;
-      margin-top: 15px;
-      display: none;
+      font-weight: 700;
+      list-style-position: inside;
     }
 
-    .status.error { background: #f9e5e1; color: #8b3328; }
-    .status.show { display: block; }
-    .hidden { display: none !important; }
-
-    .upload-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+    details .details-content {
+      padding: 0 25px 25px;
     }
 
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 8px 0 0;
+    .preview-image {
+      display: block;
+      width: 100%;
+      max-width: 260px;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 9px;
+      margin-top: 9px;
+      border: 1px solid var(--border);
     }
-
-    .empty {
-      padding: 24px;
-      border: 1px dashed #cbd6cb;
-      border-radius: 12px;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 15px;
-    }
-
-    .top-actions { display: flex; gap: 10px; align-items: center; }
 
     @media (max-width: 650px) {
-      .upload-grid { grid-template-columns: 1fr; }
+      .field-grid, .upload-grid { grid-template-columns: 1fr; }
       .panel { padding: 19px; }
       .topbar { padding: 15px 4%; }
       .container { margin-top: 27px; }
+      .section-heading { flex-direction: column; }
+      details summary { padding: 20px; }
+      details .details-content { padding: 0 20px 20px; }
     }
   </style>
 </head>
 
 <body>
-  <header class="topbar">
-    <div>
-      <a class="brand" href="index.html">YAM<span>·</span></a>
-      <small>PANEL DE ADMINISTRACIÓN</small>
-    </div>
-    <div class="top-actions">
-      <a href="index.html" style="color:var(--green);font-size:13px;text-decoration:none">Ver web</a>
-      <button id="logoutBtn" class="button light hidden" type="button">Cerrar sesión</button>
-    </div>
-  </header>
 
-  <main class="container">
-    <section id="loginSection" class="login-wrap panel">
+<header class="topbar">
+  <div>
+    <a class="brand" href="index.html">YAM<span>·</span></a>
+    <small>PANEL DE ADMINISTRACIÓN</small>
+  </div>
+  <div class="top-actions">
+    <a href="index.html" style="color:var(--green);font-size:13px;text-decoration:none">Ver web</a>
+    <button id="logoutBtn" class="button light hidden" type="button">Cerrar sesión</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <section id="loginSection" class="login-wrap panel">
+    <h1>¡Hola, YAM!</h1>
+    <p class="intro">Ingresá con el usuario privado de YAM para administrar la web.</p>
+
+    <form id="loginForm">
+      <label for="email">Correo electrónico</label>
+      <input id="email" type="email" autocomplete="username" required>
+
+      <label for="password">Contraseña</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+
+      <button class="button full" id="loginBtn" type="submit">Ingresar al administrador</button>
+    </form>
+    <div id="loginStatus" class="status" role="status"></div>
+  </section>
+
+  <section id="adminSection" class="hidden">
+
+    <div class="welcome">
       <h1>¡Hola, YAM!</h1>
-      <p class="intro">Ingresá con el usuario privado de YAM para administrar la web.</p>
+      <p>Este es el espacio para editar los contenidos de su página.</p>
+    </div>
 
-      <form id="loginForm">
-        <label for="email">Correo electrónico</label>
-        <input id="email" type="email" autocomplete="username" required>
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <div class="section-number">01 / EDITOR DE LA WEB</div>
+          <h2>Inicio</h2>
+          <p class="hint">Editá cada parte de la portada. Cuando guardes, los cambios quedarán almacenados.</p>
+        </div>
+      </div>
 
-        <label for="password">Contraseña</label>
-        <input id="password" type="password" autocomplete="current-password" required>
+      <div id="homeEditor">
+        <div class="empty">Cargando editor de Inicio...</div>
+      </div>
 
-        <button class="button full" id="loginBtn" type="submit">Ingresar al administrador</button>
-      </form>
-      <div id="loginStatus" class="status" role="status"></div>
+      <div id="homeStatus" class="status" role="status"></div>
     </section>
 
-    <section id="adminSection" class="hidden">
-      <h1>¡Hola, YAM!</h1>
-      <p class="intro">Desde acá pueden administrar los contenidos de su página.</p>
+    <section class="panel">
+      <div class="section-number">02 / FOTOGRAFÍAS</div>
+      <h2>Subir una imagen</h2>
+      <p class="hint">Podés subir una foto y guardarla directamente en el campo de imagen de una sección de la web.</p>
 
-      <section class="panel">
-        <div class="toolbar">
+      <form id="uploadForm">
+        <div class="upload-grid">
           <div>
-            <h2>Textos de la web</h2>
-            <p class="hint">Podés editar los contenidos guardados y agregar otros nuevos.</p>
+            <label for="imageSection">Parte de la web</label>
+            <select id="imageSection" required>
+              <option value="inicio">Inicio</option>
+              <option value="formacion">Formación</option>
+              <option value="taller">Terapias ancestrales</option>
+              <option value="masajes">Masajes</option>
+              <option value="nosotras">Nosotras</option>
+            </select>
           </div>
+          <div>
+            <label for="imageKey">¿En qué lugar se usará?</label>
+            <select id="imageKey" required>
+              <option value="imagen_portada">Foto de portada</option>
+              <option value="formacion_imagen">Foto de Formación</option>
+              <option value="taller_imagen">Foto de Terapias ancestrales</option>
+              <option value="masajes_imagen">Foto de Masajes</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="imageFile">Seleccionar imagen</label>
+        <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp" required>
+        <p class="hint">JPG, PNG o WebP. Máximo 10 MB.</p>
+
+        <button class="button orange" type="submit" id="uploadBtn">Subir imagen</button>
+      </form>
+      <div id="uploadStatus" class="status" role="status"></div>
+    </section>
+
+    <details class="panel">
+      <summary>Editor general de contenidos</summary>
+      <div class="details-content">
+        <p class="hint">Esta herramienta permite consultar y modificar otros contenidos guardados en la base de datos.</p>
+
+        <div class="toolbar">
           <button id="refreshBtn" class="button light" type="button">Actualizar lista</button>
         </div>
+
         <div id="contentList">
           <div class="empty">Cargando contenidos...</div>
         </div>
         <div id="contentStatus" class="status" role="status"></div>
-      </section>
 
-      <section class="panel">
-        <h2>Agregar un contenido</h2>
-        <p class="hint">Cada contenido tiene una sección, un nombre interno y el texto que se mostrará en la web.</p>
+        <hr style="border:0;border-top:1px solid var(--border);margin:25px 0">
 
+        <h3>Agregar un contenido</h3>
         <form id="newContentForm">
           <div class="upload-grid">
             <div>
@@ -283,281 +444,492 @@
             </div>
           </div>
 
-          <label for="newValue">Texto</label>
+          <label for="newValue">Texto o enlace</label>
           <textarea id="newValue" placeholder="Escribí el contenido..." required></textarea>
           <button class="button orange" type="submit">Guardar contenido nuevo</button>
         </form>
         <div id="newStatus" class="status" role="status"></div>
-      </section>
+      </div>
+    </details>
 
-      <section class="panel">
-        <h2>Subir una imagen</h2>
-        <p class="hint">Elegí una sección, indicá el nombre interno de la imagen y seleccioná un archivo JPG, PNG o WebP de hasta 10 MB.</p>
+  </section>
+</main>
 
-        <form id="uploadForm">
-          <div class="upload-grid">
-            <div>
-              <label for="imageSection">Sección</label>
-              <select id="imageSection" required>
-                <option value="inicio">Inicio</option>
-                <option value="formacion">Formación</option>
-                <option value="taller">Terapias ancestrales</option>
-                <option value="masajes">Masajes</option>
-                <option value="nosotras">Nosotras</option>
-              </select>
-            </div>
-            <div>
-              <label for="imageKey">Nombre interno de la imagen</label>
-              <input id="imageKey" placeholder="Ej.: foto_portada" required>
-            </div>
-          </div>
+<script>
+const SUPABASE_URL = "https://rbbesybloysiqggywsvf.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hGd71ydh3OxFVFTct8eXQg_nHSTW2KU";
 
-          <label for="imageFile">Seleccionar imagen</label>
-          <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp" required>
-          <p class="hint">La imagen se guardará en el espacio de archivos de YAM.</p>
-          <button class="button orange" type="submit">Subir imagen</button>
-        </form>
-        <div id="uploadStatus" class="status" role="status"></div>
-      </section>
-    </section>
-  </main>
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
-  <script>
-    const SUPABASE_URL = "https://rbbesybloysiqggywsvf.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hGd71ydh3OxFVFTct8eXQg_nHSTW2KU";
+const loginSection = document.getElementById("loginSection");
+const adminSection = document.getElementById("adminSection");
+const logoutBtn = document.getElementById("logoutBtn");
 
-    const db = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
+/*
+  Cada campo tiene:
+  key: nombre que se guarda en Supabase.
+  label: nombre visible en el administrador.
+  type: text, textarea o url.
+*/
 
-    const loginSection = document.getElementById("loginSection");
-    const adminSection = document.getElementById("adminSection");
-    const logoutBtn = document.getElementById("logoutBtn");
+const homeSections = [
+  {
+    title: "Portada",
+    subtitle: "La primera imagen y presentación de YAM",
+    fields: [
+      { key: "portada_antetitulo", label: "Texto pequeño superior", type: "text" },
+      { key: "titulo_principal", label: "Título principal", type: "textarea" },
+      { key: "subtitulo_principal", label: "Descripción de portada", type: "textarea" },
+      { key: "boton_portada_texto", label: "Texto del botón", type: "text" },
+      { key: "boton_portada_enlace", label: "Enlace del botón", type: "text", hint: "Por ejemplo: #propuestas" },
+      { key: "imagen_portada", label: "Dirección de la foto de portada", type: "url", image: true }
+    ]
+  },
+  {
+    title: "Bienvenida",
+    subtitle: "El texto de presentación que aparece debajo de la portada",
+    fields: [
+      { key: "introduccion_antetitulo", label: "Texto pequeño superior", type: "text" },
+      { key: "introduccion_titulo", label: "Título de bienvenida", type: "textarea" },
+      { key: "introduccion_texto", label: "Texto de bienvenida", type: "textarea" }
+    ]
+  },
+  {
+    title: "Presentación de las propuestas",
+    subtitle: "El encabezado que introduce las tres propuestas",
+    fields: [
+      { key: "propuestas_antetitulo", label: "Texto pequeño superior", type: "text" },
+      { key: "propuestas_titulo", label: "Título de la sección", type: "textarea" },
+      { key: "propuestas_descripcion", label: "Descripción general", type: "textarea" }
+    ]
+  },
+  {
+    title: "Tarjeta · Formación",
+    subtitle: "La primera propuesta de la página",
+    fields: [
+      { key: "formacion_categoria", label: "Categoría pequeña", type: "text" },
+      { key: "formacion_titulo", label: "Título", type: "textarea" },
+      { key: "formacion_descripcion", label: "Descripción", type: "textarea" },
+      { key: "formacion_boton", label: "Texto del enlace", type: "text" },
+      { key: "formacion_enlace", label: "Destino del enlace", type: "text", hint: "Por ejemplo: formacion.html" },
+      { key: "formacion_imagen", label: "Dirección de la fotografía", type: "url", image: true }
+    ]
+  },
+  {
+    title: "Tarjeta · Terapias ancestrales",
+    subtitle: "La segunda propuesta de la página",
+    fields: [
+      { key: "taller_categoria", label: "Categoría pequeña", type: "text" },
+      { key: "taller_titulo", label: "Título", type: "textarea" },
+      { key: "taller_descripcion", label: "Descripción", type: "textarea" },
+      { key: "taller_boton", label: "Texto del enlace", type: "text" },
+      { key: "taller_enlace", label: "Destino del enlace", type: "text", hint: "Por ejemplo: taller.html" },
+      { key: "taller_imagen", label: "Dirección de la fotografía", type: "url", image: true }
+    ]
+  },
+  {
+    title: "Tarjeta · Masajes",
+    subtitle: "La tercera propuesta de la página",
+    fields: [
+      { key: "masajes_categoria", label: "Categoría pequeña", type: "text" },
+      { key: "masajes_titulo", label: "Título", type: "textarea" },
+      { key: "masajes_descripcion", label: "Descripción", type: "textarea" },
+      { key: "masajes_boton", label: "Texto del enlace", type: "text" },
+      { key: "masajes_enlace", label: "Destino del enlace", type: "text", hint: "Por ejemplo: masajes.html" },
+      { key: "masajes_imagen", label: "Dirección de la fotografía", type: "url", image: true }
+    ]
+  },
+  {
+    title: "Cierre de la página",
+    subtitle: "El último mensaje y botón de Inicio",
+    fields: [
+      { key: "cierre_antetitulo", label: "Texto pequeño superior", type: "text" },
+      { key: "cierre_titulo", label: "Título de cierre", type: "textarea" },
+      { key: "cierre_texto", label: "Descripción", type: "textarea" },
+      { key: "cierre_boton_texto", label: "Texto del botón", type: "text" },
+      { key: "cierre_boton_enlace", label: "Destino del botón", type: "text", hint: "Por ejemplo: nosotras.html" }
+    ]
+  }
+];
 
-    function showStatus(id, message, isError = false) {
-      const box = document.getElementById(id);
-      box.textContent = message;
-      box.classList.add("show");
-      box.classList.toggle("error", isError);
+function showStatus(id, message, isError = false) {
+  const box = document.getElementById(id);
+  box.textContent = message;
+  box.classList.add("show");
+  box.classList.toggle("error", isError);
+}
+
+function clearStatus(id) {
+  const box = document.getElementById(id);
+  box.textContent = "";
+  box.classList.remove("show", "error");
+}
+
+function showAdmin(isLoggedIn) {
+  loginSection.classList.toggle("hidden", isLoggedIn);
+  adminSection.classList.toggle("hidden", !isLoggedIn);
+  logoutBtn.classList.toggle("hidden", !isLoggedIn);
+
+  if (isLoggedIn) {
+    loadHomeEditor();
+    loadContent();
+  }
+}
+
+function createField(field, value = "") {
+  const wrapper = document.createElement("div");
+  wrapper.className = "field" + (field.type === "textarea" ? " full-width" : "");
+
+  const label = document.createElement("label");
+  label.textContent = field.label;
+  label.htmlFor = "field-" + field.key;
+
+  let input;
+
+  if (field.type === "textarea") {
+    input = document.createElement("textarea");
+  } else {
+    input = document.createElement("input");
+    input.type = field.type;
+  }
+
+  input.id = "field-" + field.key;
+  input.dataset.key = field.key;
+  input.value = value || "";
+  input.placeholder = "Escribí aquí...";
+
+  wrapper.append(label, input);
+
+  if (field.hint) {
+    const hint = document.createElement("p");
+    hint.className = "field-hint";
+    hint.textContent = field.hint;
+    wrapper.appendChild(hint);
+  }
+
+  if (field.image) {
+    const preview = document.createElement("img");
+    preview.className = "preview-image hidden";
+    preview.alt = "Vista previa de la imagen";
+
+    if (value && /^https?:\/\//i.test(value)) {
+      preview.src = value;
+      preview.classList.remove("hidden");
     }
 
-    function clearStatus(id) {
-      const box = document.getElementById(id);
-      box.textContent = "";
-      box.classList.remove("show", "error");
-    }
-
-    function showAdmin(isLoggedIn) {
-      loginSection.classList.toggle("hidden", isLoggedIn);
-      adminSection.classList.toggle("hidden", !isLoggedIn);
-      logoutBtn.classList.toggle("hidden", !isLoggedIn);
-
-      if (isLoggedIn) loadContent();
-    }
-
-    async function loadContent() {
-      const list = document.getElementById("contentList");
-      list.innerHTML = '<div class="empty">Cargando contenidos...</div>';
-
-      const { data, error } = await db
-        .from("site_content")
-        .select("id, section, content_key, content_value")
-        .order("section")
-        .order("content_key");
-
-      if (error) {
-        list.textContent = "No se pudieron cargar los contenidos: " + error.message;
-        return;
-      }
-
-      list.replaceChildren();
-
-      if (!data || data.length === 0) {
-        list.innerHTML = '<div class="empty">Todavía no hay contenidos guardados.</div>';
-        return;
-      }
-
-      data.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "content-card";
-
-        const meta = document.createElement("div");
-        meta.className = "meta";
-        meta.textContent = item.section + " · " + item.content_key;
-
-        const textarea = document.createElement("textarea");
-        textarea.value = item.content_value || "";
-        textarea.setAttribute("aria-label", "Contenido " + item.content_key);
-
-        const saveRow = document.createElement("div");
-        saveRow.className = "save-row";
-
-        const saveBtn = document.createElement("button");
-        saveBtn.className = "button";
-        saveBtn.type = "button";
-        saveBtn.textContent = "Guardar cambios";
-
-        saveBtn.addEventListener("click", async () => {
-          saveBtn.disabled = true;
-          saveBtn.textContent = "Guardando...";
-
-          const { error: updateError } = await db
-            .from("site_content")
-            .update({
-              content_value: textarea.value,
-              updated_at: new Date().toISOString()
-            })
-            .eq("id", item.id);
-
-          saveBtn.disabled = false;
-          saveBtn.textContent = "Guardar cambios";
-
-          if (updateError) {
-            showStatus("contentStatus", "No se pudo guardar: " + updateError.message, true);
-          } else {
-            showStatus("contentStatus", "¡Contenido guardado!");
-          }
-        });
-
-        saveRow.appendChild(saveBtn);
-        card.append(meta, textarea, saveRow);
-        list.appendChild(card);
-      });
-    }
-
-    document.getElementById("loginForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      clearStatus("loginStatus");
-
-      const button = document.getElementById("loginBtn");
-      button.disabled = true;
-      button.textContent = "Ingresando...";
-
-      try {
-        const { error } = await db.auth.signInWithPassword({
-          email: document.getElementById("email").value.trim(),
-          password: document.getElementById("password").value
-        });
-
-        if (error) {
-          showStatus("loginStatus", "No pudimos iniciar sesión: " + error.message, true);
-        } else {
-          showAdmin(true);
-        }
-      } catch (error) {
-        showStatus("loginStatus", "Ocurrió un problema al conectar: " + error.message, true);
-      } finally {
-        button.disabled = false;
-        button.textContent = "Ingresar al administrador";
-      }
-    });
-
-    logoutBtn.addEventListener("click", async () => {
-      await db.auth.signOut();
-      showAdmin(false);
-    });
-
-    document.getElementById("refreshBtn").addEventListener("click", loadContent);
-
-    document.getElementById("newContentForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      clearStatus("newStatus");
-
-      const section = document.getElementById("newSection").value;
-      const content_key = document.getElementById("newKey").value.trim();
-      const content_value = document.getElementById("newValue").value.trim();
-
-      const { error } = await db
-        .from("site_content")
-        .upsert(
-          { section, content_key, content_value },
-          { onConflict: "section,content_key" }
-        );
-
-      if (error) {
-        showStatus("newStatus", "No se pudo guardar: " + error.message, true);
+    input.addEventListener("input", () => {
+      if (/^https?:\/\//i.test(input.value.trim())) {
+        preview.src = input.value.trim();
+        preview.classList.remove("hidden");
       } else {
-        showStatus("newStatus", "¡Contenido guardado correctamente!");
-        document.getElementById("newContentForm").reset();
-        loadContent();
+        preview.classList.add("hidden");
       }
     });
 
-    document.getElementById("uploadForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      clearStatus("uploadStatus");
+    wrapper.appendChild(preview);
+  }
 
-      const file = document.getElementById("imageFile").files[0];
-      const section = document.getElementById("imageSection").value;
-      const content_key = document.getElementById("imageKey").value.trim();
+  return wrapper;
+}
 
-      if (!file) return;
+async function loadHomeEditor() {
+  const editor = document.getElementById("homeEditor");
+  editor.innerHTML = '<div class="empty">Cargando contenidos de Inicio...</div>';
 
-      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+  const { data, error } = await db
+    .from("site_content")
+    .select("content_key, content_value")
+    .eq("section", "inicio");
 
-      if (!allowedTypes.includes(file.type)) {
-        showStatus("uploadStatus", "Elegí una imagen JPG, PNG o WebP.", true);
-        return;
-      }
+  if (error) {
+    editor.textContent = "No se pudo cargar el editor: " + error.message;
+    return;
+  }
 
-      if (file.size > 10 * 1024 * 1024) {
-        showStatus("uploadStatus", "La imagen supera el límite de 10 MB.", true);
-        return;
-      }
+  const contents = {};
+  (data || []).forEach(item => {
+    contents[item.content_key] = item.content_value;
+  });
 
-      const button = event.submitter;
-      button.disabled = true;
-      button.textContent = "Subiendo...";
+  editor.replaceChildren();
 
-      const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]/g, "-");
-      const filePath = section + "/" + Date.now() + "-" + safeName;
+  homeSections.forEach((section, index) => {
+    const card = document.createElement("article");
+    card.className = "editor-card";
 
-      const { error: uploadError } = await db.storage
-        .from("yam-images")
-        .upload(filePath, file, { upsert: false });
+    const number = document.createElement("div");
+    number.className = "section-number";
+    number.textContent = "BLOQUE " + String(index + 1).padStart(2, "0");
 
-      if (uploadError) {
-        showStatus("uploadStatus", "No se pudo subir la imagen: " + uploadError.message, true);
-        button.disabled = false;
-        button.textContent = "Subir imagen";
-        return;
-      }
+    const title = document.createElement("h3");
+    title.textContent = section.title;
 
-      const { data: publicData } = db.storage
-        .from("yam-images")
-        .getPublicUrl(filePath);
+    const subtitle = document.createElement("p");
+    subtitle.className = "hint";
+    subtitle.textContent = section.subtitle;
+
+    const grid = document.createElement("div");
+    grid.className = "field-grid";
+
+    section.fields.forEach(field => {
+      grid.appendChild(createField(field, contents[field.key] || ""));
+    });
+
+    const saveRow = document.createElement("div");
+    saveRow.className = "save-section";
+
+    const saveNote = document.createElement("span");
+    saveNote.className = "save-note";
+    saveNote.textContent = "Guardá cada bloque cuando termines de editarlo.";
+
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.className = "button";
+    saveButton.textContent = "Guardar este bloque";
+
+    saveButton.addEventListener("click", async () => {
+      saveButton.disabled = true;
+      saveButton.textContent = "Guardando...";
+
+      const rows = section.fields.map(field => ({
+        section: "inicio",
+        content_key: field.key,
+        content_value: card.querySelector('[data-key="' + field.key + '"]').value,
+        updated_at: new Date().toISOString()
+      }));
 
       const { error: saveError } = await db
         .from("site_content")
-        .upsert(
-          {
-            section,
-            content_key,
-            content_value: publicData.publicUrl
-          },
-          { onConflict: "section,content_key" }
-        );
+        .upsert(rows, { onConflict: "section,content_key" });
 
-      button.disabled = false;
-      button.textContent = "Subir imagen";
+      saveButton.disabled = false;
+      saveButton.textContent = "Guardar este bloque";
 
       if (saveError) {
-        showStatus("uploadStatus", "La imagen se subió, pero no se pudo guardar su referencia: " + saveError.message, true);
+        showStatus("homeStatus", "No se pudo guardar el bloque: " + saveError.message, true);
       } else {
-        showStatus("uploadStatus", "¡Imagen subida y guardada!");
-        document.getElementById("uploadForm").reset();
-        loadContent();
+        showStatus("homeStatus", "¡" + section.title + " guardado correctamente!");
       }
     });
 
-    db.auth.getSession().then(({ data, error }) => {
-      if (error) {
-        showStatus("loginStatus", "No pudimos comprobar la sesión: " + error.message, true);
-        return;
+    saveRow.append(saveNote, saveButton);
+    card.append(number, title, subtitle, grid, saveRow);
+    editor.appendChild(card);
+  });
+}
+
+async function loadContent() {
+  const list = document.getElementById("contentList");
+  list.innerHTML = '<div class="empty">Cargando contenidos...</div>';
+
+  const { data, error } = await db
+    .from("site_content")
+    .select("id, section, content_key, content_value")
+    .order("section")
+    .order("content_key");
+
+  if (error) {
+    list.textContent = "No se pudieron cargar los contenidos: " + error.message;
+    return;
+  }
+
+  list.replaceChildren();
+
+  if (!data || data.length === 0) {
+    list.innerHTML = '<div class="empty">Todavía no hay contenidos guardados.</div>';
+    return;
+  }
+
+  data.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "content-card";
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = item.section + " · " + item.content_key;
+
+    const textarea = document.createElement("textarea");
+    textarea.value = item.content_value || "";
+    textarea.setAttribute("aria-label", "Contenido " + item.content_key);
+
+    const saveRow = document.createElement("div");
+    saveRow.className = "save-row";
+
+    const saveBtn = document.createElement("button");
+    saveBtn.className = "button";
+    saveBtn.type = "button";
+    saveBtn.textContent = "Guardar cambios";
+
+    saveBtn.addEventListener("click", async () => {
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Guardando...";
+
+      const { error: updateError } = await db
+        .from("site_content")
+        .update({
+          content_value: textarea.value,
+          updated_at: new Date().toISOString()
+        })
+        .eq("id", item.id);
+
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Guardar cambios";
+
+      if (updateError) {
+        showStatus("contentStatus", "No se pudo guardar: " + updateError.message, true);
+      } else {
+        showStatus("contentStatus", "¡Contenido guardado!");
+        loadHomeEditor();
       }
-      showAdmin(!!data.session);
     });
-  </script>
+
+    saveRow.appendChild(saveBtn);
+    card.append(meta, textarea, saveRow);
+    list.appendChild(card);
+  });
+}
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearStatus("loginStatus");
+
+  const button = document.getElementById("loginBtn");
+  button.disabled = true;
+  button.textContent = "Ingresando...";
+
+  try {
+    const { error } = await db.auth.signInWithPassword({
+      email: document.getElementById("email").value.trim(),
+      password: document.getElementById("password").value
+    });
+
+    if (error) {
+      showStatus("loginStatus", "No pudimos iniciar sesión: " + error.message, true);
+    } else {
+      showAdmin(true);
+    }
+  } catch (error) {
+    showStatus("loginStatus", "Ocurrió un problema al conectar: " + error.message, true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Ingresar al administrador";
+  }
+});
+
+logoutBtn.addEventListener("click", async () => {
+  await db.auth.signOut();
+  showAdmin(false);
+});
+
+document.getElementById("refreshBtn").addEventListener("click", loadContent);
+
+document.getElementById("newContentForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearStatus("newStatus");
+
+  const section = document.getElementById("newSection").value;
+  const content_key = document.getElementById("newKey").value.trim();
+  const content_value = document.getElementById("newValue").value.trim();
+
+  const { error } = await db
+    .from("site_content")
+    .upsert(
+      { section, content_key, content_value },
+      { onConflict: "section,content_key" }
+    );
+
+  if (error) {
+    showStatus("newStatus", "No se pudo guardar: " + error.message, true);
+  } else {
+    showStatus("newStatus", "¡Contenido guardado correctamente!");
+    document.getElementById("newContentForm").reset();
+    loadContent();
+    loadHomeEditor();
+  }
+});
+
+document.getElementById("uploadForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearStatus("uploadStatus");
+
+  const file = document.getElementById("imageFile").files[0];
+  const section = document.getElementById("imageSection").value;
+  const content_key = document.getElementById("imageKey").value;
+
+  if (!file) return;
+
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+  if (!allowedTypes.includes(file.type)) {
+    showStatus("uploadStatus", "Elegí una imagen JPG, PNG o WebP.", true);
+    return;
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    showStatus("uploadStatus", "La imagen supera el límite de 10 MB.", true);
+    return;
+  }
+
+  const button = document.getElementById("uploadBtn");
+  button.disabled = true;
+  button.textContent = "Subiendo...";
+
+  try {
+    const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]/g, "-");
+    const filePath = section + "/" + Date.now() + "-" + safeName;
+
+    const { error: uploadError } = await db.storage
+      .from("yam-images")
+      .upload(filePath, file, { upsert: false });
+
+    if (uploadError) {
+      showStatus("uploadStatus", "No se pudo subir la imagen: " + uploadError.message, true);
+      return;
+    }
+
+    const { data: publicData } = db.storage
+      .from("yam-images")
+      .getPublicUrl(filePath);
+
+    const { error: saveError } = await db
+      .from("site_content")
+      .upsert(
+        {
+          section,
+          content_key,
+          content_value: publicData.publicUrl,
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: "section,content_key" }
+      );
+
+    if (saveError) {
+      showStatus("uploadStatus", "La imagen se subió, pero no se pudo guardar su referencia: " + saveError.message, true);
+    } else {
+      showStatus("uploadStatus", "¡Imagen subida y vinculada correctamente!");
+      document.getElementById("uploadForm").reset();
+      loadHomeEditor();
+      loadContent();
+    }
+  } catch (error) {
+    showStatus("uploadStatus", "Ocurrió un problema: " + error.message, true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Subir imagen";
+  }
+});
+
+db.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    showStatus("loginStatus", "No pudimos comprobar la sesión: " + error.message, true);
+    return;
+  }
+  showAdmin(!!data.session);
+});
+</script>
+
 </body>
 </html>

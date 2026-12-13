@@ -19,6 +19,7 @@
   document.querySelectorAll("[data-whatsapp]").forEach(link => {
     if (!link.classList.contains("float-btn")) {
       link.href = whatsappUrl;
+
       if (whatsappNumber) {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
@@ -29,13 +30,14 @@
   // Configurar enlaces de Instagram existentes
   document.querySelectorAll("[data-instagram]").forEach(link => {
     link.href = instagramUrl;
+
     if (instagramValue) {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
     }
   });
 
-  // Evitar botones duplicados
+  // Evitar botones flotantes duplicados
   document.querySelectorAll(".floating, a.float-btn").forEach(element => {
     element.remove();
   });
@@ -96,6 +98,16 @@
   const faqSection = faqPages[pageName];
 
   if (!faqSection) return;
+
+  // Buscar el espacio preparado en el HTML.
+  // No crear otra sección: cada página tendrá su propio contenedor.
+  const faqContainer = document.querySelector(".yam-faq-section");
+  const faqInner = faqContainer?.querySelector(".yam-faq-inner");
+
+  if (!faqContainer || !faqInner) return;
+
+  // Ocultar hasta comprobar que hay preguntas para mostrar
+  faqContainer.hidden = true;
 
   // Estilos de preguntas frecuentes
   if (!document.getElementById("yam-faq-styles")) {
@@ -214,24 +226,6 @@
     document.head.appendChild(style);
   }
 
-  // Evitar insertar dos veces la sección
-  if (document.querySelector(".yam-faq-section")) return;
-
-  // Crear el contenedor
-  const faqContainer = document.createElement("section");
-  faqContainer.className = "yam-faq-section";
-  faqContainer.setAttribute("aria-label", "Preguntas frecuentes");
-
-  // Ubicarlo antes del cierre de la página
-  const closingSection = document.querySelector(".formation-closing, .closing");
-
-  if (closingSection) {
-    closingSection.before(faqContainer);
-  } else {
-    const main = document.querySelector("main");
-    if (main) main.appendChild(faqContainer);
-  }
-
   // Escapar texto para evitar insertar HTML desde la base de datos
   const escapeHTML = value => {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -279,46 +273,56 @@
       try {
         questions = JSON.parse(content.preguntas_items || "[]");
       } catch (error) {
-        console.error("Error al interpretar las preguntas frecuentes:", error);
+        console.error(
+          "Error al interpretar las preguntas frecuentes:",
+          error
+        );
       }
 
-      if (!Array.isArray(questions) || questions.length === 0) {
-        faqContainer.remove();
+      if (!Array.isArray(questions)) {
+        questions = [];
+      }
+
+      // Conservar solamente preguntas con pregunta y respuesta
+      questions = questions.filter(item =>
+        item &&
+        typeof item.pregunta === "string" &&
+        typeof item.respuesta === "string" &&
+        item.pregunta.trim() &&
+        item.respuesta.trim()
+      );
+
+      if (questions.length === 0) {
+        faqContainer.hidden = true;
         return;
       }
 
       const title = content.preguntas_titulo || "Preguntas frecuentes";
       const intro = content.preguntas_intro || "";
 
-      faqContainer.innerHTML = `
-        <div class="yam-faq-inner">
-          <div class="yam-faq-heading">
-            <p class="eyebrow">YAM · INFORMACIÓN</p>
-            <h2>${escapeHTML(title)}</h2>
-            ${intro ? `<p>${escapeHTML(intro)}</p>` : ""}
-          </div>
+      faqInner.innerHTML = `
+        <div class="yam-faq-heading">
+          <p class="eyebrow">YAM · INFORMACIÓN</p>
+          <h2>${escapeHTML(title)}</h2>
+          ${intro ? `<p>${escapeHTML(intro)}</p>` : ""}
+        </div>
 
-          <div class="yam-faq-list">
-            ${questions.map(item => {
-              const question = item.pregunta || "";
-              const answer = item.respuesta || "";
-
-              if (!question.trim() || !answer.trim()) return "";
-
-              return `
-                <details class="yam-faq-item">
-                  <summary>${escapeHTML(question)}</summary>
-                  <div class="yam-faq-answer">${escapeHTML(answer)}</div>
-                </details>
-              `;
-            }).join("")}
-          </div>
+        <div class="yam-faq-list">
+          ${questions.map(item => `
+            <details class="yam-faq-item">
+              <summary>${escapeHTML(item.pregunta)}</summary>
+              <div class="yam-faq-answer">${escapeHTML(item.respuesta)}</div>
+            </details>
+          `).join("")}
         </div>
       `;
 
+      // Mostrar la sección una vez cargadas las preguntas
+      faqContainer.hidden = false;
+
     } catch (error) {
       console.error("YAM - Preguntas frecuentes:", error);
-      faqContainer.remove();
+      faqContainer.hidden = true;
     }
   }
 

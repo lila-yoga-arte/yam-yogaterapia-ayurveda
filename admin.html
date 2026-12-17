@@ -345,6 +345,56 @@
       margin-top: 14px;
     }
 
+    /* RESEÑAS */
+
+    .reviews-editor {
+      border: 1px solid #e2eae1;
+      border-radius: 13px;
+      padding: 20px;
+      margin-top: 22px;
+      background: #f7faf6;
+    }
+
+    .review-item {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 16px;
+      padding: 16px;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: white;
+    }
+
+    .review-item img {
+      width: 100%;
+      height: 145px;
+      object-fit: contain;
+      background: #f7f7f2;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .review-item .review-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .review-item .review-controls .button {
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+
+    .review-upload {
+      padding: 17px;
+      margin-top: 17px;
+      border: 1px dashed #cbd6cb;
+      border-radius: 12px;
+      background: white;
+    }
+
     @media (max-width: 650px) {
       .field-grid { grid-template-columns: 1fr; }
       .panel { padding: 19px; }
@@ -353,6 +403,8 @@
       .section-heading { flex-direction: column; }
       details summary { padding: 20px; }
       details .details-content { padding: 0 20px 20px; }
+      .review-item { grid-template-columns: 1fr; }
+      .review-item img { max-width: 220px; }
     }
   </style>
 </head>
@@ -648,11 +700,9 @@ const pageEditors = {
       boton_portada_texto: "Conocé la formación",
       boton_portada_enlace: "#propuesta",
       imagen_portada: "",
-
       propuesta_antetitulo: "LA PROPUESTA",
       propuesta_titulo: "Aprender a observar,\ncomprender y acompañar.",
       propuesta_texto: "No hay recetas universales. Cada persona es única, y conocer las herramientas del Yoga y del Ayurveda nos permite ampliar nuestra mirada sobre el cuerpo, la energía, los hábitos y el bienestar.",
-
       contenidos_antetitulo: "¿QUÉ VAMOS A EXPLORAR?",
       contenidos_titulo: "Dos tradiciones,\nuna mirada integral.",
       contenidos_descripcion: "Un recorrido por distintos saberes y herramientas para ampliar nuestra comprensión de cada persona.",
@@ -665,11 +715,9 @@ const pageEditors = {
       tarjeta3_numero: "03 / INTEGRACIÓN",
       tarjeta3_titulo: "Mirada integradora",
       tarjeta3_texto: "La observación de cada persona, sus necesidades y sus particularidades.",
-
       practica_antetitulo: "UNA EXPERIENCIA DE APRENDIZAJE",
       practica_titulo: "Conocimiento para\nllevar a la práctica.",
       practica_texto: "Queremos que cada encuentro sea una oportunidad para estudiar, experimentar, compartir preguntas y construir una comprensión propia.",
-
       cierre_antetitulo: "¿TE INTERESA?",
       cierre_titulo: "Conocé todos\nlos detalles.",
       cierre_texto: "Escribinos para recibir información sobre contenidos, fechas, modalidad e inscripción.",
@@ -750,11 +798,9 @@ const pageEditors = {
       boton_portada_texto: "Conocé el taller",
       boton_portada_enlace: "#propuesta",
       imagen_portada: "",
-
       encuentro_antetitulo: "EL ENCUENTRO",
       encuentro_titulo: "Volver a mirar los saberes que atraviesan generaciones.",
       encuentro_texto: "Las tradiciones ancestrales reúnen conocimientos sobre el cuerpo, la naturaleza, los ciclos y la vida cotidiana. En este taller proponemos acercarnos a ellos desde el estudio, la experiencia y el intercambio.",
-
       exploracion_antetitulo: "EXPLORAR Y EXPERIMENTAR",
       exploracion_titulo: "Un aprendizaje que involucra todos los sentidos.",
       tarjeta1_numero: "01",
@@ -766,11 +812,9 @@ const pageEditors = {
       tarjeta3_numero: "03",
       tarjeta3_titulo: "Intercambio",
       tarjeta3_texto: "Un espacio para compartir preguntas, experiencias y distintas perspectivas.",
-
       comunidad_antetitulo: "APRENDER EN COMUNIDAD",
       comunidad_titulo: "Curiosidad, experiencia y conocimiento.",
       comunidad_texto: "Nos interesa transmitir estos saberes con respeto por sus contextos y tradiciones, sin perder de vista la importancia de observar cada experiencia en su singularidad.",
-
       cierre_antetitulo: "SUMATE",
       cierre_titulo: "¿Querés conocer más?",
       cierre_texto: "Escribinos y te compartimos la información sobre próximas fechas, contenidos y modalidad.",
@@ -850,11 +894,9 @@ const pageEditors = {
       boton_portada_texto: "Consultar por turnos",
       boton_portada_enlace: "#turnos",
       imagen_portada: "",
-
       encuentro_antetitulo: "EL ENCUENTRO",
       encuentro_titulo: "Un momento para vos.",
       encuentro_texto: "El contacto, la presencia y el cuidado forman parte de una experiencia que invita a bajar el ritmo y prestar atención a las sensaciones del cuerpo.",
-
       espacios_antetitulo: "NUESTROS ESPACIOS",
       espacios_titulo: "Encontranos cerca tuyo.",
       tarjeta1_numero: "01",
@@ -863,11 +905,9 @@ const pageEditors = {
       tarjeta2_numero: "02",
       tarjeta2_titulo: "Berazategui",
       tarjeta2_texto: "Atención con turno previo.",
-
       cuidado_antetitulo: "CUIDADO PERSONAL",
       cuidado_titulo: "Cada encuentro es único.",
       cuidado_texto: "Podés consultarnos por las opciones de masajes, disponibilidad y detalles de cada propuesta.",
-
       cierre_antetitulo: "RESERVAS",
       cierre_titulo: "Regalate un momento de bienestar.",
       cierre_texto: "Escribinos para consultar por turnos y disponibilidad en cada espacio.",
@@ -944,11 +984,9 @@ const pageEditors = {
       boton_portada_texto: "Conocé nuestra mirada",
       boton_portada_enlace: "#nuestra-mirada",
       imagen_portada: "",
-
       mirada_antetitulo: "NUESTRA MIRADA",
       mirada_titulo: "Compartir también es una forma de aprender.",
       mirada_texto: "Creemos en el valor de la experiencia, la curiosidad y el intercambio. Nos gusta estudiar, investigar, practicar y llevar esos conocimientos a espacios donde puedan circular y enriquecerse con otras miradas.",
-
       valores_antetitulo: "LO QUE NOS UNE",
       valores_titulo: "Una forma de enseñar y aprender.",
       tarjeta1_numero: "01",
@@ -960,7 +998,6 @@ const pageEditors = {
       tarjeta3_numero: "03",
       tarjeta3_titulo: "Compartir",
       tarjeta3_texto: "Disfrutamos enseñar, hacer preguntas y construir conocimiento en comunidad.",
-
       cierre_antetitulo: "BIENVENIDAS A YAM",
       cierre_titulo: "Hay mucho por descubrir.",
       cierre_texto: "Te invitamos a conocer nuestras formaciones, talleres y propuestas de cuidado corporal.",
@@ -1281,6 +1318,351 @@ async function saveEditorBlock(section, block, card, statusId, button) {
   }
 }
 
+/* EDITOR DE RESEÑAS */
+
+function createReviewsEditor(contents) {
+  const card = document.createElement("article");
+  card.className = "reviews-editor";
+
+  const number = document.createElement("div");
+  number.className = "section-number";
+  number.textContent = "RESEÑAS Y EXPERIENCIAS";
+
+  const title = document.createElement("h3");
+  title.textContent = "Lo que compartimos también vuelve";
+
+  const subtitle = document.createElement("p");
+  subtitle.className = "hint";
+  subtitle.textContent = "Subí capturas de mensajes, fotos o comentarios de quienes compartieron alguna experiencia con YAM.";
+
+  const titleLabel = document.createElement("label");
+  titleLabel.textContent = "Título de la sección";
+
+  const titleInput = document.createElement("input");
+  titleInput.type = "text";
+  titleInput.value = contents.resenas_titulo || "Lo que compartimos también vuelve";
+
+  const introLabel = document.createElement("label");
+  introLabel.textContent = "Texto introductorio";
+
+  const introInput = document.createElement("textarea");
+  introInput.value = contents.resenas_intro || "Algunas palabras y experiencias de quienes ya compartieron este camino con nosotras.";
+
+  const listTitle = document.createElement("h3");
+  listTitle.style.marginTop = "25px";
+  listTitle.textContent = "Reseñas cargadas";
+
+  const reviewsList = document.createElement("div");
+
+  let reviews = [];
+
+  try {
+    reviews = JSON.parse(contents.resenas_items || "[]");
+    if (!Array.isArray(reviews)) reviews = [];
+  } catch (error) {
+    reviews = [];
+  }
+
+  function renderReviews() {
+    reviewsList.replaceChildren();
+
+    if (!reviews.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "Todavía no hay reseñas cargadas. Podés subir la primera desde el espacio de abajo.";
+      reviewsList.appendChild(empty);
+      return;
+    }
+
+    reviews.forEach((review, index) => {
+      const item = document.createElement("div");
+      item.className = "review-item";
+
+      const image = document.createElement("img");
+      image.alt = "Reseña " + (index + 1);
+      image.src = review.image || "";
+
+      const content = document.createElement("div");
+
+      const heading = document.createElement("h3");
+      heading.textContent = "Reseña " + (index + 1);
+
+      const captionLabel = document.createElement("label");
+      captionLabel.textContent = "Texto o comentario (opcional)";
+
+      const caption = document.createElement("textarea");
+      caption.value = review.text || "";
+      caption.placeholder = "Podés agregar una frase o dejarlo vacío si la captura ya tiene el mensaje.";
+
+      caption.addEventListener("input", () => {
+        reviews[index].text = caption.value;
+      });
+
+      const controls = document.createElement("div");
+      controls.className = "review-controls";
+
+      const upButton = document.createElement("button");
+      upButton.type = "button";
+      upButton.className = "button light";
+      upButton.textContent = "↑ Subir";
+
+      upButton.disabled = index === 0;
+      upButton.addEventListener("click", () => {
+        if (index === 0) return;
+        [reviews[index - 1], reviews[index]] = [reviews[index], reviews[index - 1]];
+        renderReviews();
+      });
+
+      const downButton = document.createElement("button");
+      downButton.type = "button";
+      downButton.className = "button light";
+      downButton.textContent = "↓ Bajar";
+
+      downButton.disabled = index === reviews.length - 1;
+      downButton.addEventListener("click", () => {
+        if (index >= reviews.length - 1) return;
+        [reviews[index + 1], reviews[index]] = [reviews[index], reviews[index + 1]];
+        renderReviews();
+      });
+
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "button light";
+      removeButton.textContent = "Eliminar";
+
+      removeButton.addEventListener("click", () => {
+        if (!confirm("¿Querés quitar esta reseña de la página?")) return;
+        reviews.splice(index, 1);
+        renderReviews();
+      });
+
+      controls.append(upButton, downButton, removeButton);
+      content.append(heading, captionLabel, caption, controls);
+      item.append(image, content);
+      reviewsList.appendChild(item);
+    });
+  }
+
+  const uploadBox = document.createElement("div");
+  uploadBox.className = "review-upload";
+
+  const uploadTitle = document.createElement("h3");
+  uploadTitle.textContent = "Agregar una reseña";
+
+  const uploadHint = document.createElement("p");
+  uploadHint.className = "hint";
+  uploadHint.textContent = "Elegí una captura o fotografía en JPG, PNG o WebP. El tamaño máximo es de 10 MB.";
+
+  const fileInput = document.createElement("input");
+  fileInput.type = "file";
+  fileInput.accept = "image/jpeg,image/png,image/webp";
+
+  const preview = document.createElement("img");
+  preview.className = "preview-image hidden";
+  preview.alt = "Vista previa de la nueva reseña";
+
+  const captionLabel = document.createElement("label");
+  captionLabel.textContent = "Texto o comentario (opcional)";
+
+  const newCaption = document.createElement("textarea");
+  newCaption.placeholder = "Por ejemplo, una frase para acompañar la captura...";
+
+  const addButton = document.createElement("button");
+  addButton.type = "button";
+  addButton.className = "button orange";
+  addButton.style.marginTop = "14px";
+  addButton.textContent = "Subir y agregar reseña";
+
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files[0];
+
+    if (!file) {
+      preview.src = "";
+      preview.classList.add("hidden");
+      return;
+    }
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+      showStatus("homeStatus", "Elegí una imagen JPG, PNG o WebP.", true);
+      fileInput.value = "";
+      preview.classList.add("hidden");
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      showStatus("homeStatus", "La imagen supera el límite de 10 MB.", true);
+      fileInput.value = "";
+      preview.classList.add("hidden");
+      return;
+    }
+
+    preview.src = URL.createObjectURL(file);
+    preview.classList.remove("hidden");
+    clearStatus("homeStatus");
+  });
+
+  addButton.addEventListener("click", async () => {
+    clearStatus("homeStatus");
+
+    const file = fileInput.files[0];
+
+    if (!file) {
+      showStatus("homeStatus", "Primero elegí una imagen para la reseña.", true);
+      return;
+    }
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+      showStatus("homeStatus", "Elegí una imagen JPG, PNG o WebP.", true);
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      showStatus("homeStatus", "La imagen supera el límite de 10 MB.", true);
+      return;
+    }
+
+    addButton.disabled = true;
+    addButton.textContent = "Subiendo...";
+
+    try {
+      const extension = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      const reviewId = "resena-" + Date.now();
+      const filePath = "inicio/resenas/" + reviewId + "." + extension;
+
+      const { error: uploadError } = await db.storage
+        .from("yam-images")
+        .upload(filePath, file, { upsert: false });
+
+      if (uploadError) {
+        showStatus("homeStatus", "No se pudo subir la imagen: " + uploadError.message, true);
+        return;
+      }
+
+      const { data: publicData } = db.storage
+        .from("yam-images")
+        .getPublicUrl(filePath);
+
+      if (!publicData || !publicData.publicUrl) {
+        showStatus("homeStatus", "La imagen se subió, pero no pudimos obtener su dirección pública.", true);
+        return;
+      }
+
+      reviews.push({
+        id: reviewId,
+        image: publicData.publicUrl,
+        text: newCaption.value.trim()
+      });
+
+      renderReviews();
+      fileInput.value = "";
+      newCaption.value = "";
+      preview.src = "";
+      preview.classList.add("hidden");
+
+      showStatus("homeStatus", "¡Imagen subida! Ahora acordate de guardar las reseñas para que aparezcan en la web.");
+
+    } catch (error) {
+      showStatus("homeStatus", "Ocurrió un problema: " + error.message, true);
+    } finally {
+      addButton.disabled = false;
+      addButton.textContent = "Subir y agregar reseña";
+    }
+  });
+
+  uploadBox.append(
+    uploadTitle,
+    uploadHint,
+    fileInput,
+    preview,
+    captionLabel,
+    newCaption,
+    addButton
+  );
+
+  const saveRow = document.createElement("div");
+  saveRow.className = "save-section";
+
+  const saveNote = document.createElement("span");
+  saveNote.className = "save-note";
+  saveNote.textContent = "Los cambios de orden, textos y eliminaciones se guardan con este botón.";
+
+  const saveButton = document.createElement("button");
+  saveButton.type = "button";
+  saveButton.className = "button";
+  saveButton.textContent = "Guardar reseñas";
+
+  saveButton.addEventListener("click", async () => {
+    clearStatus("homeStatus");
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Guardando...";
+
+    try {
+      const rows = [
+        {
+          section: "inicio",
+          content_key: "resenas_titulo",
+          content_value: titleInput.value,
+          updated_at: new Date().toISOString()
+        },
+        {
+          section: "inicio",
+          content_key: "resenas_intro",
+          content_value: introInput.value,
+          updated_at: new Date().toISOString()
+        },
+        {
+          section: "inicio",
+          content_key: "resenas_items",
+          content_value: JSON.stringify(reviews),
+          updated_at: new Date().toISOString()
+        }
+      ];
+
+      const { error } = await db
+        .from("site_content")
+        .upsert(rows, { onConflict: "section,content_key" });
+
+      if (error) {
+        showStatus("homeStatus", "No se pudieron guardar las reseñas: " + error.message, true);
+        return;
+      }
+
+      showStatus("homeStatus", "¡Reseñas guardadas correctamente!");
+      loadContent();
+
+    } catch (error) {
+      showStatus("homeStatus", "Ocurrió un problema al guardar: " + error.message, true);
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = "Guardar reseñas";
+    }
+  });
+
+  saveRow.append(saveNote, saveButton);
+
+  card.append(
+    number,
+    title,
+    subtitle,
+    titleLabel,
+    titleInput,
+    introLabel,
+    introInput,
+    listTitle,
+    reviewsList,
+    uploadBox,
+    saveRow
+  );
+
+  renderReviews();
+  return card;
+}
+
 /* EDITOR DE INICIO */
 
 async function loadHomeEditor() {
@@ -1347,6 +1729,10 @@ async function loadHomeEditor() {
     card.append(number, title, subtitle, grid, saveRow);
     editor.appendChild(card);
   });
+
+  /* Editor de reseñas */
+
+  editor.appendChild(createReviewsEditor(contents));
 }
 
 /* EDITOR DE PREGUNTAS FRECUENTES */

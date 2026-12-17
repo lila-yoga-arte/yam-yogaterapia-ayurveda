@@ -1,3 +1,4 @@
+
 (() => {
   const SUPABASE_URL = "https://rbbesybloysiqggywsvf.supabase.co";
   const SUPABASE_KEY = "sb_publishable_hGd71ydh3OxFVFTct8eXQg_nHSTW2KU";
@@ -19,7 +20,6 @@
       border-radius: 16px;
       background: #f8faf6;
     }
-
     .yam-reviews-admin h3 {
       margin: 0 0 8px;
       color: #294638;
@@ -27,19 +27,16 @@
       font-size: 1.5rem;
       font-weight: 500;
     }
-
     .yam-reviews-admin > p {
       color: #647568;
       line-height: 1.6;
     }
-
     .yam-reviews-admin label {
       display: block;
       margin: 16px 0 6px;
       color: #294638;
       font-weight: 600;
     }
-
     .yam-reviews-admin input[type="text"],
     .yam-reviews-admin textarea {
       box-sizing: border-box;
@@ -51,19 +48,16 @@
       color: #294638;
       font: inherit;
     }
-
     .yam-reviews-admin textarea {
       min-height: 76px;
       resize: vertical;
     }
-
     .yam-reviews-admin input[type="file"] {
       display: block;
       max-width: 100%;
       margin: 10px 0;
       color: #294638;
     }
-
     .yam-reviews-admin button {
       padding: 10px 16px;
       border: 0;
@@ -73,24 +67,20 @@
       font: inherit;
       cursor: pointer;
     }
-
     .yam-reviews-admin button:disabled {
       opacity: .55;
       cursor: wait;
     }
-
     .yam-reviews-admin .yam-review-save {
       margin-top: 18px;
       background: #D97732;
     }
-
     .yam-reviews-admin .yam-review-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 16px;
       margin-top: 22px;
     }
-
     .yam-reviews-admin .yam-review-item {
       min-width: 0;
       padding: 12px;
@@ -98,7 +88,6 @@
       border-radius: 12px;
       background: #fff;
     }
-
     .yam-reviews-admin .yam-review-item img {
       display: block;
       width: 100%;
@@ -107,30 +96,25 @@
       border-radius: 7px;
       background: #f3f3f0;
     }
-
     .yam-reviews-admin .yam-review-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
       margin-top: 10px;
     }
-
     .yam-reviews-admin .yam-review-actions button {
       padding: 7px 10px;
       font-size: .9rem;
     }
-
     .yam-reviews-admin .yam-review-actions .delete {
       background: #a94e43;
     }
-
     .yam-reviews-admin .yam-review-status {
       min-height: 22px;
       margin-top: 12px;
       color: #426B55;
       font-size: .95rem;
     }
-
     .yam-reviews-admin .yam-review-help {
       margin-top: 8px;
       color: #718075;
@@ -358,7 +342,7 @@
       return;
     }
 
-    const button = panelButton();
+    const button = document.querySelector("#yam-reviews-admin button");
     button.disabled = true;
     status.textContent = "Subiendo imagen...";
 
@@ -407,24 +391,13 @@
     }
   }
 
-  function panelButton() {
-    return document.querySelector("#yam-reviews-admin button");
-  }
+  const originalLoadHomeEditor = window.loadHomeEditor;
 
-  const originalShowAdmin = window.showAdmin;
-
-  if (typeof originalShowAdmin === "function") {
-    window.showAdmin = function (isLoggedIn) {
-      const result = originalShowAdmin.apply(this, arguments);
-      if (isLoggedIn) {
-        setTimeout(loadReviewsAdmin, 0);
-      }
+  if (typeof originalLoadHomeEditor === "function") {
+    window.loadHomeEditor = async function () {
+      const result = await originalLoadHomeEditor.apply(this, arguments);
+      await loadReviewsAdmin();
       return result;
     };
-  }
-
-  // Por si el administrador ya está abierto cuando se carga este archivo.
-  if (document.getElementById("homeEditor")) {
-    setTimeout(loadReviewsAdmin, 0);
   }
 })();

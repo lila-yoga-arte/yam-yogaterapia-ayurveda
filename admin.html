@@ -312,9 +312,7 @@
       font-size: 13px;
     }
 
-    /* PREGUNTAS FRECUENTES */
-
-    .faq-editor {
+    .faq-editor, .reviews-editor {
       border: 1px solid #e2eae1;
       border-radius: 13px;
       padding: 20px;
@@ -343,16 +341,6 @@
       text-align: center;
       font-size: 13px;
       margin-top: 14px;
-    }
-
-    /* RESEÑAS */
-
-    .reviews-editor {
-      border: 1px solid #e2eae1;
-      border-radius: 13px;
-      padding: 20px;
-      margin-top: 22px;
-      background: #f7faf6;
     }
 
     .review-item {
@@ -395,6 +383,60 @@
       background: white;
     }
 
+    /* MÓDULOS DINÁMICOS DE FORMACIÓN */
+
+    .modules-editor {
+      border: 1px solid #e2eae1;
+      border-radius: 13px;
+      padding: 20px;
+      margin-top: 20px;
+      background: #f7faf6;
+    }
+
+    .module-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 17px;
+      margin-top: 14px;
+      background: white;
+    }
+
+    .module-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .module-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .module-actions .button {
+      padding: 8px 11px;
+      font-size: 12px;
+    }
+
+    .module-item h3 {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .module-empty {
+      padding: 18px;
+      border: 1px dashed #cbd6cb;
+      border-radius: 10px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      margin-top: 14px;
+      background: white;
+    }
+
     @media (max-width: 650px) {
       .field-grid { grid-template-columns: 1fr; }
       .panel { padding: 19px; }
@@ -405,6 +447,7 @@
       details .details-content { padding: 0 20px 20px; }
       .review-item { grid-template-columns: 1fr; }
       .review-item img { max-width: 220px; }
+      .module-top { align-items: flex-start; }
     }
   </style>
 </head>
@@ -468,7 +511,7 @@
     <section class="panel page-panel">
       <div class="section-number">02 / FORMACIÓN</div>
       <h2>Formación</h2>
-      <p class="page-intro">Administrá los textos, botones y fotografía de esta página.</p>
+      <p class="page-intro">Administrá los textos, botones, fotografía y módulos de esta página.</p>
       <div id="formacionEditor"></div>
       <div id="formacionStatus" class="status" role="status"></div>
     </section>
@@ -546,7 +589,6 @@
 
   </section>
 </main>
-
 <script>
 const SUPABASE_URL = "https://rbbesybloysiqggywsvf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hGd71ydh3OxFVFTct8eXQg_nHSTW2KU";
@@ -686,7 +728,7 @@ const homeSections = [
   }
 ];
 
-/* CONFIGURACIÓN DE LAS PÁGINAS INTERNAS */
+/* CONFIGURACIÓN DE PÁGINAS INTERNAS */
 
 const pageEditors = {
   formacion: {
@@ -700,24 +742,19 @@ const pageEditors = {
       boton_portada_texto: "Conocé la formación",
       boton_portada_enlace: "#propuesta",
       imagen_portada: "",
+
       propuesta_antetitulo: "LA PROPUESTA",
       propuesta_titulo: "Aprender a observar,\ncomprender y acompañar.",
       propuesta_texto: "No hay recetas universales. Cada persona es única, y conocer las herramientas del Yoga y del Ayurveda nos permite ampliar nuestra mirada sobre el cuerpo, la energía, los hábitos y el bienestar.",
+
       contenidos_antetitulo: "¿QUÉ VAMOS A EXPLORAR?",
       contenidos_titulo: "Dos tradiciones,\nuna mirada integral.",
       contenidos_descripcion: "Un recorrido por distintos saberes y herramientas para ampliar nuestra comprensión de cada persona.",
-      tarjeta1_numero: "01 / YOGA",
-      tarjeta1_titulo: "Yogaterapia",
-      tarjeta1_texto: "El cuerpo, la respiración, las prácticas yóguicas y sus posibilidades de aplicación terapéutica.",
-      tarjeta2_numero: "02 / AYURVEDA",
-      tarjeta2_titulo: "Ayurveda",
-      tarjeta2_texto: "Doshas, prakṛti, vikṛti, alimentación, digestión y hábitos cotidianos.",
-      tarjeta3_numero: "03 / INTEGRACIÓN",
-      tarjeta3_titulo: "Mirada integradora",
-      tarjeta3_texto: "La observación de cada persona, sus necesidades y sus particularidades.",
+
       practica_antetitulo: "UNA EXPERIENCIA DE APRENDIZAJE",
       practica_titulo: "Conocimiento para\nllevar a la práctica.",
       practica_texto: "Queremos que cada encuentro sea una oportunidad para estudiar, experimentar, compartir preguntas y construir una comprensión propia.",
+
       cierre_antetitulo: "¿TE INTERESA?",
       cierre_titulo: "Conocé todos\nlos detalles.",
       cierre_texto: "Escribinos para recibir información sobre contenidos, fechas, modalidad e inscripción.",
@@ -747,21 +784,12 @@ const pageEditors = {
         ]
       },
       {
-        title: "Contenidos",
-        subtitle: "Encabezado y las tres tarjetas de contenidos.",
+        title: "¿Qué vamos a explorar?",
+        subtitle: "Encabezado de la sección y módulos de contenidos. Podés agregar tantos módulos como necesites.",
         fields: [
           { key: "contenidos_antetitulo", label: "Texto pequeño superior", type: "text" },
           { key: "contenidos_titulo", label: "Título", type: "textarea" },
-          { key: "contenidos_descripcion", label: "Descripción", type: "textarea" },
-          { key: "tarjeta1_numero", label: "Tarjeta 1 · Categoría", type: "text" },
-          { key: "tarjeta1_titulo", label: "Tarjeta 1 · Título", type: "text" },
-          { key: "tarjeta1_texto", label: "Tarjeta 1 · Descripción", type: "textarea" },
-          { key: "tarjeta2_numero", label: "Tarjeta 2 · Categoría", type: "text" },
-          { key: "tarjeta2_titulo", label: "Tarjeta 2 · Título", type: "text" },
-          { key: "tarjeta2_texto", label: "Tarjeta 2 · Descripción", type: "textarea" },
-          { key: "tarjeta3_numero", label: "Tarjeta 3 · Categoría", type: "text" },
-          { key: "tarjeta3_titulo", label: "Tarjeta 3 · Título", type: "text" },
-          { key: "tarjeta3_texto", label: "Tarjeta 3 · Descripción", type: "textarea" }
+          { key: "contenidos_descripcion", label: "Descripción", type: "textarea" }
         ]
       },
       {
@@ -1058,7 +1086,7 @@ const pageEditors = {
   }
 };
 
-/* MENSAJES */
+/* MENSAJES Y SESIÓN */
 
 function showStatus(id, message, isError = false) {
   const box = document.getElementById(id);
@@ -1074,8 +1102,6 @@ function clearStatus(id) {
   box.textContent = "";
   box.classList.remove("show", "error");
 }
-
-/* SESIÓN */
 
 function showAdmin(isLoggedIn) {
   loginSection.classList.toggle("hidden", isLoggedIn);
@@ -1155,14 +1181,8 @@ function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeS
     button.textContent = "Subiendo...";
 
     try {
-      const extension = file.name
-        .split(".")
-        .pop()
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, "");
-
-      const safeExtension = extension || "jpg";
-      const filePath = section + "/" + key + "-" + Date.now() + "." + safeExtension;
+      const extension = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      const filePath = section + "/" + key + "-" + Date.now() + "." + extension;
 
       const { error: uploadError } = await db.storage
         .from("yam-images")
@@ -1186,15 +1206,12 @@ function makePhotoEditor(section, key, label, currentUrl = "", statusId = "homeS
 
       const { error: saveError } = await db
         .from("site_content")
-        .upsert(
-          {
-            section,
-            content_key: key,
-            content_value: imageUrl,
-            updated_at: new Date().toISOString()
-          },
-          { onConflict: "section,content_key" }
-        );
+        .upsert({
+          section,
+          content_key: key,
+          content_value: imageUrl,
+          updated_at: new Date().toISOString()
+        }, { onConflict: "section,content_key" });
 
       if (saveError) {
         showStatus(statusId, "La imagen se subió, pero no se pudo guardar su referencia: " + saveError.message, true);
@@ -1317,6 +1334,292 @@ async function saveEditorBlock(section, block, card, statusId, button) {
     button.textContent = "Guardar este bloque";
   }
 }
+  /* MÓDULOS DINÁMICOS DE FORMACIÓN */
+
+function createModulesEditor(contents) {
+  const card = document.createElement("article");
+  card.className = "modules-editor";
+
+  const number = document.createElement("div");
+  number.className = "section-number";
+  number.textContent = "CONTENIDOS DE LA FORMACIÓN";
+
+  const title = document.createElement("h3");
+  title.textContent = "Módulos de aprendizaje";
+
+  const subtitle = document.createElement("p");
+  subtitle.className = "hint";
+  subtitle.textContent = "Agregá todos los módulos que necesites. Podés cambiar sus títulos, descripciones y orden, o eliminar los que ya no uses.";
+
+  const modulesContainer = document.createElement("div");
+
+  let modules = [];
+
+  try {
+    const saved = contents.modulos_items || contents.modulos || "";
+
+    if (saved) {
+      modules = JSON.parse(saved);
+    }
+
+    if (!Array.isArray(modules)) modules = [];
+  } catch (error) {
+    modules = [];
+  }
+
+  /*
+    Compatibilidad con los tres módulos anteriores:
+    si todavía no existe modulos_items en la base,
+    recupera las tarjetas1, 2 y 3 que ya estaban cargadas.
+  */
+
+  if (!modules.length) {
+    for (let i = 1; i <= 3; i++) {
+      const titulo = contents["tarjeta" + i + "_titulo"] || "";
+      const texto = contents["tarjeta" + i + "_texto"] || "";
+      const numero = contents["tarjeta" + i + "_numero"] || "";
+
+      if (titulo || texto || numero) {
+        modules.push({ numero, titulo, texto });
+      }
+    }
+  }
+
+  function renderModules() {
+    modulesContainer.replaceChildren();
+
+    if (!modules.length) {
+      const empty = document.createElement("div");
+      empty.className = "module-empty";
+      empty.textContent = "Todavía no hay módulos. Podés crear el primero con el botón de abajo.";
+      modulesContainer.appendChild(empty);
+      return;
+    }
+
+    modules.forEach((module, index) => {
+      const item = document.createElement("div");
+      item.className = "module-item";
+
+      const top = document.createElement("div");
+      top.className = "module-top";
+
+      const heading = document.createElement("h3");
+      heading.textContent = "Módulo " + (index + 1);
+
+      const actions = document.createElement("div");
+      actions.className = "module-actions";
+
+      const upButton = document.createElement("button");
+      upButton.type = "button";
+      upButton.className = "button light";
+      upButton.textContent = "↑ Subir";
+      upButton.disabled = index === 0;
+
+      upButton.addEventListener("click", () => {
+        if (index === 0) return;
+        [modules[index - 1], modules[index]] = [modules[index], modules[index - 1]];
+        renderModules();
+      });
+
+      const downButton = document.createElement("button");
+      downButton.type = "button";
+      downButton.className = "button light";
+      downButton.textContent = "↓ Bajar";
+      downButton.disabled = index === modules.length - 1;
+
+      downButton.addEventListener("click", () => {
+        if (index >= modules.length - 1) return;
+        [modules[index + 1], modules[index]] = [modules[index], modules[index + 1]];
+        renderModules();
+      });
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "button light";
+      deleteButton.textContent = "Eliminar";
+
+      deleteButton.addEventListener("click", () => {
+        if (!confirm("¿Querés eliminar este módulo?")) return;
+        modules.splice(index, 1);
+        renderModules();
+      });
+
+      actions.append(upButton, downButton, deleteButton);
+      top.append(heading, actions);
+
+      const numberLabel = document.createElement("label");
+      numberLabel.textContent = "Número o categoría";
+
+      const numberInput = document.createElement("input");
+      numberInput.type = "text";
+      numberInput.value = module.numero || "";
+      numberInput.placeholder = "Ej.: 01 / YOGA";
+
+      numberInput.addEventListener("input", () => {
+        modules[index].numero = numberInput.value;
+      });
+
+      const titleLabel = document.createElement("label");
+      titleLabel.textContent = "Título del módulo";
+
+      const titleInput = document.createElement("input");
+      titleInput.type = "text";
+      titleInput.value = module.titulo || "";
+      titleInput.placeholder = "Escribí el título...";
+
+      titleInput.addEventListener("input", () => {
+        modules[index].titulo = titleInput.value;
+      });
+
+      const textLabel = document.createElement("label");
+      textLabel.textContent = "Descripción";
+
+      const textInput = document.createElement("textarea");
+      textInput.value = module.texto || "";
+      textInput.placeholder = "Describí brevemente los contenidos de este módulo...";
+
+      textInput.addEventListener("input", () => {
+        modules[index].texto = textInput.value;
+      });
+
+      item.append(
+        top,
+        numberLabel,
+        numberInput,
+        titleLabel,
+        titleInput,
+        textLabel,
+        textInput
+      );
+
+      modulesContainer.appendChild(item);
+    });
+  }
+
+  const addButton = document.createElement("button");
+  addButton.type = "button";
+  addButton.className = "button light";
+  addButton.style.marginTop = "15px";
+  addButton.textContent = "+ Agregar módulo";
+
+  addButton.addEventListener("click", () => {
+    modules.push({
+      numero: String(modules.length + 1).padStart(2, "0"),
+      titulo: "",
+      texto: ""
+    });
+
+    renderModules();
+
+    const items = modulesContainer.querySelectorAll(".module-item");
+    const lastItem = items[items.length - 1];
+
+    if (lastItem) {
+      lastItem.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const firstInput = lastItem.querySelector("input");
+      if (firstInput) firstInput.focus();
+    }
+  });
+
+  const saveRow = document.createElement("div");
+  saveRow.className = "save-section";
+
+  const saveNote = document.createElement("span");
+  saveNote.className = "save-note";
+  saveNote.textContent = "Los cambios se publican en la página al guardar.";
+
+  const saveButton = document.createElement("button");
+  saveButton.type = "button";
+  saveButton.className = "button orange";
+  saveButton.textContent = "Guardar módulos";
+
+  saveButton.addEventListener("click", async () => {
+    clearStatus("formacionStatus");
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Guardando...";
+
+    try {
+      const cleanModules = modules.map((module, index) => ({
+        numero: String(module.numero || "").trim() || String(index + 1).padStart(2, "0"),
+        titulo: String(module.titulo || "").trim(),
+        texto: String(module.texto || "").trim()
+      })).filter(module => module.titulo || module.texto);
+
+      const rows = [
+        {
+          section: "formacion",
+          content_key: "modulos_items",
+          content_value: JSON.stringify(cleanModules),
+          updated_at: new Date().toISOString()
+        }
+      ];
+
+      /*
+        Se actualizan también las primeras tres claves antiguas
+        para mantener compatibilidad con la versión anterior de la página.
+      */
+
+      for (let i = 1; i <= 3; i++) {
+        const module = cleanModules[i - 1] || {};
+
+        rows.push(
+          {
+            section: "formacion",
+            content_key: "tarjeta" + i + "_numero",
+            content_value: module.numero || "",
+            updated_at: new Date().toISOString()
+          },
+          {
+            section: "formacion",
+            content_key: "tarjeta" + i + "_titulo",
+            content_value: module.titulo || "",
+            updated_at: new Date().toISOString()
+          },
+          {
+            section: "formacion",
+            content_key: "tarjeta" + i + "_texto",
+            content_value: module.texto || "",
+            updated_at: new Date().toISOString()
+          }
+        );
+      }
+
+      const { error } = await db
+        .from("site_content")
+        .upsert(rows, { onConflict: "section,content_key" });
+
+      if (error) {
+        showStatus("formacionStatus", "No se pudieron guardar los módulos: " + error.message, true);
+        return;
+      }
+
+      modules = cleanModules;
+      renderModules();
+
+      showStatus("formacionStatus", "¡Módulos guardados correctamente!");
+      loadContent();
+
+    } catch (error) {
+      showStatus("formacionStatus", "Ocurrió un problema al guardar los módulos: " + error.message, true);
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = "Guardar módulos";
+    }
+  });
+
+  card.append(
+    number,
+    title,
+    subtitle,
+    modulesContainer,
+    addButton,
+    saveRow
+  );
+
+  renderModules();
+  return card;
+}
 
 /* EDITOR DE RESEÑAS */
 
@@ -1405,8 +1708,8 @@ function createReviewsEditor(contents) {
       upButton.type = "button";
       upButton.className = "button light";
       upButton.textContent = "↑ Subir";
-
       upButton.disabled = index === 0;
+
       upButton.addEventListener("click", () => {
         if (index === 0) return;
         [reviews[index - 1], reviews[index]] = [reviews[index], reviews[index - 1]];
@@ -1417,8 +1720,8 @@ function createReviewsEditor(contents) {
       downButton.type = "button";
       downButton.className = "button light";
       downButton.textContent = "↓ Bajar";
-
       downButton.disabled = index === reviews.length - 1;
+
       downButton.addEventListener("click", () => {
         if (index >= reviews.length - 1) return;
         [reviews[index + 1], reviews[index]] = [reviews[index], reviews[index + 1]];
@@ -1730,8 +2033,6 @@ async function loadHomeEditor() {
     editor.appendChild(card);
   });
 
-  /* Editor de reseñas */
-
   editor.appendChild(createReviewsEditor(contents));
 }
 
@@ -1772,10 +2073,7 @@ function createFaqEditor(section, config, contents, editor) {
 
   try {
     questions = JSON.parse(contents.preguntas_items || "[]");
-
-    if (!Array.isArray(questions)) {
-      questions = [];
-    }
+    if (!Array.isArray(questions)) questions = [];
   } catch (error) {
     questions = [];
   }
@@ -1854,11 +2152,7 @@ function createFaqEditor(section, config, contents, editor) {
   addButton.textContent = "+ Agregar pregunta";
 
   addButton.addEventListener("click", () => {
-    questions.push({
-      pregunta: "",
-      respuesta: ""
-    });
-
+    questions.push({ pregunta: "", respuesta: "" });
     renderQuestions();
   });
 
@@ -1908,29 +2202,16 @@ function createFaqEditor(section, config, contents, editor) {
         .upsert(rows, { onConflict: "section,content_key" });
 
       if (saveError) {
-        showStatus(
-          config.status,
-          "No se pudieron guardar las preguntas: " + saveError.message,
-          true
-        );
+        showStatus(config.status, "No se pudieron guardar las preguntas: " + saveError.message, true);
         return;
       }
 
       questions = validQuestions;
-
-      showStatus(
-        config.status,
-        "¡Preguntas frecuentes guardadas correctamente!"
-      );
-
+      showStatus(config.status, "¡Preguntas frecuentes guardadas correctamente!");
       loadContent();
 
     } catch (error) {
-      showStatus(
-        config.status,
-        "Ocurrió un problema: " + error.message,
-        true
-      );
+      showStatus(config.status, "Ocurrió un problema: " + error.message, true);
     } finally {
       saveButton.disabled = false;
       saveButton.textContent = "Guardar preguntas frecuentes";
@@ -2026,9 +2307,16 @@ async function loadPageEditor(section) {
     saveRow.append(saveNote, saveButton);
     card.append(number, title, subtitle, grid, saveRow);
     editor.appendChild(card);
-  });
 
-  /* Las preguntas frecuentes se agregan solo a estas tres páginas. */
+    /*
+      El administrador de módulos se agrega debajo del encabezado
+      "¿Qué vamos a explorar?" únicamente en Formación.
+    */
+
+    if (section === "formacion" && block.title === "¿Qué vamos a explorar?") {
+      editor.appendChild(createModulesEditor(contents));
+    }
+  });
 
   if (["formacion", "taller", "masajes"].includes(section)) {
     createFaqEditor(section, config, contents, editor);

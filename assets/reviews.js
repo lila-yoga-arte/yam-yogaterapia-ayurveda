@@ -1,6 +1,12 @@
+
 (() => {
   const SUPABASE_URL = "https://rbbesybloysiqggywsvf.supabase.co";
   const SUPABASE_KEY = "sb_publishable_hGd71ydh3OxFVFTct8eXQg_nHSTW2KU";
+
+  const script = document.currentScript;
+
+  const reviewSection = script?.dataset.reviewSection || "inicio";
+  const reviewContainer = script?.dataset.reviewContainer || "yam-reviews";
 
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -9,11 +15,16 @@
 
     const style = document.createElement("style");
     style.id = "yam-reviews-styles";
+
     style.textContent = `
       .yam-reviews {
         padding: 76px 7%;
         background: #F3EBDD;
         color: #294638;
+      }
+
+      .yam-reviews[data-review-theme="formation"] {
+        color: #315F78;
       }
 
       .yam-reviews-inner {
@@ -32,11 +43,13 @@
         font-family: "Playfair Display", Georgia, serif;
         font-size: clamp(2rem, 4vw, 3rem);
         font-weight: 500;
+        color: inherit;
       }
 
       .yam-reviews-heading p {
         margin: 0;
         line-height: 1.7;
+        color: inherit;
       }
 
       .yam-reviews-grid {
@@ -66,6 +79,7 @@
         margin: 12px 4px 4px;
         line-height: 1.6;
         white-space: pre-wrap;
+        color: inherit;
       }
 
       @media (max-width: 600px) {
@@ -83,15 +97,17 @@
         }
       }
     `;
+
     document.head.appendChild(style);
   }
 
   function createSection() {
-    let section = document.getElementById("yam-reviews");
+    let section = document.getElementById(reviewContainer);
+
     if (section) return section;
 
     section = document.createElement("section");
-    section.id = "yam-reviews";
+    section.id = reviewContainer;
     section.className = "yam-reviews";
     section.hidden = true;
 
@@ -114,7 +130,7 @@
       const { data, error } = await db
         .from("site_content")
         .select("content_key, content_value")
-        .eq("section", "inicio")
+        .eq("section", reviewSection)
         .in("content_key", [
           "resenas_titulo",
           "resenas_intro",
@@ -124,11 +140,13 @@
       if (error) throw error;
 
       const content = {};
+
       (data || []).forEach(row => {
         content[row.content_key] = row.content_value;
       });
 
       let reviews = [];
+
       try {
         reviews = JSON.parse(content.resenas_items || "[]");
       } catch (error) {
@@ -149,10 +167,12 @@
       heading.className = "yam-reviews-heading";
 
       const title = document.createElement("h2");
-      title.textContent = content.resenas_titulo || "Lo que compartimos también vuelve";
+      title.textContent =
+        content.resenas_titulo || "Lo que compartimos también vuelve";
 
       const intro = document.createElement("p");
-      intro.textContent = content.resenas_intro ||
+      intro.textContent =
+        content.resenas_intro ||
         "Algunas palabras y experiencias de quienes ya compartieron este camino con nosotras.";
 
       heading.append(title, intro);
@@ -190,8 +210,12 @@
       inner.append(heading, grid);
       section.appendChild(inner);
       section.hidden = false;
+
     } catch (error) {
-      console.error("No se pudieron cargar las reseñas de YAM:", error);
+      console.error(
+        `No se pudieron cargar las reseñas de ${reviewSection}:`,
+        error
+      );
     }
   }
 

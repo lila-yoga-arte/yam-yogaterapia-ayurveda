@@ -511,7 +511,7 @@
     <section class="panel page-panel">
       <div class="section-number">02 / FORMACIÓN</div>
       <h2>Formación</h2>
-      <p class="page-intro">Administrá los textos, botones, fotografía y módulos de esta página.</p>
+      <p class="page-intro">Administrá los tres bloques de presentación, sus fotografías, los módulos y el resto de los contenidos.</p>
       <div id="formacionEditor"></div>
       <div id="formacionStatus" class="status" role="status"></div>
     </section>
@@ -736,75 +736,172 @@ const pageEditors = {
     container: "formacionEditor",
     status: "formacionStatus",
     title: "Formación",
-    defaults: {
-      portada_antetitulo: "FORMACIÓN · YAM",
-      titulo_principal: "Yogaterapia\ny Ayurveda.",
-      subtitulo_principal: "Una invitación a profundizar en dos grandes tradiciones de conocimiento y aprender a integrarlas en la vida cotidiana.",
-      boton_portada_texto: "Conocé la formación",
-      boton_portada_enlace: "#propuesta",
-      imagen_portada: "",
 
-      propuesta_antetitulo: "LA PROPUESTA",
-      propuesta_titulo: "Aprender a observar,\ncomprender y acompañar.",
-      propuesta_texto: "No hay recetas universales. Cada persona es única, y conocer las herramientas del Yoga y del Ayurveda nos permite ampliar nuestra mirada sobre el cuerpo, la energía, los hábitos y el bienestar.",
+    defaults: {
+      bloque2_antetitulo: "FORMACIÓN EN YOGATERAPIA Y AYURVEDA · YAM",
+      bloque2_titulo: "¿Y si aprender más también fuera aprender a mirar diferente?",
+      bloque2_texto: "¿Sentís que tenés muchos conocimientos, pero a veces te cuesta relacionarlos y llevarlos a la práctica?\n\n¿Sos profe de Yoga o afines y te encontrás con personas que llegan con dolores, molestias o necesidades particulares, y no sabés cómo adaptar la práctica o qué herramientas ofrecerles?\n\n¿Querés conocerte en profundidad y descubrir nuevas formas de cuidar tu salud y bienestar?\n\nYogaterapia y Ayurveda\n\nUna formación para profundizar en dos grandes tradiciones de conocimiento, integrar sus herramientas y aprender a comprender a cada persona desde una mirada más amplia e individual.",
 
       imagen_bloque2_principal: "",
       imagen_bloque2_secundaria: "",
 
-      contenidos_antetitulo: "¿QUÉ VAMOS A EXPLORAR?",
-      contenidos_titulo: "Dos tradiciones,\nuna mirada integral.",
-      contenidos_descripcion: "Un recorrido por distintos saberes y herramientas para ampliar nuestra comprensión de cada persona.",
+      bloque1_antetitulo: "YAMI & YAMI · FORMACIÓN",
+      bloque1_titulo: "Un universo de saberes para explorar.",
+      bloque1_texto: "Yoga y Ayurveda nos acercan conocimientos, prácticas y herramientas que podemos estudiar, experimentar y relacionar con una mirada integral.",
 
-      practica_antetitulo: "UNA EXPERIENCIA DE APRENDIZAJE",
-      practica_titulo: "Conocimiento para\nllevar a la práctica.",
-      practica_texto: "Queremos que cada encuentro sea una oportunidad para estudiar, experimentar, compartir preguntas y construir una comprensión propia.",
+      bloque3_antetitulo: "UNA MIRADA DIFERENTE",
+      bloque3_titulo: "¿Dos personas, un mismo diagnóstico? ¿Necesitan necesariamente lo mismo?",
+      bloque3_texto: "No hay dos cuerpos iguales, ni dos historias iguales. Aprender a observar y comprender a cada persona nos invita a ir más allá de las respuestas automáticas y las recetas universales.",
+
+      modulos_antetitulo: "LOS CONTENIDOS",
+      modulos_titulo: "Un recorrido para profundizar.",
+      modulos_intro: "Un universo de conocimientos para estudiar, experimentar y relacionar.",
+
+      llevar_antetitulo: "INTEGRAR LO APRENDIDO",
+      llevar_titulo: "¿Qué te vas a llevar?",
+      llevar_intro: "",
+      llevar1: "",
+      llevar2: "",
+      llevar3: "",
+      llevar4: "",
+
+      cursada_antetitulo: "LA EXPERIENCIA",
+      cursada_titulo: "Cómo se cursa",
+      cursada_intro: "",
+      curso_virtual_titulo: "Encuentros virtuales",
+      curso_virtual_texto: "",
+      curso_presencial_titulo: "Encuentros presenciales",
+      curso_presencial_texto: "",
+      curso_practica_titulo: "Práctica",
+      curso_practica_texto: "",
+      curso_campus_titulo: "Materiales y campus",
+      curso_campus_texto: "",
+
+      evaluacion_antetitulo: "INTEGRACIÓN",
+      evaluacion_titulo: "Evaluación",
+      evaluacion_texto: "",
+
+      inversion_antetitulo: "INVERSIÓN",
+      inversion_titulo: "Aranceles",
+      inversion_intro: "",
+      matricula_titulo: "Matrícula",
+      matricula_detalle: "",
+      matricula_precio: "",
+      cuota_titulo: "Cuota",
+      cuota_detalle: "",
+      cuota_precio: "",
+      contado_titulo: "Pago completo",
+      contado_detalle: "",
+      contado_precio: "",
+      otro_titulo: "",
+      otro_detalle: "",
+      otro_precio: "",
 
       cierre_antetitulo: "¿TE INTERESA?",
-      cierre_titulo: "Conocé todos\nlos detalles.",
+      cierre_titulo: "Conocé todos los detalles.",
       cierre_texto: "Escribinos para recibir información sobre contenidos, fechas, modalidad e inscripción.",
       cierre_boton_texto: "Consultar por WhatsApp",
       cierre_boton_enlace: ""
     },
+
     sections: [
       {
-        title: "Portada",
-        subtitle: "Presentación principal, fotografía de portada y las dos fotografías superpuestas del primer bloque.",
+        title: "Bloque 1 · Presentación y fotografías",
+        subtitle: "Texto de presentación a la izquierda y dos fotografías superpuestas a la derecha.",
         fields: [
-          { key: "portada_antetitulo", label: "Texto pequeño superior", type: "text" },
-          { key: "titulo_principal", label: "Título principal", type: "textarea" },
-          { key: "subtitulo_principal", label: "Descripción", type: "textarea" },
-          { key: "boton_portada_texto", label: "Texto del botón", type: "text" },
-          { key: "boton_portada_enlace", label: "Destino del botón", type: "text" },
-          { key: "imagen_portada", label: "Fotografía de portada", image: true },
-          { key: "imagen_bloque2_principal", label: "Fotografía principal del bloque 1", image: true },
-          { key: "imagen_bloque2_secundaria", label: "Segunda fotografía superpuesta del bloque 1", image: true }
+          { key: "bloque2_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "bloque2_titulo", label: "Título principal", type: "textarea" },
+          { key: "bloque2_texto", label: "Texto de presentación", type: "textarea" },
+          { key: "imagen_bloque2_principal", label: "Fotografía principal", image: true },
+          { key: "imagen_bloque2_secundaria", label: "Segunda fotografía superpuesta", image: true }
         ]
       },
       {
-        title: "La propuesta",
-        subtitle: "Presentación de la formación.",
+        title: "Bloque 2 · Un universo de saberes",
+        subtitle: "Este bloque es exclusivamente textual, sin fotografías.",
         fields: [
-          { key: "propuesta_antetitulo", label: "Texto pequeño superior", type: "text" },
-          { key: "propuesta_titulo", label: "Título", type: "textarea" },
-          { key: "propuesta_texto", label: "Texto", type: "textarea" }
+          { key: "bloque1_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "bloque1_titulo", label: "Título", type: "textarea" },
+          { key: "bloque1_texto", label: "Texto", type: "textarea" }
         ]
       },
       {
-        title: "¿Qué vamos a explorar?",
-        subtitle: "Encabezado de la sección y módulos de contenidos. Podés agregar tantos módulos como necesites.",
+        title: "Bloque 3 · Una mirada diferente",
+        subtitle: "Presentación de la mirada individual de la Yogaterapia y el Ayurveda.",
         fields: [
-          { key: "contenidos_antetitulo", label: "Texto pequeño superior", type: "text" },
-          { key: "contenidos_titulo", label: "Título", type: "textarea" },
-          { key: "contenidos_descripcion", label: "Descripción", type: "textarea" }
+          { key: "bloque3_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "bloque3_titulo", label: "Título", type: "textarea" },
+          { key: "bloque3_texto", label: "Texto", type: "textarea" }
         ]
       },
       {
-        title: "Experiencia de aprendizaje",
-        subtitle: "El bloque dedicado a la experiencia de cursada.",
+        title: "Módulos de aprendizaje",
+        subtitle: "Encabezado de los contenidos. Los módulos se administran por separado debajo de este bloque.",
+        modules: true,
         fields: [
-          { key: "practica_antetitulo", label: "Texto pequeño superior", type: "text" },
-          { key: "practica_titulo", label: "Título", type: "textarea" },
-          { key: "practica_texto", label: "Texto", type: "textarea" }
+          { key: "modulos_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "modulos_titulo", label: "Título", type: "textarea" },
+          { key: "modulos_intro", label: "Introducción", type: "textarea" }
+        ]
+      },
+      {
+        title: "Qué te vas a llevar",
+        subtitle: "Beneficios y aprendizajes de la formación.",
+        fields: [
+          { key: "llevar_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "llevar_titulo", label: "Título", type: "textarea" },
+          { key: "llevar_intro", label: "Introducción", type: "textarea" },
+          { key: "llevar1", label: "Contenido 1", type: "textarea" },
+          { key: "llevar2", label: "Contenido 2", type: "textarea" },
+          { key: "llevar3", label: "Contenido 3", type: "textarea" },
+          { key: "llevar4", label: "Contenido 4", type: "textarea" }
+        ]
+      },
+      {
+        title: "Cómo se cursa",
+        subtitle: "Modalidad, encuentros y recursos de la formación.",
+        fields: [
+          { key: "cursada_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "cursada_titulo", label: "Título", type: "textarea" },
+          { key: "cursada_intro", label: "Introducción", type: "textarea" },
+          { key: "curso_virtual_titulo", label: "Encuentros virtuales · Título", type: "text" },
+          { key: "curso_virtual_texto", label: "Encuentros virtuales · Texto", type: "textarea" },
+          { key: "curso_presencial_titulo", label: "Encuentros presenciales · Título", type: "text" },
+          { key: "curso_presencial_texto", label: "Encuentros presenciales · Texto", type: "textarea" },
+          { key: "curso_practica_titulo", label: "Práctica · Título", type: "text" },
+          { key: "curso_practica_texto", label: "Práctica · Texto", type: "textarea" },
+          { key: "curso_campus_titulo", label: "Campus · Título", type: "text" },
+          { key: "curso_campus_texto", label: "Campus · Texto", type: "textarea" }
+        ]
+      },
+      {
+        title: "Evaluación",
+        subtitle: "Información sobre la integración y evaluación de los aprendizajes.",
+        fields: [
+          { key: "evaluacion_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "evaluacion_titulo", label: "Título", type: "textarea" },
+          { key: "evaluacion_texto", label: "Texto", type: "textarea" }
+        ]
+      },
+      {
+        title: "Inversión",
+        subtitle: "Valores y detalles de las distintas opciones de pago.",
+        fields: [
+          { key: "inversion_antetitulo", label: "Texto pequeño superior", type: "text" },
+          { key: "inversion_titulo", label: "Título", type: "textarea" },
+          { key: "inversion_intro", label: "Introducción", type: "textarea" },
+          { key: "matricula_titulo", label: "Matrícula · Título", type: "text" },
+          { key: "matricula_detalle", label: "Matrícula · Detalle", type: "textarea" },
+          { key: "matricula_precio", label: "Matrícula · Precio", type: "text" },
+          { key: "cuota_titulo", label: "Cuota · Título", type: "text" },
+          { key: "cuota_detalle", label: "Cuota · Detalle", type: "textarea" },
+          { key: "cuota_precio", label: "Cuota · Precio", type: "text" },
+          { key: "contado_titulo", label: "Pago completo · Título", type: "text" },
+          { key: "contado_detalle", label: "Pago completo · Detalle", type: "textarea" },
+          { key: "contado_precio", label: "Pago completo · Precio", type: "text" },
+          { key: "otro_titulo", label: "Otra opción · Título", type: "text" },
+          { key: "otro_detalle", label: "Otra opción · Detalle", type: "textarea" },
+          { key: "otro_precio", label: "Otra opción · Precio", type: "text" }
         ]
       },
       {
@@ -815,7 +912,7 @@ const pageEditors = {
           { key: "cierre_titulo", label: "Título", type: "textarea" },
           { key: "cierre_texto", label: "Texto", type: "textarea" },
           { key: "cierre_boton_texto", label: "Texto del botón", type: "text" },
-          { key: "cierre_boton_enlace", label: "Enlace del botón (opcional)", type: "text" }
+          { key: "cierre_boton_enlace", label: "Enlace del botón", type: "text" }
         ]
       }
     ]
@@ -1374,12 +1471,6 @@ function createModulesEditor(contents) {
     modules = [];
   }
 
-  /*
-    Compatibilidad con los tres módulos anteriores:
-    si todavía no existe modulos_items en la base,
-    recupera las tarjetas1, 2 y 3 que ya estaban cargadas.
-  */
-
   if (!modules.length) {
     for (let i = 1; i <= 3; i++) {
       const titulo = contents["tarjeta" + i + "_titulo"] || "";
@@ -1561,11 +1652,6 @@ function createModulesEditor(contents) {
           updated_at: new Date().toISOString()
         }
       ];
-
-      /*
-        Se actualizan también las primeras tres claves antiguas
-        para mantener compatibilidad con la versión anterior de la página.
-      */
 
       for (let i = 1; i <= 3; i++) {
         const module = cleanModules[i - 1] || {};
@@ -2315,12 +2401,7 @@ async function loadPageEditor(section) {
     card.append(number, title, subtitle, grid, saveRow);
     editor.appendChild(card);
 
-    /*
-      El administrador de módulos se agrega debajo del encabezado
-      "¿Qué vamos a explorar?" únicamente en Formación.
-    */
-
-    if (section === "formacion" && block.title === "¿Qué vamos a explorar?") {
+    if (section === "formacion" && block.modules) {
       editor.appendChild(createModulesEditor(contents));
     }
   });

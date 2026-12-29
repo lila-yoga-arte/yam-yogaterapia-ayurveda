@@ -6,11 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Formación en Yogaterapia y Ayurveda | YAM</title>
-  <meta name="description" content="Una formación integral para profundizar en Yogaterapia y Ayurveda. Aprender a observar, comprender y aplicar herramientas de las tradiciones ancestrales.">
+  <meta name="description" content="Formación en Yogaterapia y Ayurveda. Un recorrido para aprender a observar, comprender e integrar herramientas de ambas tradiciones.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/styles.css">
@@ -57,106 +56,87 @@
       box-shadow: none;
     }
 
-    .formation-page .formation-intro {
+    /* BLOQUES NARRATIVOS */
+
+    .formation-page .formation-story {
+      position: relative;
+      padding: 105px 8%;
+      overflow: hidden;
+    }
+
+    .formation-page .formation-story-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(35px, 7vw, 100px);
+    }
+
+    .formation-page .formation-story-copy {
+      max-width: 570px;
+    }
+
+    .formation-page .formation-story .eyebrow {
+      color: var(--formation-orange);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    .formation-page .formation-story h2 {
+      color: inherit;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(34px, 5vw, 55px);
+      font-weight: 500;
+      line-height: 1.15;
+      margin: 0 0 25px;
+    }
+
+    .formation-page .formation-story p:not(.eyebrow) {
+      color: inherit;
+      font-size: 16px;
+      line-height: 1.9;
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .formation-page .formation-story-number {
+      color: var(--formation-orange);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(100px, 17vw, 190px);
+      line-height: .8;
+      opacity: .8;
+      text-align: center;
+      user-select: none;
+    }
+
+    .formation-page .formation-story.story-one {
       background: var(--formation-medium);
       color: var(--formation-cream);
-      text-align: center;
     }
 
-    .formation-page .formation-intro .eyebrow,
-    .formation-page .formation-intro h2,
-    .formation-page .formation-intro .section-heading > p:not(.eyebrow) {
+    .formation-page .formation-story.story-one .eyebrow {
       color: var(--formation-cream);
+      opacity: .8;
     }
 
-    .formation-page .section-heading {
-      display: block;
-      width: 100%;
-      max-width: 900px;
-      margin: 0 auto 55px;
-      text-align: center;
+    .formation-page .formation-story.story-two {
+      background: var(--formation-cream);
+      color: var(--formation-deep);
     }
 
-    .formation-page .section-heading h2 {
-      max-width: 850px;
-      margin: 0 auto 25px;
-    }
-
-    .formation-page .section-heading > p:not(.eyebrow) {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 0;
-      font-size: 16px;
-      text-align: center;
-      line-height: 1.8;
-    }
-
-    .formation-page .formation-topics {
+    .formation-page .formation-story.story-three {
       background: var(--formation-deep);
       color: var(--formation-cream);
     }
 
-    .formation-page .formation-topics .eyebrow,
-    .formation-page .formation-topics h2,
-    .formation-page .formation-topics .section-heading > p:not(.eyebrow) {
-      color: var(--formation-cream);
+    .formation-page .formation-story.story-three .formation-story-inner {
+      grid-template-columns: .7fr 1.3fr;
     }
 
-    .formation-page .cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 25px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .formation-page .formation-card {
-      background: var(--formation-cream);
-      color: var(--formation-deep);
-      padding: 35px 28px;
-      min-height: 250px;
-      display: flex;
-      flex-direction: column;
-      border: 1px solid rgba(49,95,120,.12);
-      transition: transform .25s, box-shadow .25s;
-    }
-
-    .formation-page .formation-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 15px 30px rgba(25,45,60,.16);
-    }
-
-    .formation-page .formation-card .card-number {
-      color: var(--formation-orange);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      margin-bottom: 28px;
-    }
-
-    .formation-page .formation-card h3 {
-      color: var(--formation-deep);
-      font-size: 30px;
-      margin-bottom: 17px;
-    }
-
-    .formation-page .formation-card p {
-      color: var(--formation-deep);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .formation-page .formation-practice {
-      background: var(--formation-medium);
-      color: var(--formation-cream);
-      text-align: center;
-    }
-
-    .formation-page .formation-practice .eyebrow,
-    .formation-page .formation-practice h2,
-    .formation-page .formation-practice .section-heading > p:not(.eyebrow) {
-      color: var(--formation-cream);
-    }
+    /* SEPARADORES */
 
     .formation-page .yam-ornament {
       width: 100%;
@@ -173,25 +153,26 @@
       background-size: auto 64px;
     }
 
-    /* PREGUNTAS FRECUENTES */
+    /* MÓDULOS DESPLEGABLES */
 
-    .formation-page .yam-faq-section {
+    .formation-page .formation-modules {
       background: var(--formation-cream);
       color: var(--formation-deep);
-      padding: 85px 7%;
+      padding: 100px 7%;
     }
 
-    .formation-page .yam-faq-inner {
-      max-width: 850px;
+    .formation-page .formation-modules-inner {
+      max-width: 900px;
       margin: 0 auto;
     }
 
-    .formation-page .yam-faq-heading {
+    .formation-page .formation-modules-heading {
       text-align: center;
-      margin-bottom: 45px;
+      margin: 0 auto 55px;
+      max-width: 720px;
     }
 
-    .formation-page .yam-faq-heading .eyebrow {
+    .formation-page .formation-modules-heading .eyebrow {
       color: var(--formation-orange);
       font-size: 12px;
       font-weight: 700;
@@ -199,68 +180,109 @@
       margin-bottom: 18px;
     }
 
-    .formation-page .yam-faq-heading h2 {
+    .formation-page .formation-modules-heading h2 {
       color: var(--formation-deep);
       font-family: "Playfair Display", serif;
-      font-size: clamp(32px, 5vw, 48px);
+      font-size: clamp(34px, 5vw, 50px);
       font-weight: 500;
       line-height: 1.2;
-      margin: 0 0 18px;
+      margin: 0;
     }
 
-    .formation-page .yam-faq-heading > p:last-child {
-      color: var(--formation-deep);
-      max-width: 650px;
-      margin: 0 auto;
-      font-size: 15px;
-      line-height: 1.8;
-    }
-
-    .formation-page .yam-faq-list {
+    .formation-page .formation-module-list {
       border-top: 1px solid rgba(49,95,120,.25);
     }
 
-    .formation-page .yam-faq-item {
+    .formation-page .formation-module {
       border-bottom: 1px solid rgba(49,95,120,.25);
     }
 
-    .formation-page .yam-faq-item summary {
+    .formation-page .formation-module summary {
       position: relative;
+      display: flex;
+      align-items: center;
+      gap: 25px;
       cursor: pointer;
       list-style: none;
-      padding: 23px 45px 23px 5px;
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.5;
+      padding: 27px 55px 27px 5px;
       color: var(--formation-deep);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
     }
 
-    .formation-page .yam-faq-item summary::-webkit-details-marker {
+    .formation-page .formation-module summary::-webkit-details-marker {
       display: none;
     }
 
-    .formation-page .yam-faq-item summary::after {
+    .formation-page .formation-module-number {
+      color: var(--formation-orange);
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      font-weight: 500;
+      min-width: 42px;
+    }
+
+    .formation-page .formation-module summary::after {
       content: "+";
       position: absolute;
-      right: 8px;
+      right: 10px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--formation-orange);
-      font-size: 26px;
+      font-size: 29px;
       font-weight: 400;
     }
 
-    .formation-page .yam-faq-item[open] summary::after {
+    .formation-page .formation-module[open] summary::after {
       content: "−";
     }
 
-    .formation-page .yam-faq-answer {
-      padding: 0 35px 24px 5px;
+    .formation-page .formation-module-content {
+      min-height: 75px;
+      padding: 0 50px 25px 72px;
+      color: var(--formation-deep);
       font-size: 15px;
       line-height: 1.85;
-      color: var(--formation-deep);
       white-space: pre-line;
     }
+
+    /* EXPERIENCIA DE APRENDIZAJE */
+
+    .formation-page .formation-practice {
+      background: var(--formation-medium);
+      color: var(--formation-cream);
+      text-align: center;
+    }
+
+    .formation-page .formation-practice .eyebrow,
+    .formation-page .formation-practice h2,
+    .formation-page .formation-practice .section-heading > p:not(.eyebrow) {
+      color: var(--formation-cream);
+    }
+
+    .formation-page .section-heading {
+      display: block;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .formation-page .section-heading h2 {
+      max-width: 850px;
+      margin: 0 auto 25px;
+    }
+
+    .formation-page .section-heading > p:not(.eyebrow) {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    /* CIERRE */
 
     .formation-page .formation-closing {
       background: var(--formation-deep);
@@ -298,14 +320,29 @@
       border-color: var(--formation-medium) !important;
     }
 
-    @media (max-width: 850px) {
-      .formation-page .cards {
-        grid-template-columns: 1fr;
-        max-width: 520px;
+    @media (max-width: 750px) {
+      .formation-page .formation-story {
+        padding: 75px 8%;
       }
 
-      .formation-page .formation-card {
-        min-height: auto;
+      .formation-page .formation-story-inner,
+      .formation-page .formation-story.story-three .formation-story-inner {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .formation-page .formation-story-number {
+        font-size: 110px;
+        text-align: left;
+        order: -1;
+      }
+
+      .formation-page .formation-story.story-three .formation-story-number {
+        order: 0;
+      }
+
+      .formation-page .formation-modules {
+        padding: 75px 7%;
       }
     }
 
@@ -320,26 +357,37 @@
         background-size: auto 46px;
       }
 
-      .formation-page .formation-card {
-        padding: 28px 24px;
-      }
-
-      .formation-page .yam-faq-section {
-        padding: 65px 7%;
-      }
-
-      .formation-page .yam-faq-heading {
-        margin-bottom: 30px;
-      }
-
-      .formation-page .yam-faq-item summary {
+      .formation-page .formation-module summary {
+        gap: 15px;
         font-size: 16px;
-        padding: 20px 38px 20px 3px;
+        padding: 22px 42px 22px 3px;
       }
 
-      .formation-page .yam-faq-answer {
+      .formation-page .formation-module-number {
+        font-size: 22px;
+        min-width: 35px;
+      }
+
+      .formation-page .formation-module-content {
+        padding: 0 10px 22px 53px;
         font-size: 14px;
-        padding-right: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .formation-page .formation-module-content {
+        animation: module-reveal .25s ease;
+      }
+
+      @keyframes module-reveal {
+        from {
+          opacity: 0;
+          transform: translateY(-5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
     }
   </style>
@@ -383,76 +431,133 @@
 
   <div class="yam-ornament" aria-hidden="true"></div>
 
-  <!-- LA PROPUESTA -->
+  <!-- BLOQUE 1: APRENDER A MIRAR -->
 
-  <section class="section formation-intro" id="propuesta">
-    <div class="section-heading">
-      <p class="eyebrow" id="formacion-propuesta-antetitulo">LA PROPUESTA</p>
+  <section class="formation-story story-one" id="propuesta">
+    <div class="formation-story-inner">
 
-      <h2 id="formacion-propuesta-titulo">
-        Aprender a observar,
-        <br>
-        comprender y acompañar.
-      </h2>
+      <div class="formation-story-copy">
+        <p class="eyebrow" id="formacion-propuesta-antetitulo">UNA PRIMERA MIRADA</p>
 
-      <p id="formacion-propuesta-texto">
-        No hay recetas universales. Cada persona es única, y conocer
-        las herramientas del Yoga y del Ayurveda nos permite ampliar
-        nuestra mirada sobre el cuerpo, la energía, los hábitos
-        y el bienestar.
-      </p>
+        <h2 id="formacion-propuesta-titulo">
+          Aprender a observar,
+          comprender y acompañar.
+        </h2>
+
+        <p id="formacion-propuesta-texto">
+          No hay recetas universales. Cada persona es única, y conocer
+          las herramientas del Yoga y del Ayurveda nos permite ampliar
+          nuestra mirada sobre el cuerpo, la energía, los hábitos
+          y el bienestar.
+        </p>
+      </div>
+
+      <div class="formation-story-number" aria-hidden="true">01</div>
+
     </div>
   </section>
 
-  <div class="yam-ornament" aria-hidden="true"></div>
+  <!-- BLOQUE 2: DESCUBRIR -->
 
-  <!-- CONTENIDOS -->
+  <section class="formation-story story-two">
+    <div class="formation-story-inner">
 
-  <section class="section formation-topics">
-    <div class="section-heading">
-      <p class="eyebrow" id="formacion-contenidos-antetitulo">¿QUÉ VAMOS A EXPLORAR?</p>
+      <div class="formation-story-number" aria-hidden="true">02</div>
 
-      <h2 id="formacion-contenidos-titulo">
-        Dos tradiciones,
-        <br>
-        una mirada integral.
-      </h2>
+      <div class="formation-story-copy">
+        <p class="eyebrow" id="formacion-contenidos-antetitulo">DOS TRADICIONES, UN UNIVERSO</p>
 
-      <p id="formacion-contenidos-descripcion">
-        Un recorrido por distintos saberes y herramientas
-        para ampliar nuestra comprensión de cada persona.
-      </p>
+        <h2 id="formacion-contenidos-titulo">
+          Un universo de saberes por descubrir.
+        </h2>
+
+        <p id="formacion-contenidos-descripcion">
+          Un recorrido por distintos saberes y herramientas
+          para ampliar nuestra comprensión de cada persona.
+        </p>
+      </div>
+
     </div>
+  </section>
 
-    <div class="cards">
+  <!-- BLOQUE 3: INTEGRAR -->
 
-      <article class="formation-card">
-        <span class="card-number" id="formacion-tarjeta1-numero">01 / YOGA</span>
-        <h3 id="formacion-tarjeta1-titulo">Yogaterapia</h3>
-        <p id="formacion-tarjeta1-texto">
-          El cuerpo, la respiración, las prácticas yóguicas
-          y sus posibilidades de aplicación terapéutica.
+  <section class="formation-story story-three">
+    <div class="formation-story-inner">
+
+      <div class="formation-story-number" aria-hidden="true">03</div>
+
+      <div class="formation-story-copy">
+        <p class="eyebrow" id="formacion-practica-antetitulo">INTEGRAR LO APRENDIDO</p>
+
+        <h2 id="formacion-practica-titulo">
+          Que lo que aprendés empiece a tener sentido.
+        </h2>
+
+        <p id="formacion-practica-texto">
+          Queremos que cada encuentro sea una oportunidad para estudiar,
+          experimentar, compartir preguntas y construir una comprensión propia.
         </p>
-      </article>
+      </div>
 
-      <article class="formation-card">
-        <span class="card-number" id="formacion-tarjeta2-numero">02 / AYURVEDA</span>
-        <h3 id="formacion-tarjeta2-titulo">Ayurveda</h3>
-        <p id="formacion-tarjeta2-texto">
-          Doshas, prakṛti, vikṛti, alimentación, digestión
-          y hábitos cotidianos.
-        </p>
-      </article>
+    </div>
+  </section>
 
-      <article class="formation-card">
-        <span class="card-number" id="formacion-tarjeta3-numero">03 / INTEGRACIÓN</span>
-        <h3 id="formacion-tarjeta3-titulo">Mirada integradora</h3>
-        <p id="formacion-tarjeta3-texto">
-          La observación de cada persona, sus necesidades
-          y sus particularidades.
-        </p>
-      </article>
+  <div class="yam-ornament featured" aria-hidden="true"></div>
 
+  <!-- MÓDULOS -->
+
+  <section class="formation-modules" id="modulos-formacion">
+    <div class="formation-modules-inner">
+
+      <div class="formation-modules-heading">
+        <p class="eyebrow">CONTENIDOS DE LA FORMACIÓN</p>
+        <h2>Un recorrido para explorar.</h2>
+      </div>
+
+      <div class="formation-module-list" id="formacion-modulos-lista">
+
+        <details class="formation-module">
+          <summary>
+            <span class="formation-module-number">01</span>
+            <span>Módulo 01</span>
+          </summary>
+          <div class="formation-module-content" id="formacion-modulo1-contenido"></div>
+        </details>
+
+        <details class="formation-module">
+          <summary>
+            <span class="formation-module-number">02</span>
+            <span>Módulo 02</span>
+          </summary>
+          <div class="formation-module-content" id="formacion-modulo2-contenido"></div>
+        </details>
+
+        <details class="formation-module">
+          <summary>
+            <span class="formation-module-number">03</span>
+            <span>Módulo 03</span>
+          </summary>
+          <div class="formation-module-content" id="formacion-modulo3-contenido"></div>
+        </details>
+
+        <details class="formation-module">
+          <summary>
+            <span class="formation-module-number">04</span>
+            <span>Módulo 04</span>
+          </summary>
+          <div class="formation-module-content" id="formacion-modulo4-contenido"></div>
+        </details>
+
+        <details class="formation-module">
+          <summary>
+            <span class="formation-module-number">05</span>
+            <span>Módulo 05</span>
+          </summary>
+          <div class="formation-module-content" id="formacion-modulo5-contenido"></div>
+        </details>
+
+      </div>
     </div>
   </section>
 
@@ -460,15 +565,13 @@
 
   <section class="section formation-practice">
     <div class="section-heading">
-      <p class="eyebrow" id="formacion-practica-antetitulo">UNA EXPERIENCIA DE APRENDIZAJE</p>
+      <p class="eyebrow" id="formacion-experiencia-antetitulo">UNA EXPERIENCIA DE APRENDIZAJE</p>
 
-      <h2 id="formacion-practica-titulo">
-        Conocimiento para
-        <br>
-        llevar a la práctica.
+      <h2 id="formacion-experiencia-titulo">
+        Aprender también es experimentar.
       </h2>
 
-      <p id="formacion-practica-texto">
+      <p id="formacion-experiencia-texto">
         Queremos que cada encuentro sea una oportunidad para estudiar,
         experimentar, compartir preguntas y construir una comprensión propia.
       </p>
@@ -476,14 +579,6 @@
   </section>
 
   <div class="yam-ornament featured" aria-hidden="true"></div>
-
-  <!-- PREGUNTAS FRECUENTES -->
-
-  <section class="section yam-faq-section" id="preguntas-frecuentes">
-    <div class="yam-faq-inner" id="yam-faq-formacion">
-      <!-- El contenido se carga desde el administrador de YAM -->
-    </div>
-  </section>
 
   <!-- CIERRE -->
 
@@ -537,10 +632,6 @@
       SUPABASE_PUBLISHABLE_KEY
     );
 
-    /*
-      Recupera un contenido.
-      Si no existe o está vacío, conserva el texto original del HTML.
-    */
     function getValue(contents, key) {
       const value = contents[key];
 
@@ -549,9 +640,6 @@
         : null;
     }
 
-    /*
-      Cambia texto simple sin alterar el formato del elemento.
-    */
     function setText(id, value) {
       const element = document.getElementById(id);
 
@@ -560,10 +648,6 @@
       element.textContent = value;
     }
 
-    /*
-      Permite cargar títulos con saltos de línea.
-      En la portada, la última línea conserva el estilo destacado.
-    */
     function setMultiline(id, value, emphasizeLastLine = false) {
       const element = document.getElementById(id);
 
@@ -592,9 +676,6 @@
       });
     }
 
-    /*
-      Cambia el texto de un párrafo y respeta los saltos de línea.
-    */
     function setParagraph(id, value) {
       const element = document.getElementById(id);
 
@@ -604,10 +685,6 @@
       element.style.whiteSpace = "pre-line";
     }
 
-    /*
-      Cambia el texto y el destino de un botón.
-      Si el enlace está vacío, conserva el destino original.
-    */
     function setButton(id, contents, textKey, linkKey) {
       const element = document.getElementById(id);
 
@@ -640,10 +717,6 @@
       }
     }
 
-    /*
-      Aplica una imagen pública guardada en Supabase.
-      Solo acepta direcciones HTTP o HTTPS.
-    */
     function setBackgroundImage(id, value) {
       const element = document.getElementById(id);
 
@@ -666,10 +739,6 @@
       }
     }
 
-    /*
-      LEER CONTENIDOS DE FORMACIÓN
-    */
-
     const { data, error } = await db
       .from("site_content")
       .select("content_key, content_value")
@@ -685,9 +754,7 @@
       contents[item.content_key] = item.content_value;
     });
 
-    /*
-      PORTADA
-    */
+    /* PORTADA */
 
     setText(
       "formacion-portada-antetitulo",
@@ -717,9 +784,7 @@
       getValue(contents, "imagen_portada")
     );
 
-    /*
-      LA PROPUESTA
-    */
+    /* BLOQUE 1 */
 
     setText(
       "formacion-propuesta-antetitulo",
@@ -736,9 +801,7 @@
       getValue(contents, "propuesta_texto")
     );
 
-    /*
-      CONTENIDOS
-    */
+    /* BLOQUE 2 */
 
     setText(
       "formacion-contenidos-antetitulo",
@@ -755,66 +818,7 @@
       getValue(contents, "contenidos_descripcion")
     );
 
-    /*
-      TARJETA 1
-    */
-
-    setText(
-      "formacion-tarjeta1-numero",
-      getValue(contents, "tarjeta1_numero")
-    );
-
-    setText(
-      "formacion-tarjeta1-titulo",
-      getValue(contents, "tarjeta1_titulo")
-    );
-
-    setParagraph(
-      "formacion-tarjeta1-texto",
-      getValue(contents, "tarjeta1_texto")
-    );
-
-    /*
-      TARJETA 2
-    */
-
-    setText(
-      "formacion-tarjeta2-numero",
-      getValue(contents, "tarjeta2_numero")
-    );
-
-    setText(
-      "formacion-tarjeta2-titulo",
-      getValue(contents, "tarjeta2_titulo")
-    );
-
-    setParagraph(
-      "formacion-tarjeta2-texto",
-      getValue(contents, "tarjeta2_texto")
-    );
-
-    /*
-      TARJETA 3
-    */
-
-    setText(
-      "formacion-tarjeta3-numero",
-      getValue(contents, "tarjeta3_numero")
-    );
-
-    setText(
-      "formacion-tarjeta3-titulo",
-      getValue(contents, "tarjeta3_titulo")
-    );
-
-    setParagraph(
-      "formacion-tarjeta3-texto",
-      getValue(contents, "tarjeta3_texto")
-    );
-
-    /*
-      EXPERIENCIA DE APRENDIZAJE
-    */
+    /* BLOQUE 3 */
 
     setText(
       "formacion-practica-antetitulo",
@@ -831,9 +835,7 @@
       getValue(contents, "practica_texto")
     );
 
-    /*
-      CIERRE Y CONSULTAS
-    */
+    /* CIERRE */
 
     setText(
       "formacion-cierre-antetitulo",

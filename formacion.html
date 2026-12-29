@@ -353,26 +353,27 @@
 
   <section class="hero formation-hero">
     <div class="hero-copy">
-      <p class="eyebrow">FORMACIÓN · YAM</p>
+      <p class="eyebrow" id="formacion-portada-antetitulo">FORMACIÓN · YAM</p>
 
-      <h1>
+      <h1 id="formacion-titulo-principal">
         Yogaterapia
         <br>
         <em>y Ayurveda.</em>
       </h1>
 
-      <p>
+      <p id="formacion-subtitulo-principal">
         Una invitación a profundizar en dos grandes tradiciones
         de conocimiento y aprender a integrarlas en la vida cotidiana.
       </p>
 
-      <a class="button" href="#propuesta">
+      <a class="button" id="formacion-boton-portada" href="#propuesta">
         Conocé la formación <span>↘</span>
       </a>
     </div>
 
     <div
       class="hero-image"
+      id="formacion-imagen-portada"
       role="img"
       aria-label="Naturaleza y bienestar"
     ></div>
@@ -386,15 +387,15 @@
 
   <section class="section formation-intro" id="propuesta">
     <div class="section-heading">
-      <p class="eyebrow">LA PROPUESTA</p>
+      <p class="eyebrow" id="formacion-propuesta-antetitulo">LA PROPUESTA</p>
 
-      <h2>
+      <h2 id="formacion-propuesta-titulo">
         Aprender a observar,
         <br>
         comprender y acompañar.
       </h2>
 
-      <p>
+      <p id="formacion-propuesta-texto">
         No hay recetas universales. Cada persona es única, y conocer
         las herramientas del Yoga y del Ayurveda nos permite ampliar
         nuestra mirada sobre el cuerpo, la energía, los hábitos
@@ -409,47 +410,49 @@
 
   <section class="section formation-topics">
     <div class="section-heading">
-      <p class="eyebrow">¿QUÉ VAMOS A EXPLORAR?</p>
+      <p class="eyebrow" id="formacion-contenidos-antetitulo">¿QUÉ VAMOS A EXPLORAR?</p>
 
-      <h2>
+      <h2 id="formacion-contenidos-titulo">
         Dos tradiciones,
         <br>
         una mirada integral.
       </h2>
 
-      <p>
+      <p id="formacion-contenidos-descripcion">
         Un recorrido por distintos saberes y herramientas
         para ampliar nuestra comprensión de cada persona.
       </p>
     </div>
 
     <div class="cards">
+
       <article class="formation-card">
-        <span class="card-number">01 / YOGA</span>
-        <h3>Yogaterapia</h3>
-        <p>
+        <span class="card-number" id="formacion-tarjeta1-numero">01 / YOGA</span>
+        <h3 id="formacion-tarjeta1-titulo">Yogaterapia</h3>
+        <p id="formacion-tarjeta1-texto">
           El cuerpo, la respiración, las prácticas yóguicas
           y sus posibilidades de aplicación terapéutica.
         </p>
       </article>
 
       <article class="formation-card">
-        <span class="card-number">02 / AYURVEDA</span>
-        <h3>Ayurveda</h3>
-        <p>
+        <span class="card-number" id="formacion-tarjeta2-numero">02 / AYURVEDA</span>
+        <h3 id="formacion-tarjeta2-titulo">Ayurveda</h3>
+        <p id="formacion-tarjeta2-texto">
           Doshas, prakṛti, vikṛti, alimentación, digestión
           y hábitos cotidianos.
         </p>
       </article>
 
       <article class="formation-card">
-        <span class="card-number">03 / INTEGRACIÓN</span>
-        <h3>Mirada integradora</h3>
-        <p>
+        <span class="card-number" id="formacion-tarjeta3-numero">03 / INTEGRACIÓN</span>
+        <h3 id="formacion-tarjeta3-titulo">Mirada integradora</h3>
+        <p id="formacion-tarjeta3-texto">
           La observación de cada persona, sus necesidades
           y sus particularidades.
         </p>
       </article>
+
     </div>
   </section>
 
@@ -457,15 +460,15 @@
 
   <section class="section formation-practice">
     <div class="section-heading">
-      <p class="eyebrow">UNA EXPERIENCIA DE APRENDIZAJE</p>
+      <p class="eyebrow" id="formacion-practica-antetitulo">UNA EXPERIENCIA DE APRENDIZAJE</p>
 
-      <h2>
+      <h2 id="formacion-practica-titulo">
         Conocimiento para
         <br>
         llevar a la práctica.
       </h2>
 
-      <p>
+      <p id="formacion-practica-texto">
         Queremos que cada encuentro sea una oportunidad para estudiar,
         experimentar, compartir preguntas y construir una comprensión propia.
       </p>
@@ -486,20 +489,20 @@
 
   <section class="closing section formation-closing">
     <div class="section-heading">
-      <p class="eyebrow">¿TE INTERESA?</p>
+      <p class="eyebrow" id="formacion-cierre-antetitulo">¿TE INTERESA?</p>
 
-      <h2>
+      <h2 id="formacion-cierre-titulo">
         Conocé todos
         <br>
         los detalles.
       </h2>
 
-      <p>
+      <p id="formacion-cierre-texto">
         Escribinos para recibir información sobre contenidos,
         fechas, modalidad e inscripción.
       </p>
 
-      <a class="button" data-whatsapp href="#">
+      <a class="button" id="formacion-cierre-boton" data-whatsapp href="#">
         Consultar por WhatsApp <span>↗</span>
       </a>
     </div>
@@ -507,9 +510,364 @@
 
 </main>
 
+<!-- ARCHIVOS GENERALES DE YAM -->
+
 <script src="assets/header-footer.js"></script>
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
+
+<!-- CONEXIÓN DE CONTENIDOS CON SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+(async function () {
+  "use strict";
+
+  const SUPABASE_URL = "https://rbbesybloysiqggywsvf.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hGd71ydh3OxFVFTct8eXQg_nHSTW2KU";
+
+  try {
+    if (!window.supabase) {
+      throw new Error("No se pudo cargar la conexión con Supabase.");
+    }
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    /*
+      Recupera un contenido.
+      Si no existe o está vacío, conserva el texto original del HTML.
+    */
+    function getValue(contents, key) {
+      const value = contents[key];
+
+      return typeof value === "string" && value.trim() !== ""
+        ? value
+        : null;
+    }
+
+    /*
+      Cambia texto simple sin alterar el formato del elemento.
+    */
+    function setText(id, value) {
+      const element = document.getElementById(id);
+
+      if (!element || value === null) return;
+
+      element.textContent = value;
+    }
+
+    /*
+      Permite cargar títulos con saltos de línea.
+      En la portada, la última línea conserva el estilo destacado.
+    */
+    function setMultiline(id, value, emphasizeLastLine = false) {
+      const element = document.getElementById(id);
+
+      if (!element || value === null) return;
+
+      const lines = value.split(/\r?\n/);
+
+      element.replaceChildren();
+
+      lines.forEach((line, index) => {
+        if (index > 0) {
+          element.appendChild(document.createElement("br"));
+        }
+
+        if (
+          emphasizeLastLine &&
+          index === lines.length - 1 &&
+          lines.length > 1
+        ) {
+          const emphasis = document.createElement("em");
+          emphasis.textContent = line;
+          element.appendChild(emphasis);
+        } else {
+          element.appendChild(document.createTextNode(line));
+        }
+      });
+    }
+
+    /*
+      Cambia el texto de un párrafo y respeta los saltos de línea.
+    */
+    function setParagraph(id, value) {
+      const element = document.getElementById(id);
+
+      if (!element || value === null) return;
+
+      element.textContent = value;
+      element.style.whiteSpace = "pre-line";
+    }
+
+    /*
+      Cambia el texto y el destino de un botón.
+      Si el enlace está vacío, conserva el destino original.
+    */
+    function setButton(id, contents, textKey, linkKey) {
+      const element = document.getElementById(id);
+
+      if (!element) return;
+
+      const buttonText = getValue(contents, textKey);
+      const buttonLink = getValue(contents, linkKey);
+
+      if (buttonText !== null) {
+        const icon = element.querySelector("span");
+
+        if (icon) {
+          Array.from(element.childNodes).forEach(node => {
+            if (node.nodeType === Node.TEXT_NODE) {
+              node.remove();
+            }
+          });
+
+          element.insertBefore(
+            document.createTextNode(buttonText + " "),
+            icon
+          );
+        } else {
+          element.textContent = buttonText;
+        }
+      }
+
+      if (buttonLink !== null) {
+        element.setAttribute("href", buttonLink);
+      }
+    }
+
+    /*
+      Aplica una imagen pública guardada en Supabase.
+      Solo acepta direcciones HTTP o HTTPS.
+    */
+    function setBackgroundImage(id, value) {
+      const element = document.getElementById(id);
+
+      if (!element || value === null) return;
+
+      try {
+        const url = new URL(value);
+
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
+          return;
+        }
+
+        element.style.backgroundImage = 'url("' + url.href + '")';
+        element.style.backgroundSize = "cover";
+        element.style.backgroundPosition = "center";
+        element.style.backgroundRepeat = "no-repeat";
+
+      } catch (error) {
+        console.warn("Dirección de imagen no válida:", value);
+      }
+    }
+
+    /*
+      LEER CONTENIDOS DE FORMACIÓN
+    */
+
+    const { data, error } = await db
+      .from("site_content")
+      .select("content_key, content_value")
+      .eq("section", "formacion");
+
+    if (error) {
+      throw error;
+    }
+
+    const contents = {};
+
+    (data || []).forEach(item => {
+      contents[item.content_key] = item.content_value;
+    });
+
+    /*
+      PORTADA
+    */
+
+    setText(
+      "formacion-portada-antetitulo",
+      getValue(contents, "portada_antetitulo")
+    );
+
+    setMultiline(
+      "formacion-titulo-principal",
+      getValue(contents, "titulo_principal"),
+      true
+    );
+
+    setParagraph(
+      "formacion-subtitulo-principal",
+      getValue(contents, "subtitulo_principal")
+    );
+
+    setButton(
+      "formacion-boton-portada",
+      contents,
+      "boton_portada_texto",
+      "boton_portada_enlace"
+    );
+
+    setBackgroundImage(
+      "formacion-imagen-portada",
+      getValue(contents, "imagen_portada")
+    );
+
+    /*
+      LA PROPUESTA
+    */
+
+    setText(
+      "formacion-propuesta-antetitulo",
+      getValue(contents, "propuesta_antetitulo")
+    );
+
+    setMultiline(
+      "formacion-propuesta-titulo",
+      getValue(contents, "propuesta_titulo")
+    );
+
+    setParagraph(
+      "formacion-propuesta-texto",
+      getValue(contents, "propuesta_texto")
+    );
+
+    /*
+      CONTENIDOS
+    */
+
+    setText(
+      "formacion-contenidos-antetitulo",
+      getValue(contents, "contenidos_antetitulo")
+    );
+
+    setMultiline(
+      "formacion-contenidos-titulo",
+      getValue(contents, "contenidos_titulo")
+    );
+
+    setParagraph(
+      "formacion-contenidos-descripcion",
+      getValue(contents, "contenidos_descripcion")
+    );
+
+    /*
+      TARJETA 1
+    */
+
+    setText(
+      "formacion-tarjeta1-numero",
+      getValue(contents, "tarjeta1_numero")
+    );
+
+    setText(
+      "formacion-tarjeta1-titulo",
+      getValue(contents, "tarjeta1_titulo")
+    );
+
+    setParagraph(
+      "formacion-tarjeta1-texto",
+      getValue(contents, "tarjeta1_texto")
+    );
+
+    /*
+      TARJETA 2
+    */
+
+    setText(
+      "formacion-tarjeta2-numero",
+      getValue(contents, "tarjeta2_numero")
+    );
+
+    setText(
+      "formacion-tarjeta2-titulo",
+      getValue(contents, "tarjeta2_titulo")
+    );
+
+    setParagraph(
+      "formacion-tarjeta2-texto",
+      getValue(contents, "tarjeta2_texto")
+    );
+
+    /*
+      TARJETA 3
+    */
+
+    setText(
+      "formacion-tarjeta3-numero",
+      getValue(contents, "tarjeta3_numero")
+    );
+
+    setText(
+      "formacion-tarjeta3-titulo",
+      getValue(contents, "tarjeta3_titulo")
+    );
+
+    setParagraph(
+      "formacion-tarjeta3-texto",
+      getValue(contents, "tarjeta3_texto")
+    );
+
+    /*
+      EXPERIENCIA DE APRENDIZAJE
+    */
+
+    setText(
+      "formacion-practica-antetitulo",
+      getValue(contents, "practica_antetitulo")
+    );
+
+    setMultiline(
+      "formacion-practica-titulo",
+      getValue(contents, "practica_titulo")
+    );
+
+    setParagraph(
+      "formacion-practica-texto",
+      getValue(contents, "practica_texto")
+    );
+
+    /*
+      CIERRE Y CONSULTAS
+    */
+
+    setText(
+      "formacion-cierre-antetitulo",
+      getValue(contents, "cierre_antetitulo")
+    );
+
+    setMultiline(
+      "formacion-cierre-titulo",
+      getValue(contents, "cierre_titulo")
+    );
+
+    setParagraph(
+      "formacion-cierre-texto",
+      getValue(contents, "cierre_texto")
+    );
+
+    setButton(
+      "formacion-cierre-boton",
+      contents,
+      "cierre_boton_texto",
+      "cierre_boton_enlace"
+    );
+
+    console.info("Formación YAM: contenidos cargados correctamente.");
+
+  } catch (error) {
+    console.error(
+      "No se pudieron cargar los contenidos de Formación:",
+      error.message || error
+    );
+  }
+
+})();
+</script>
 
 </body>
 </html>

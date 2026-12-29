@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Formación en Yogaterapia y Ayurveda | YAM</title>
   <meta name="description" content="Formación en Yogaterapia y Ayurveda. Un recorrido para aprender, experimentar e integrar herramientas de ambas tradiciones.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
@@ -19,16 +20,48 @@
       --formation-line: rgba(49,95,120,.22);
     }
 
-    body.formation-page { background:var(--formation-deep); color:var(--formation-cream); }
-    .formation-page .formation-hero { background:var(--formation-deep); color:var(--formation-cream); }
+    body.formation-page {
+      background:var(--formation-deep);
+      color:var(--formation-cream);
+    }
+
+    .formation-page .formation-hero {
+      background:var(--formation-deep);
+      color:var(--formation-cream);
+    }
+
     .formation-page .formation-hero .eyebrow,
     .formation-page .formation-hero h1,
-    .formation-page .formation-hero .hero-copy > p:not(.eyebrow) { color:var(--formation-cream); }
-    .formation-page .formation-hero h1 em { color:var(--formation-orange); font-style:normal; }
-    .formation-page .formation-hero .hero-copy > p:not(.eyebrow) { max-width:540px; line-height:1.8; }
-    .formation-page .formation-hero .hero-image { border:1px solid rgba(243,235,221,.35); box-shadow:none; }
-    .formation-page .button { background:var(--formation-orange)!important; color:var(--formation-cream)!important; border:1px solid var(--formation-orange)!important; }
-    .formation-page .button:hover { background:var(--formation-medium)!important; border-color:var(--formation-medium)!important; color:var(--formation-cream)!important; }
+    .formation-page .formation-hero .hero-copy > p:not(.eyebrow) {
+      color:var(--formation-cream);
+    }
+
+    .formation-page .formation-hero h1 em {
+      color:var(--formation-orange);
+      font-style:normal;
+    }
+
+    .formation-page .formation-hero .hero-copy > p:not(.eyebrow) {
+      max-width:540px;
+      line-height:1.8;
+    }
+
+    .formation-page .formation-hero .hero-image {
+      border:1px solid rgba(243,235,221,.35);
+      box-shadow:none;
+    }
+
+    .formation-page .button {
+      background:var(--formation-orange)!important;
+      color:var(--formation-cream)!important;
+      border:1px solid var(--formation-orange)!important;
+    }
+
+    .formation-page .button:hover {
+      background:var(--formation-medium)!important;
+      border-color:var(--formation-medium)!important;
+      color:var(--formation-cream)!important;
+    }
 
     .formation-page .yam-ornament {
       width:100%;
@@ -40,7 +73,12 @@
       background-size:auto 42px;
     }
 
-    .formation-page .yam-ornament.featured { height:64px; background-size:auto 64px; }
+    .formation-page .yam-ornament.featured {
+      height:64px;
+      background-size:auto 64px;
+    }
+
+    /* BLOQUES DE CONTENIDO */
 
     .formation-story {
       padding:105px 8%;
@@ -88,9 +126,25 @@
       white-space:pre-line;
     }
 
+    /* BLOQUE 1: TEXTO + DOS FOTOS */
+
     .formation-story.story-one {
       background:var(--formation-medium);
       color:var(--formation-cream);
+      overflow:hidden;
+    }
+
+    .formation-story.story-one .formation-story-inner {
+      max-width:1120px;
+      display:grid;
+      grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);
+      align-items:center;
+      gap:7%;
+    }
+
+    .formation-story.story-one .formation-story-copy {
+      position:relative;
+      z-index:2;
     }
 
     .formation-story.story-one .eyebrow {
@@ -98,32 +152,18 @@
       opacity:.8;
     }
 
-    .formation-story.story-one h2 { max-width:760px; }
-
-    .formation-story.story-two {
-      background:var(--formation-cream);
-      color:var(--formation-deep);
-      padding-top:112px;
-      padding-bottom:112px;
-      overflow:hidden;
+    .formation-story.story-one h2 {
+      max-width:620px;
     }
 
-    .formation-story.story-two .formation-story-inner {
-      max-width:1120px;
-      display:grid;
-      grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);
-      align-items:center;
-      gap:7%;
-      text-align:left;
+    .formation-story.story-one p:not(.eyebrow) {
+      max-width:590px;
     }
-
-    .formation-story-copy { position:relative; z-index:2; }
-    .formation-story.story-two h2 { max-width:620px; }
-    .formation-story.story-two p:not(.eyebrow) { max-width:590px; margin:0; }
 
     .formation-photo-composition {
       position:relative;
       min-height:510px;
+      width:100%;
     }
 
     .formation-photo {
@@ -150,6 +190,7 @@
       bottom:0;
       border:10px solid var(--formation-orange);
       box-shadow:0 18px 45px rgba(35,57,67,.16);
+      z-index:2;
     }
 
     .formation-photo-placeholder {
@@ -165,6 +206,29 @@
       background-image:linear-gradient(135deg,rgba(49,95,120,.08),rgba(217,119,50,.12));
     }
 
+    /* BLOQUE 2: TEXTO */
+
+    .formation-story.story-two {
+      background:var(--formation-cream);
+      color:var(--formation-deep);
+      padding-top:112px;
+      padding-bottom:112px;
+    }
+
+    .formation-story.story-two .formation-story-inner {
+      max-width:1050px;
+    }
+
+    .formation-story.story-two h2 {
+      max-width:760px;
+    }
+
+    .formation-story.story-two p:not(.eyebrow) {
+      max-width:720px;
+    }
+
+    /* BLOQUE 3 */
+
     .formation-story.story-three {
       background:var(--formation-deep);
       color:var(--formation-cream);
@@ -175,7 +239,11 @@
       text-align:center;
     }
 
-    .formation-story.story-three p:not(.eyebrow) { margin:0 auto; }
+    .formation-story.story-three p:not(.eyebrow) {
+      margin:0 auto;
+    }
+
+    /* MÓDULOS */
 
     .formation-modules {
       background:var(--formation-cream);
@@ -183,7 +251,10 @@
       padding:100px 7%;
     }
 
-    .formation-modules-inner { max-width:920px; margin:0 auto; }
+    .formation-modules-inner {
+      max-width:920px;
+      margin:0 auto;
+    }
 
     .formation-section-heading {
       text-align:center;
@@ -191,7 +262,9 @@
       margin:0 auto 55px;
     }
 
-    .formation-section-heading h2 { color:var(--formation-deep); }
+    .formation-section-heading h2 {
+      color:var(--formation-deep);
+    }
 
     .formation-section-heading p:not(.eyebrow) {
       line-height:1.8;
@@ -201,8 +274,13 @@
       white-space:pre-line;
     }
 
-    .formation-accordion { border-top:1px solid var(--formation-line); }
-    .formation-module { border-bottom:1px solid var(--formation-line); }
+    .formation-accordion {
+      border-top:1px solid var(--formation-line);
+    }
+
+    .formation-module {
+      border-bottom:1px solid var(--formation-line);
+    }
 
     .formation-module summary {
       cursor:pointer;
@@ -218,7 +296,9 @@
       min-height:78px;
     }
 
-    .formation-module summary::-webkit-details-marker { display:none; }
+    .formation-module summary::-webkit-details-marker {
+      display:none;
+    }
 
     .formation-module-number {
       color:var(--formation-orange);
@@ -228,7 +308,9 @@
       flex-shrink:0;
     }
 
-    .formation-module-title { flex:1; }
+    .formation-module-title {
+      flex:1;
+    }
 
     .formation-module summary::after {
       content:"+";
@@ -241,7 +323,9 @@
       color:var(--formation-orange);
     }
 
-    .formation-module[open] summary::after { content:"−"; }
+    .formation-module[open] summary::after {
+      content:"−";
+    }
 
     .formation-module-content {
       padding:0 45px 28px 55px;
@@ -261,15 +345,27 @@
       border-bottom:1px solid var(--formation-line);
     }
 
+    /* QUÉ TE VAS A LLEVAR */
+
     .formation-takeaway {
       background:var(--formation-deep);
       color:var(--formation-cream);
       padding:100px 7%;
     }
 
-    .formation-takeaway-inner { max-width:1050px; margin:0 auto; }
-    .formation-takeaway-heading { max-width:750px; margin-bottom:55px; }
-    .formation-takeaway h2 { color:var(--formation-cream); }
+    .formation-takeaway-inner {
+      max-width:1050px;
+      margin:0 auto;
+    }
+
+    .formation-takeaway-heading {
+      max-width:750px;
+      margin-bottom:55px;
+    }
+
+    .formation-takeaway h2 {
+      color:var(--formation-cream);
+    }
 
     .formation-takeaway-intro {
       font-size:16px;
@@ -300,7 +396,13 @@
       padding-top:3px;
     }
 
-    .formation-takeaway-item p { margin:0; line-height:1.7; font-size:15px; }
+    .formation-takeaway-item p {
+      margin:0;
+      line-height:1.7;
+      font-size:15px;
+    }
+
+    /* CURSADA */
 
     .formation-course {
       background:var(--formation-medium);
@@ -308,8 +410,14 @@
       padding:100px 7%;
     }
 
-    .formation-course-inner { max-width:1050px; margin:0 auto; }
-    .formation-course h2 { color:var(--formation-cream); }
+    .formation-course-inner {
+      max-width:1050px;
+      margin:0 auto;
+    }
+
+    .formation-course h2 {
+      color:var(--formation-cream);
+    }
 
     .formation-course-intro {
       max-width:700px;
@@ -356,14 +464,22 @@
       white-space:pre-line;
     }
 
+    /* EVALUACIONES */
+
     .formation-requirements {
       background:var(--formation-cream);
       color:var(--formation-deep);
       padding:90px 7%;
     }
 
-    .formation-requirements-inner { max-width:900px; margin:0 auto; }
-    .formation-requirements h2 { color:var(--formation-deep); }
+    .formation-requirements-inner {
+      max-width:900px;
+      margin:0 auto;
+    }
+
+    .formation-requirements h2 {
+      color:var(--formation-deep);
+    }
 
     .formation-requirements p:not(.eyebrow) {
       line-height:1.85;
@@ -371,15 +487,27 @@
       white-space:pre-line;
     }
 
+    /* INVERSIÓN */
+
     .formation-investment {
       background:var(--formation-cream);
       color:var(--formation-deep);
       padding:95px 7%;
     }
 
-    .formation-investment-inner { max-width:920px; margin:0 auto; }
-    .formation-investment-heading { max-width:680px; margin-bottom:38px; }
-    .formation-investment h2 { color:var(--formation-deep); }
+    .formation-investment-inner {
+      max-width:920px;
+      margin:0 auto;
+    }
+
+    .formation-investment-heading {
+      max-width:680px;
+      margin-bottom:38px;
+    }
+
+    .formation-investment h2 {
+      color:var(--formation-deep);
+    }
 
     .formation-investment-grid {
       display:grid;
@@ -399,7 +527,11 @@
       color:var(--formation-deep);
     }
 
-    .formation-investment-item p { margin:0; font-size:14px; line-height:1.6; }
+    .formation-investment-item p {
+      margin:0;
+      font-size:14px;
+      line-height:1.6;
+    }
 
     .formation-investment-item .investment-price {
       display:block;
@@ -408,7 +540,11 @@
       color:var(--formation-orange);
     }
 
-    .formation-investment-item.is-empty { display:none; }
+    .formation-investment-item.is-empty {
+      display:none;
+    }
+
+    /* CIERRE */
 
     .formation-page .formation-closing {
       background:var(--formation-deep);
@@ -417,8 +553,14 @@
       padding:100px 7%;
     }
 
-    .formation-closing-inner { max-width:760px; margin:0 auto; }
-    .formation-closing h2 { color:var(--formation-cream); }
+    .formation-closing-inner {
+      max-width:760px;
+      margin:0 auto;
+    }
+
+    .formation-closing h2 {
+      color:var(--formation-cream);
+    }
 
     .formation-closing p:not(.eyebrow) {
       max-width:570px;
@@ -427,34 +569,99 @@
       white-space:pre-line;
     }
 
+    /* RESPONSIVE */
+
     @media (max-width:850px) {
-      .formation-story.story-two .formation-story-inner { grid-template-columns:1fr; gap:42px; }
-      .formation-photo-composition { max-width:600px; width:100%; margin:0 auto; min-height:470px; }
-      .formation-photo-main { height:390px; }
-      .formation-photo-secondary { height:225px; }
+      .formation-story.story-one .formation-story-inner {
+        grid-template-columns:1fr;
+        gap:42px;
+      }
+
+      .formation-photo-composition {
+        max-width:600px;
+        width:100%;
+        margin:0 auto;
+        min-height:470px;
+      }
+
+      .formation-photo-main {
+        height:390px;
+      }
+
+      .formation-photo-secondary {
+        height:225px;
+      }
     }
 
     @media (max-width:750px) {
-      .formation-story,.formation-story.story-two { padding:75px 7%; }
-      .formation-takeaway-list,.formation-course-grid,.formation-investment-grid { grid-template-columns:1fr; }
-      .formation-modules,.formation-takeaway,.formation-course,.formation-requirements,.formation-investment { padding:75px 7%; }
-      .formation-module summary { font-size:16px; gap:14px; padding:22px 40px 22px 2px; }
-      .formation-module-content { padding-left:38px; padding-right:8px; }
+      .formation-story,
+      .formation-story.story-two {
+        padding:75px 7%;
+      }
+
+      .formation-takeaway-list,
+      .formation-course-grid,
+      .formation-investment-grid {
+        grid-template-columns:1fr;
+      }
+
+      .formation-modules,
+      .formation-takeaway,
+      .formation-course,
+      .formation-requirements,
+      .formation-investment {
+        padding:75px 7%;
+      }
+
+      .formation-module summary {
+        font-size:16px;
+        gap:14px;
+        padding:22px 40px 22px 2px;
+      }
+
+      .formation-module-content {
+        padding-left:38px;
+        padding-right:8px;
+      }
     }
 
     @media (max-width:600px) {
-      .formation-page .yam-ornament { height:30px; background-size:auto 30px; }
-      .formation-page .yam-ornament.featured { height:46px; background-size:auto 46px; }
-      .formation-course-card { padding:24px; }
-      .formation-photo-composition { min-height:370px; }
-      .formation-photo-main { width:82%; height:300px; }
-      .formation-photo-secondary { width:58%; height:175px; border-width:7px; }
+      .formation-page .yam-ornament {
+        height:30px;
+        background-size:auto 30px;
+      }
+
+      .formation-page .yam-ornament.featured {
+        height:46px;
+        background-size:auto 46px;
+      }
+
+      .formation-course-card {
+        padding:24px;
+      }
+
+      .formation-photo-composition {
+        min-height:370px;
+      }
+
+      .formation-photo-main {
+        width:82%;
+        height:300px;
+      }
+
+      .formation-photo-secondary {
+        width:58%;
+        height:175px;
+        border-width:7px;
+      }
     }
   </style>
 </head>
 
 <body class="formation-page">
 <main>
+
+  <!-- PORTADA -->
 
   <section class="hero formation-hero">
     <div class="hero-copy">
@@ -463,34 +670,54 @@
       <p id="formacion-subtitulo-principal">Una invitación a profundizar en dos grandes tradiciones de conocimiento y aprender a integrarlas en la vida cotidiana.</p>
       <a class="button" id="formacion-boton-portada" href="#propuesta">Conocé la formación <span>↘</span></a>
     </div>
+
     <div class="hero-image" id="formacion-imagen-portada" role="img" aria-label="Naturaleza y bienestar"></div>
     <span class="hero-mark">YAMI & YAMI · FORMACIÓN</span>
   </section>
 
   <div class="yam-ornament" aria-hidden="true"></div>
 
+  <!-- BLOQUE 1: TEXTO + DOS FOTOS SUPERPUESTAS -->
+
   <section class="formation-story story-one" id="propuesta">
     <div class="formation-story-inner">
-      <p class="eyebrow" id="formacion-bloque1-antetitulo">UNA MIRADA DIFERENTE</p>
-      <h2 id="formacion-bloque1-titulo">¿Dos personas, un mismo diagnóstico? ¿Necesitan necesariamente lo mismo?</h2>
-      <p id="formacion-bloque1-texto">No hay dos cuerpos iguales, ni dos historias iguales. Aprender a observar y comprender a cada persona nos invita a ir más allá de las respuestas automáticas y las recetas universales.</p>
-    </div>
-  </section>
 
-  <section class="formation-story story-two">
-    <div class="formation-story-inner">
       <div class="formation-story-copy">
-        <p class="eyebrow" id="formacion-bloque2-antetitulo">DOS TRADICIONES, MUCHO POR DESCUBRIR</p>
-        <h2 id="formacion-bloque2-titulo">Un universo de saberes para explorar.</h2>
-        <p id="formacion-bloque2-texto">Yoga y Ayurveda nos acercan conocimientos, prácticas y herramientas que podemos estudiar, experimentar y relacionar con una mirada integral.</p>
+        <p class="eyebrow" id="formacion-bloque1-antetitulo">UNA MIRADA DIFERENTE</p>
+        <h2 id="formacion-bloque1-titulo">¿Dos personas, un mismo diagnóstico? ¿Necesitan necesariamente lo mismo?</h2>
+        <p id="formacion-bloque1-texto">No hay dos cuerpos iguales, ni dos historias iguales. Aprender a observar y comprender a cada persona nos invita a ir más allá de las respuestas automáticas y las recetas universales.</p>
       </div>
 
       <div class="formation-photo-composition" aria-label="Imágenes de la formación">
-        <div class="formation-photo formation-photo-main formation-photo-placeholder" id="formacion-imagen-bloque2-principal" role="img" aria-label="Imagen principal de la propuesta">IMAGEN PRINCIPAL</div>
-        <div class="formation-photo formation-photo-secondary formation-photo-placeholder" id="formacion-imagen-bloque2-secundaria" role="img" aria-label="Segunda imagen de la propuesta">SEGUNDA IMAGEN</div>
+        <div
+          class="formation-photo formation-photo-main formation-photo-placeholder"
+          id="formacion-imagen-bloque1-principal"
+          role="img"
+          aria-label="Imagen principal de la propuesta"
+        >IMAGEN PRINCIPAL</div>
+
+        <div
+          class="formation-photo formation-photo-secondary formation-photo-placeholder"
+          id="formacion-imagen-bloque1-secundaria"
+          role="img"
+          aria-label="Segunda imagen de la propuesta"
+        >SEGUNDA IMAGEN</div>
       </div>
+
     </div>
   </section>
+
+  <!-- BLOQUE 2: TEXTO -->
+
+  <section class="formation-story story-two">
+    <div class="formation-story-inner">
+      <p class="eyebrow" id="formacion-bloque2-antetitulo">DOS TRADICIONES, MUCHO POR DESCUBRIR</p>
+      <h2 id="formacion-bloque2-titulo">Un universo de saberes para explorar.</h2>
+      <p id="formacion-bloque2-texto">Yoga y Ayurveda nos acercan conocimientos, prácticas y herramientas que podemos estudiar, experimentar y relacionar con una mirada integral.</p>
+    </div>
+  </section>
+
+  <!-- BLOQUE 3 -->
 
   <section class="formation-story story-three">
     <div class="formation-story-inner">
@@ -502,21 +729,27 @@
 
   <div class="yam-ornament" aria-hidden="true"></div>
 
+  <!-- MÓDULOS DINÁMICOS -->
+
   <section class="formation-modules">
     <div class="formation-modules-inner">
+
       <div class="formation-section-heading">
         <p class="eyebrow" id="formacion-modulos-antetitulo">EL RECORRIDO</p>
         <h2 id="formacion-modulos-titulo">¿Qué vamos a estudiar?</h2>
         <p id="formacion-modulos-intro"></p>
       </div>
 
-      <!-- Los módulos se generan dinámicamente desde Supabase -->
       <div class="formation-accordion" id="formacion-modulos-lista"></div>
+
     </div>
   </section>
 
+  <!-- QUÉ TE VAS A LLEVAR -->
+
   <section class="formation-takeaway">
     <div class="formation-takeaway-inner">
+
       <div class="formation-takeaway-heading">
         <p class="eyebrow" id="formacion-llevar-antetitulo">AL FINAL DEL RECORRIDO</p>
         <h2 id="formacion-llevar-titulo">¿Qué te vas a llevar?</h2>
@@ -529,16 +762,21 @@
         <div class="formation-takeaway-item"><span>03</span><p id="formacion-llevar3">Recursos para observar y comprender particularidades.</p></div>
         <div class="formation-takeaway-item"><span>04</span><p id="formacion-llevar4">Criterio para adaptar y planificar propuestas.</p></div>
       </div>
+
     </div>
   </section>
 
+  <!-- CÓMO SE CURSA -->
+
   <section class="formation-course">
     <div class="formation-course-inner">
+
       <p class="eyebrow" id="formacion-cursada-antetitulo">LA EXPERIENCIA</p>
       <h2 id="formacion-cursada-titulo">¿Cómo se cursa?</h2>
       <p class="formation-course-intro" id="formacion-cursada-intro">Una experiencia que combina encuentros virtuales, encuentros presenciales con posibilidad de conexión online, práctica personal y espacios de integración.</p>
 
       <div class="formation-course-grid">
+
         <article class="formation-course-card">
           <span class="course-label">01 / ENCUENTROS VIRTUALES</span>
           <h3 id="formacion-curso-virtual-titulo">Clases por Zoom</h3>
@@ -562,9 +800,12 @@
           <h3 id="formacion-curso-campus-titulo">Material y grabaciones</h3>
           <p id="formacion-curso-campus-texto">Las clases quedan grabadas y disponibles en el campus virtual, junto con el material de estudio y las actividades.</p>
         </article>
+
       </div>
     </div>
   </section>
+
+  <!-- EVALUACIONES -->
 
   <section class="formation-requirements">
     <div class="formation-requirements-inner">
@@ -574,8 +815,11 @@
     </div>
   </section>
 
+  <!-- INVERSIÓN -->
+
   <section class="formation-investment" id="inversion">
     <div class="formation-investment-inner">
+
       <div class="formation-investment-heading">
         <p class="eyebrow" id="formacion-inversion-antetitulo">INVERSIÓN</p>
         <h2 id="formacion-inversion-titulo">Aranceles y formas de pago</h2>
@@ -583,6 +827,7 @@
       </div>
 
       <div class="formation-investment-grid">
+
         <article class="formation-investment-item is-empty" id="formacion-inversion-matricula">
           <h3 id="formacion-matricula-titulo">Matrícula</h3>
           <p id="formacion-matricula-detalle"></p>
@@ -606,6 +851,7 @@
           <p id="formacion-otro-detalle"></p>
           <span class="investment-price" id="formacion-otro-precio"></span>
         </article>
+
       </div>
     </div>
   </section>
@@ -615,6 +861,8 @@
   <section id="formacion-reviews" class="yam-reviews" data-review-theme="formation" hidden></section>
 
   <div class="yam-ornament featured" aria-hidden="true"></div>
+
+  <!-- CIERRE -->
 
   <section class="formation-closing section">
     <div class="formation-closing-inner">
@@ -640,7 +888,9 @@
   const SUPABASE_KEY = "sb_publishable_hGd71ydh3OxFVFTct8eXQg_nHSTW2KU";
 
   try {
-    if (!window.supabase) throw new Error("No se pudo cargar Supabase.");
+    if (!window.supabase) {
+      throw new Error("No se pudo cargar Supabase.");
+    }
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -651,12 +901,15 @@
 
     function setText(id, value) {
       const el = document.getElementById(id);
-      if (el && value !== null) el.textContent = value;
+      if (el && value !== null) {
+        el.textContent = value;
+      }
     }
 
     function setParagraph(id, value) {
       const el = document.getElementById(id);
       if (!el || value === null) return;
+
       el.textContent = value;
       el.style.whiteSpace = "pre-line";
     }
@@ -669,7 +922,9 @@
       el.replaceChildren();
 
       lines.forEach((line, index) => {
-        if (index > 0) el.appendChild(document.createElement("br"));
+        if (index > 0) {
+          el.appendChild(document.createElement("br"));
+        }
 
         if (emphasizeLastLine && index === lines.length - 1 && lines.length > 1) {
           const em = document.createElement("em");
@@ -693,15 +948,20 @@
 
         if (icon) {
           Array.from(el.childNodes).forEach(node => {
-            if (node.nodeType === Node.TEXT_NODE) node.remove();
+            if (node.nodeType === Node.TEXT_NODE) {
+              node.remove();
+            }
           });
+
           el.insertBefore(document.createTextNode(text + " "), icon);
         } else {
           el.textContent = text;
         }
       }
 
-      if (link !== null) el.setAttribute("href", link);
+      if (link !== null) {
+        el.setAttribute("href", link);
+      }
     }
 
     function setBackgroundImage(id, value) {
@@ -710,6 +970,7 @@
 
       try {
         const url = new URL(value);
+
         if (!["http:", "https:"].includes(url.protocol)) return;
 
         el.style.backgroundImage = 'url("' + url.href + '")';
@@ -718,22 +979,17 @@
         el.style.backgroundRepeat = "no-repeat";
         el.classList.remove("formation-photo-placeholder");
         el.textContent = "";
+
       } catch (error) {
         console.warn("Imagen no válida:", value);
       }
     }
 
-    /*
-      MÓDULOS DINÁMICOS
-
-      Cada módulo tiene:
-      - numero
-      - titulo
-      - texto
-
-      Se leen desde modulos_items, que guarda el Admin.
-      Si todavía no existe esa clave, se buscan los datos antiguos.
-    */
+    /* ----------------------------------------
+       MÓDULOS DINÁMICOS
+       Lee modulos_items desde el Admin.
+       Cada módulo contiene numero, titulo y texto.
+    ---------------------------------------- */
 
     function getModules(contents) {
       const dynamicValue = contents.modulos_items;
@@ -763,7 +1019,7 @@
         }
       }
 
-      /* Compatibilidad con las tarjetas 1, 2 y 3 del Admin */
+      /* Compatibilidad con las tarjetas antiguas 1, 2 y 3 */
       const legacyModules = [];
 
       for (let i = 1; i <= 3; i++) {
@@ -776,16 +1032,18 @@
         }
       }
 
-      if (legacyModules.length) return legacyModules;
+      if (legacyModules.length) {
+        return legacyModules;
+      }
 
-      /* Compatibilidad con la versión anterior de la página */
+      /* Compatibilidad con la versión anterior de cinco módulos */
       for (let i = 1; i <= 5; i++) {
         const titulo = contents["modulo" + i + "_titulo"] || "";
         const texto = contents["modulo" + i + "_contenido"] || "";
 
         if (titulo || texto) {
           legacyModules.push({
-            numero: String(i).padStart(2, "0"),
+            numero:String(i).padStart(2, "0"),
             titulo,
             texto
           });
@@ -817,11 +1075,15 @@
 
         const number = document.createElement("span");
         number.className = "formation-module-number";
-        number.textContent = String(module.numero || "").trim() || String(index + 1).padStart(2, "0");
+        number.textContent =
+          String(module.numero || "").trim() ||
+          String(index + 1).padStart(2, "0");
 
         const title = document.createElement("span");
         title.className = "formation-module-title";
-        title.textContent = String(module.titulo || "").trim() || "Módulo " + (index + 1);
+        title.textContent =
+          String(module.titulo || "").trim() ||
+          "Módulo " + (index + 1);
 
         const content = document.createElement("div");
         content.className = "formation-module-content";
@@ -833,6 +1095,8 @@
       });
     }
 
+    /* CARGA DE CONTENIDOS */
+
     const { data, error } = await db
       .from("site_content")
       .select("content_key, content_value")
@@ -841,77 +1105,186 @@
     if (error) throw error;
 
     const contents = {};
+
     (data || []).forEach(item => {
       contents[item.content_key] = item.content_value;
     });
 
     /* PORTADA */
 
-    setText("formacion-portada-antetitulo", getValue(contents, "portada_antetitulo"));
-    setMultiline("formacion-titulo-principal", getValue(contents, "titulo_principal"), true);
-    setParagraph("formacion-subtitulo-principal", getValue(contents, "subtitulo_principal"));
-    setButton("formacion-boton-portada", contents, "boton_portada_texto", "boton_portada_enlace");
-    setBackgroundImage("formacion-imagen-portada", getValue(contents, "imagen_portada"));
+    setText(
+      "formacion-portada-antetitulo",
+      getValue(contents, "portada_antetitulo")
+    );
 
-    /* BLOQUES */
+    setMultiline(
+      "formacion-titulo-principal",
+      getValue(contents, "titulo_principal"),
+      true
+    );
+
+    setParagraph(
+      "formacion-subtitulo-principal",
+      getValue(contents, "subtitulo_principal")
+    );
+
+    setButton(
+      "formacion-boton-portada",
+      contents,
+      "boton_portada_texto",
+      "boton_portada_enlace"
+    );
+
+    setBackgroundImage(
+      "formacion-imagen-portada",
+      getValue(contents, "imagen_portada")
+    );
+
+    /* BLOQUES DE TEXTO */
 
     for (let i = 1; i <= 3; i++) {
-      setText(`formacion-bloque${i}-antetitulo`, getValue(contents, `bloque${i}_antetitulo`));
-      setMultiline(`formacion-bloque${i}-titulo`, getValue(contents, `bloque${i}_titulo`));
-      setParagraph(`formacion-bloque${i}-texto`, getValue(contents, `bloque${i}_texto`));
+      setText(
+        `formacion-bloque${i}-antetitulo`,
+        getValue(contents, `bloque${i}_antetitulo`)
+      );
+
+      setMultiline(
+        `formacion-bloque${i}-titulo`,
+        getValue(contents, `bloque${i}_titulo`)
+      );
+
+      setParagraph(
+        `formacion-bloque${i}-texto`,
+        getValue(contents, `bloque${i}_texto`)
+      );
     }
 
-    /* DOS FOTOS DEL BLOQUE 2 */
+    /* DOS FOTOS DEL BLOQUE 1 */
 
-    setBackgroundImage("formacion-imagen-bloque2-principal", getValue(contents, "imagen_bloque2_principal"));
-    setBackgroundImage("formacion-imagen-bloque2-secundaria", getValue(contents, "imagen_bloque2_secundaria"));
+    setBackgroundImage(
+      "formacion-imagen-bloque1-principal",
+      getValue(contents, "imagen_bloque1_principal")
+    );
+
+    setBackgroundImage(
+      "formacion-imagen-bloque1-secundaria",
+      getValue(contents, "imagen_bloque1_secundaria")
+    );
 
     /* MÓDULOS */
 
-    setText("formacion-modulos-antetitulo", getValue(contents, "modulos_antetitulo"));
-    setMultiline("formacion-modulos-titulo", getValue(contents, "modulos_titulo"));
-    setParagraph("formacion-modulos-intro", getValue(contents, "modulos_intro"));
+    setText(
+      "formacion-modulos-antetitulo",
+      getValue(contents, "modulos_antetitulo")
+    );
+
+    setMultiline(
+      "formacion-modulos-titulo",
+      getValue(contents, "modulos_titulo")
+    );
+
+    setParagraph(
+      "formacion-modulos-intro",
+      getValue(contents, "modulos_intro")
+    );
 
     renderModules(getModules(contents));
 
     /* QUÉ TE VAS A LLEVAR */
 
-    setText("formacion-llevar-antetitulo", getValue(contents, "llevar_antetitulo"));
-    setMultiline("formacion-llevar-titulo", getValue(contents, "llevar_titulo"));
-    setParagraph("formacion-llevar-intro", getValue(contents, "llevar_intro"));
+    setText(
+      "formacion-llevar-antetitulo",
+      getValue(contents, "llevar_antetitulo")
+    );
+
+    setMultiline(
+      "formacion-llevar-titulo",
+      getValue(contents, "llevar_titulo")
+    );
+
+    setParagraph(
+      "formacion-llevar-intro",
+      getValue(contents, "llevar_intro")
+    );
 
     for (let i = 1; i <= 4; i++) {
-      setParagraph(`formacion-llevar${i}`, getValue(contents, `llevar${i}`));
+      setParagraph(
+        `formacion-llevar${i}`,
+        getValue(contents, `llevar${i}`)
+      );
     }
 
     /* CÓMO SE CURSA */
 
-    setText("formacion-cursada-antetitulo", getValue(contents, "cursada_antetitulo"));
-    setMultiline("formacion-cursada-titulo", getValue(contents, "cursada_titulo"));
-    setParagraph("formacion-cursada-intro", getValue(contents, "cursada_intro"));
+    setText(
+      "formacion-cursada-antetitulo",
+      getValue(contents, "cursada_antetitulo")
+    );
+
+    setMultiline(
+      "formacion-cursada-titulo",
+      getValue(contents, "cursada_titulo")
+    );
+
+    setParagraph(
+      "formacion-cursada-intro",
+      getValue(contents, "cursada_intro")
+    );
 
     ["virtual", "presencial", "practica", "campus"].forEach(type => {
-      setText(`formacion-curso-${type}-titulo`, getValue(contents, `curso_${type}_titulo`));
-      setParagraph(`formacion-curso-${type}-texto`, getValue(contents, `curso_${type}_texto`));
+      setText(
+        `formacion-curso-${type}-titulo`,
+        getValue(contents, `curso_${type}_titulo`)
+      );
+
+      setParagraph(
+        `formacion-curso-${type}-texto`,
+        getValue(contents, `curso_${type}_texto`)
+      );
     });
 
     /* EVALUACIONES */
 
-    setText("formacion-evaluacion-antetitulo", getValue(contents, "evaluacion_antetitulo"));
-    setMultiline("formacion-evaluacion-titulo", getValue(contents, "evaluacion_titulo"));
-    setParagraph("formacion-evaluacion-texto", getValue(contents, "evaluacion_texto"));
+    setText(
+      "formacion-evaluacion-antetitulo",
+      getValue(contents, "evaluacion_antetitulo")
+    );
+
+    setMultiline(
+      "formacion-evaluacion-titulo",
+      getValue(contents, "evaluacion_titulo")
+    );
+
+    setParagraph(
+      "formacion-evaluacion-texto",
+      getValue(contents, "evaluacion_texto")
+    );
 
     /* INVERSIÓN */
 
-    setText("formacion-inversion-antetitulo", getValue(contents, "inversion_antetitulo"));
-    setMultiline("formacion-inversion-titulo", getValue(contents, "inversion_titulo"));
-    setParagraph("formacion-inversion-intro", getValue(contents, "inversion_intro"));
+    setText(
+      "formacion-inversion-antetitulo",
+      getValue(contents, "inversion_antetitulo")
+    );
+
+    setMultiline(
+      "formacion-inversion-titulo",
+      getValue(contents, "inversion_titulo")
+    );
+
+    setParagraph(
+      "formacion-inversion-intro",
+      getValue(contents, "inversion_intro")
+    );
 
     ["matricula", "cuota", "contado", "otro"].forEach(type => {
       const title = getValue(contents, `${type}_titulo`);
       const detail = getValue(contents, `${type}_detalle`);
       const price = getValue(contents, `${type}_precio`);
-      const card = document.getElementById(`formacion-inversion-${type}`);
+
+      const card = document.getElementById(
+        `formacion-inversion-${type}`
+      );
 
       setText(`formacion-${type}-titulo`, title);
       setParagraph(`formacion-${type}-detalle`, detail);
@@ -924,15 +1297,35 @@
 
     /* CIERRE */
 
-    setText("formacion-cierre-antetitulo", getValue(contents, "cierre_antetitulo"));
-    setMultiline("formacion-cierre-titulo", getValue(contents, "cierre_titulo"));
-    setParagraph("formacion-cierre-texto", getValue(contents, "cierre_texto"));
-    setButton("formacion-cierre-boton", contents, "cierre_boton_texto", "cierre_boton_enlace");
+    setText(
+      "formacion-cierre-antetitulo",
+      getValue(contents, "cierre_antetitulo")
+    );
+
+    setMultiline(
+      "formacion-cierre-titulo",
+      getValue(contents, "cierre_titulo")
+    );
+
+    setParagraph(
+      "formacion-cierre-texto",
+      getValue(contents, "cierre_texto")
+    );
+
+    setButton(
+      "formacion-cierre-boton",
+      contents,
+      "cierre_boton_texto",
+      "cierre_boton_enlace"
+    );
 
     console.info("Formación YAM: contenidos cargados correctamente.");
 
   } catch (error) {
-    console.error("No se pudieron cargar los contenidos de Formación:", error);
+    console.error(
+      "No se pudieron cargar los contenidos de Formación:",
+      error
+    );
   }
 })();
 </script>

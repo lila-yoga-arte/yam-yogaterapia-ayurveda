@@ -252,6 +252,15 @@
       white-space:pre-line;
     }
 
+    .formation-module-empty {
+      padding:28px 10px;
+      color:rgba(49,95,120,.7);
+      font-size:14px;
+      line-height:1.7;
+      text-align:center;
+      border-bottom:1px solid var(--formation-line);
+    }
+
     .formation-takeaway {
       background:var(--formation-deep);
       color:var(--formation-cream);
@@ -501,13 +510,8 @@
         <p id="formacion-modulos-intro"></p>
       </div>
 
-      <div class="formation-accordion" id="formacion-modulos-lista">
-        <details class="formation-module"><summary><span class="formation-module-number">01</span><span class="formation-module-title" id="formacion-modulo1-titulo">Módulo 01</span></summary><div class="formation-module-content" id="formacion-modulo1-contenido"></div></details>
-        <details class="formation-module"><summary><span class="formation-module-number">02</span><span class="formation-module-title" id="formacion-modulo2-titulo">Módulo 02</span></summary><div class="formation-module-content" id="formacion-modulo2-contenido"></div></details>
-        <details class="formation-module"><summary><span class="formation-module-number">03</span><span class="formation-module-title" id="formacion-modulo3-titulo">Módulo 03</span></summary><div class="formation-module-content" id="formacion-modulo3-contenido"></div></details>
-        <details class="formation-module"><summary><span class="formation-module-number">04</span><span class="formation-module-title" id="formacion-modulo4-titulo">Módulo 04</span></summary><div class="formation-module-content" id="formacion-modulo4-contenido"></div></details>
-        <details class="formation-module"><summary><span class="formation-module-number">05</span><span class="formation-module-title" id="formacion-modulo5-titulo">Módulo 05</span></summary><div class="formation-module-content" id="formacion-modulo5-contenido"></div></details>
-      </div>
+      <!-- Los módulos se generan dinámicamente desde Supabase -->
+      <div class="formation-accordion" id="formacion-modulos-lista"></div>
     </div>
   </section>
 
@@ -719,6 +723,116 @@
       }
     }
 
+    /*
+      MÓDULOS DINÁMICOS
+
+      Cada módulo tiene:
+      - numero
+      - titulo
+      - texto
+
+      Se leen desde modulos_items, que guarda el Admin.
+      Si todavía no existe esa clave, se buscan los datos antiguos.
+    */
+
+    function getModules(contents) {
+      const dynamicValue = contents.modulos_items;
+
+      if (typeof dynamicValue === "string" && dynamicValue.trim() !== "") {
+        try {
+          const parsed = JSON.parse(dynamicValue);
+
+          if (Array.isArray(parsed)) {
+            return parsed;
+          }
+        } catch (error) {
+          console.warn("No se pudieron interpretar los módulos dinámicos:", error);
+        }
+      }
+
+      /* Compatibilidad con una posible clave anterior */
+      if (typeof contents.modulos === "string" && contents.modulos.trim() !== "") {
+        try {
+          const parsed = JSON.parse(contents.modulos);
+
+          if (Array.isArray(parsed)) {
+            return parsed;
+          }
+        } catch (error) {
+          console.warn("No se pudieron interpretar los módulos anteriores:", error);
+        }
+      }
+
+      /* Compatibilidad con las tarjetas 1, 2 y 3 del Admin */
+      const legacyModules = [];
+
+      for (let i = 1; i <= 3; i++) {
+        const numero = contents["tarjeta" + i + "_numero"] || "";
+        const titulo = contents["tarjeta" + i + "_titulo"] || "";
+        const texto = contents["tarjeta" + i + "_texto"] || "";
+
+        if (numero || titulo || texto) {
+          legacyModules.push({ numero, titulo, texto });
+        }
+      }
+
+      if (legacyModules.length) return legacyModules;
+
+      /* Compatibilidad con la versión anterior de la página */
+      for (let i = 1; i <= 5; i++) {
+        const titulo = contents["modulo" + i + "_titulo"] || "";
+        const texto = contents["modulo" + i + "_contenido"] || "";
+
+        if (titulo || texto) {
+          legacyModules.push({
+            numero: String(i).padStart(2, "0"),
+            titulo,
+            texto
+          });
+        }
+      }
+
+      return legacyModules;
+    }
+
+    function renderModules(modules) {
+      const container = document.getElementById("formacion-modulos-lista");
+      if (!container) return;
+
+      container.replaceChildren();
+
+      if (!Array.isArray(modules) || modules.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "formation-module-empty";
+        empty.textContent = "Próximamente compartiremos los contenidos de este recorrido.";
+        container.appendChild(empty);
+        return;
+      }
+
+      modules.forEach((module, index) => {
+        const item = document.createElement("details");
+        item.className = "formation-module";
+
+        const summary = document.createElement("summary");
+
+        const number = document.createElement("span");
+        number.className = "formation-module-number";
+        number.textContent = String(module.numero || "").trim() || String(index + 1).padStart(2, "0");
+
+        const title = document.createElement("span");
+        title.className = "formation-module-title";
+        title.textContent = String(module.titulo || "").trim() || "Módulo " + (index + 1);
+
+        const content = document.createElement("div");
+        content.className = "formation-module-content";
+        content.textContent = String(module.texto || "").trim();
+
+        summary.append(number, title);
+        item.append(summary, content);
+        container.appendChild(item);
+      });
+    }
+
     const { data, error } = await db
       .from("site_content")
       .select("content_key, content_value")
@@ -758,10 +872,7 @@
     setMultiline("formacion-modulos-titulo", getValue(contents, "modulos_titulo"));
     setParagraph("formacion-modulos-intro", getValue(contents, "modulos_intro"));
 
-    for (let i = 1; i <= 5; i++) {
-      setText(`formacion-modulo${i}-titulo`, getValue(contents, `modulo${i}_titulo`));
-      setParagraph(`formacion-modulo${i}-contenido`, getValue(contents, `modulo${i}_contenido`));
-    }
+    renderModules(getModules(contents));
 
     /* QUÉ TE VAS A LLEVAR */
 

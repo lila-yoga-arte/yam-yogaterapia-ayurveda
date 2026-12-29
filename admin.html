@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -589,6 +590,7 @@
 
   </section>
 </main>
+
 <script>
 const SUPABASE_URL = "https://rbbesybloysiqggywsvf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hGd71ydh3OxFVFTct8eXQg_nHSTW2KU";
@@ -747,6 +749,9 @@ const pageEditors = {
       propuesta_titulo: "Aprender a observar,\ncomprender y acompañar.",
       propuesta_texto: "No hay recetas universales. Cada persona es única, y conocer las herramientas del Yoga y del Ayurveda nos permite ampliar nuestra mirada sobre el cuerpo, la energía, los hábitos y el bienestar.",
 
+      imagen_bloque2_principal: "",
+      imagen_bloque2_secundaria: "",
+
       contenidos_antetitulo: "¿QUÉ VAMOS A EXPLORAR?",
       contenidos_titulo: "Dos tradiciones,\nuna mirada integral.",
       contenidos_descripcion: "Un recorrido por distintos saberes y herramientas para ampliar nuestra comprensión de cada persona.",
@@ -776,11 +781,13 @@ const pageEditors = {
       },
       {
         title: "La propuesta",
-        subtitle: "Presentación de la formación.",
+        subtitle: "Presentación de la formación y las dos fotografías superpuestas del primer bloque.",
         fields: [
           { key: "propuesta_antetitulo", label: "Texto pequeño superior", type: "text" },
           { key: "propuesta_titulo", label: "Título", type: "textarea" },
-          { key: "propuesta_texto", label: "Texto", type: "textarea" }
+          { key: "propuesta_texto", label: "Texto", type: "textarea" },
+          { key: "imagen_bloque2_principal", label: "Fotografía principal del bloque 1", image: true },
+          { key: "imagen_bloque2_secundaria", label: "Segunda fotografía superpuesta del bloque 1", image: true }
         ]
       },
       {
@@ -1334,7 +1341,8 @@ async function saveEditorBlock(section, block, card, statusId, button) {
     button.textContent = "Guardar este bloque";
   }
 }
-  /* MÓDULOS DINÁMICOS DE FORMACIÓN */
+
+/* MÓDULOS DINÁMICOS DE FORMACIÓN */
 
 function createModulesEditor(contents) {
   const card = document.createElement("article");
@@ -1939,7 +1947,7 @@ function createReviewsEditor(contents) {
       loadContent();
 
     } catch (error) {
-      showStatus("homeStatus", "Ocurrió un problema al guardar: " + error.message, true);
+      showStatus("homeStatus", "Ocurrió un problema: " + error.message, true);
     } finally {
       saveButton.disabled = false;
       saveButton.textContent = "Guardar reseñas";
@@ -2211,7 +2219,7 @@ function createFaqEditor(section, config, contents, editor) {
       loadContent();
 
     } catch (error) {
-      showStatus(config.status, "Ocurrió un problema: " + error.message, true);
+      showStatus(config.status, "Ocurrió un problema al guardar: " + error.message, true);
     } finally {
       saveButton.disabled = false;
       saveButton.textContent = "Guardar preguntas frecuentes";
